@@ -3,7 +3,7 @@
 	--prc-gold: #f2b705;
 	--prc-line: #e6e1d6;
 	position: fixed; right: 20px; bottom: 20px; z-index: 99999;
-	font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 15px;
+	font-family: "Instrument Sans", system-ui, sans-serif; font-size: 15px;
 }
 .prc-toggle {
 	width: 60px; height: 60px; border-radius: 50% !important; border: 0; cursor: pointer;
