@@ -1,0 +1,182 @@
+/*
+Theme Name:   Portal Prodi IIP
+Description:  Child theme Astra untuk portal informasi Prodi Ilmu Informasi dan Perpustakaan FISIP Universitas Airlangga. Palet biru-kuning, tipografi serif untuk judul, section homepage kustom.
+Template:     astra
+Version:      1.0.0
+Text Domain:  portal-prodi
+*/
+
+/* ---------- Design tokens ---------- */
+:root {
+	--pp-navy: #0b2a5b;
+	--pp-navy-2: #123b7a;
+	--pp-ink: #14213d;
+	--pp-muted: #5b6478;
+	--pp-gold: #f2b705;
+	--pp-gold-soft: #fff4cc;
+	--pp-paper: #faf8f3;
+	--pp-line: #e6e1d6;
+	--pp-radius: 14px;
+	--pp-serif: "Source Serif 4", Georgia, serif;
+	--pp-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+body {
+	font-family: var(--pp-sans);
+	color: var(--pp-ink);
+	background: var(--pp-paper);
+}
+
+h1, h2, h3, h4, .entry-title, .site-title {
+	font-family: var(--pp-serif);
+	letter-spacing: -0.01em;
+	color: var(--pp-navy);
+}
+
+a { color: var(--pp-navy-2); }
+a:hover { color: var(--pp-navy); }
+
+/* ---------- Header ---------- */
+.ast-primary-header-bar,
+.main-header-bar {
+	background: #fff;
+	border-bottom: 3px solid var(--pp-gold);
+}
+.site-title a, .site-title a:hover { color: var(--pp-navy) !important; font-weight: 700; }
+.site-description { color: var(--pp-muted); }
+.main-header-menu .menu-link { font-weight: 600; padding: 0 .7em !important; font-size: .95rem; }
+@media (min-width: 922px) and (max-width: 1360px) {
+	.site-description { display: none !important; }
+}
+.main-header-menu .current-menu-item > .menu-link,
+.main-header-menu .menu-link:hover { color: var(--pp-navy) !important; box-shadow: inset 0 -3px 0 var(--pp-gold); }
+
+/* Polylang language switcher in menu */
+.main-header-menu .lang-item .menu-link {
+	border: 1px solid var(--pp-line);
+	border-radius: 999px;
+	padding: 4px 12px !important;
+	margin: 0 2px;
+	font-size: .85em;
+	line-height: 1.6;
+}
+.main-header-menu .lang-item.current-lang .menu-link { background: var(--pp-navy); color: #fff !important; box-shadow: none; }
+
+/* ---------- Buttons ---------- */
+.wp-block-button__link,
+.wpcf7-submit,
+.ast-button, button, input[type="submit"] {
+	border-radius: 999px !important;
+	font-weight: 700;
+}
+.wp-block-button__link { background: var(--pp-navy); color: #fff; }
+.is-style-outline .wp-block-button__link { background: transparent; color: var(--pp-navy); border: 2px solid currentColor; }
+.pp-hero .wp-block-button__link { background: var(--pp-gold); color: var(--pp-ink); }
+
+/* ---------- Full-width front page sections ---------- */
+.home .site-content > .ast-container,
+.pp-landing .site-content > .ast-container { max-width: 100%; padding: 0; }
+.pp-landing .entry-header { display: none; }
+.pp-landing .entry-content > * { margin-top: 0; margin-bottom: 0; }
+
+.pp-section { padding: clamp(48px, 8vw, 96px) 24px; }
+.pp-section > * { max-width: 1140px; margin-left: auto !important; margin-right: auto !important; }
+.pp-eyebrow {
+	font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+	color: var(--pp-gold) !important;
+}
+.pp-section:not(.pp-hero) .pp-eyebrow { color: #a07800 !important; }
+
+/* Hero */
+.pp-hero {
+	background:
+		radial-gradient(1200px 500px at 85% -10%, rgba(242,183,5,.28), transparent 60%),
+		linear-gradient(135deg, var(--pp-navy) 0%, var(--pp-navy-2) 100%);
+	color: #e9eefb;
+	position: relative;
+	overflow: hidden;
+}
+.pp-hero::after { /* motif rak buku */
+	content: ""; position: absolute; right: -40px; bottom: -20px; width: 420px; height: 260px;
+	background: repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 18px, transparent 18px 26px);
+	transform: skewX(-8deg); pointer-events: none;
+}
+.pp-hero h1 { color: #fff; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.1; text-wrap: balance; }
+.pp-hero p { color: #d5def3; font-size: 1.15rem; }
+.pp-hero .is-style-outline .wp-block-button__link { color: #fff !important; border-color: rgba(255,255,255,.7) !important; }
+.pp-hero .is-style-outline .wp-block-button__link:hover { background: rgba(255,255,255,.12) !important; }
+
+.pp-stats { gap: 16px !important; margin-top: 40px !important; }
+.pp-stats .wp-block-column {
+	background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16);
+	border-radius: var(--pp-radius); padding: 18px 20px;
+}
+.pp-stats strong { display: block; font-family: var(--pp-serif); font-size: 1.9rem; color: var(--pp-gold); }
+.pp-stats p { margin: 0; font-size: .95rem; }
+
+/* Cards */
+.pp-cards { gap: 20px !important; }
+.pp-card {
+	background: #fff; border: 1px solid var(--pp-line); border-radius: var(--pp-radius);
+	padding: 26px 24px !important; height: 100%;
+	transition: transform .2s ease, box-shadow .2s ease;
+}
+.pp-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(11,42,91,.45); }
+.pp-card h3 { font-size: 1.25rem; margin-bottom: .4em; }
+.pp-card .pp-icon {
+	display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 12px;
+	background: var(--pp-gold-soft); font-size: 1.4rem; margin-bottom: 12px;
+}
+
+.pp-alt { background: #fff; border-top: 1px solid var(--pp-line); border-bottom: 1px solid var(--pp-line); }
+
+/* Career chips */
+.pp-chips { list-style: none; padding: 0 !important; margin: 0 0 24px !important; display: flex; flex-wrap: wrap; gap: 10px; }
+.pp-chips li {
+	background: #fff; border: 1px solid var(--pp-line); border-left: 4px solid var(--pp-gold);
+	border-radius: 10px; padding: 10px 16px; font-weight: 600;
+}
+
+/* Video */
+.pp-video .wp-block-embed { border-radius: var(--pp-radius); overflow: hidden; box-shadow: 0 20px 40px -24px rgba(11,42,91,.6); }
+
+/* CTA band */
+.pp-cta { background: var(--pp-gold); }
+.pp-cta h2, .pp-cta p { color: var(--pp-ink); }
+.pp-cta .wp-block-button__link { background: var(--pp-navy); color: #fff; }
+
+/* Latest posts */
+.pp-news .wp-block-latest-posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; padding: 0; }
+.pp-news .wp-block-latest-posts li { background: #fff; border: 1px solid var(--pp-line); border-radius: var(--pp-radius); padding: 22px; list-style: none; margin: 0; }
+.pp-news .wp-block-latest-posts__post-title { font-family: var(--pp-serif); font-size: 1.15rem; font-weight: 700; color: var(--pp-navy); }
+.pp-news .wp-block-latest-posts__post-date { color: var(--pp-muted); font-size: .85rem; margin: 6px 0; }
+
+/* Inner pages */
+body:not(.pp-landing) .site-content > .ast-container {
+	max-width: 1140px; margin: 0 auto; padding: clamp(32px, 5vw, 64px) 24px;
+}
+body:not(.pp-landing) .entry-header { margin-bottom: 1.5em; padding-bottom: .6em; border-bottom: 1px solid var(--pp-line); }
+body:not(.pp-landing) .entry-title { font-size: clamp(2rem, 4vw, 2.8rem); }
+body.page:not(.pp-landing) .entry-content h2 { border-left: 5px solid var(--pp-gold); padding-left: 14px; margin-top: 1.6em; }
+body.page:not(.pp-landing) .entry-content table { background: #fff; border-radius: 10px; overflow: hidden; }
+body.page:not(.pp-landing) .entry-content th { background: var(--pp-navy); color: #fff; }
+.pp-note { background: var(--pp-gold-soft); border-left: 4px solid var(--pp-gold); padding: 14px 18px; border-radius: 8px; }
+
+/* Map */
+.pp-map iframe { width: 100%; height: 380px; border: 0; border-radius: var(--pp-radius); }
+
+/* Contact form 7 */
+.wpcf7 form { background: #fff; border: 1px solid var(--pp-line); border-radius: var(--pp-radius); padding: 24px; }
+.wpcf7 input:not([type=submit]), .wpcf7 textarea, .wpcf7 select {
+	width: 100%; border: 1px solid var(--pp-line); border-radius: 10px; padding: 10px 12px; background: var(--pp-paper);
+}
+.wpcf7 input:focus, .wpcf7 textarea:focus, .wpcf7 select:focus { outline: 2px solid var(--pp-gold); border-color: var(--pp-gold); }
+.wpcf7-submit { background: var(--pp-navy) !important; color: #fff !important; padding: 12px 28px !important; border: 0 !important; }
+
+/* Footer */
+.site-footer, .site-below-footer-wrap, .ast-small-footer { background: var(--pp-navy) !important; color: #c9d3ea; }
+.site-footer a { color: var(--pp-gold) !important; }
+
+@media (max-width: 781px) {
+	.pp-hero::after { display: none; }
+}

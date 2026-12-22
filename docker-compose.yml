@@ -1,0 +1,51 @@
+services:
+  db:
+    image: mariadb:11
+    container_name: oca-wp-db
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: wp_local_pass
+      MARIADB_ROOT_PASSWORD: root_local_pass
+    volumes:
+      - db_data:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:6-php8.3-apache
+    container_name: oca-wp
+    restart: unless-stopped
+    depends_on: [db]
+    ports:
+      - "8088:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp_local_pass
+    volumes:
+      - wp_data:/var/www/html
+      - ./wp-content/themes/portal-prodi:/var/www/html/wp-content/themes/portal-prodi
+      - ./wp-content/plugins/prodi-rag-chatbot:/var/www/html/wp-content/plugins/prodi-rag-chatbot
+
+  cli:
+    image: wordpress:cli-php8.3
+    container_name: oca-wp-cli
+    depends_on: [db, wordpress]
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp_local_pass
+    volumes:
+      - wp_data:/var/www/html
+      - ./wp-content/themes/portal-prodi:/var/www/html/wp-content/themes/portal-prodi
+      - ./wp-content/plugins/prodi-rag-chatbot:/var/www/html/wp-content/plugins/prodi-rag-chatbot
+      - ./setup:/setup
+    entrypoint: ["wp"]
+    profiles: ["cli"]
+
+volumes:
+  db_data:
+  wp_data:
