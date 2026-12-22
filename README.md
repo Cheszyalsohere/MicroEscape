@@ -12,7 +12,7 @@ dua bahasa (ID/EN), dengan chatbot **RAG** berbasis **Llama (Groq API)**.
 | 1. Embed | **Google Maps** lokasi FISIP UNAIR + section **video YouTube** | Halaman Kontak; Beranda (section Video) |
 | 2. Form | **Contact Form 7** (versi ID & EN) + **Flamingo** untuk menyimpan pesan | Halaman Kontak → wp-admin › Flamingo › Inbound Messages |
 | 3. Dual language | **Polylang**: tiap halaman/berita/menu/form punya versi ID & EN, tombol bahasa di menu | Menu kanan atas: Indonesia / English |
-| 4. Kustomisasi | **Child theme** `portal-prodi` dari Astra: palet biru–kuning, font Source Serif 4 + Plus Jakarta Sans, homepage full-width dengan section kustom (hero, statistik, kartu, chip karier, CTA), styling form/tabel/menu | `wp-content/themes/portal-prodi/style.css` |
+| 4. Kustomisasi | **Child theme** `portal-prodi` dari Astra: palet biru–kuning, font Source Serif 4 + Instrument Sans, homepage full-width dengan section kustom (hero, statistik, kartu, chip karier, CTA), styling form/tabel/menu | `wp-content/themes/portal-prodi/style.css` |
 | 5. Chatbot RAG | Plugin buatan sendiri **Prodi RAG Chatbot**: konten di-chunk → dicari dengan BM25 → dikirim ke Llama sebagai konteks; jawaban menyertakan link sumber | Ikon chat kanan bawah; wp-admin › Pengaturan › Prodi RAG Chatbot |
 | Bonus | Online di hosting publik | Lihat bagian "Upload ke hosting" |
 
