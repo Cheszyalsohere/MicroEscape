@@ -169,10 +169,6 @@ function me_home( $L ) {
  * ======================================================= */
 function me_mood_guide( $L ) {
 	$en  = 'en' === $L;
-	$out = b_p( $en
-		? 'The Mood Guide groups our spots by what you need right now. Each mood comes with three main spots, activity ideas, and a shortcut to ask Escape Buddy, our chatbot, for a plan that fits your budget and area.'
-		: 'Mood Guide mengelompokkan spot berdasarkan kebutuhanmu saat ini. Tiap mood punya tiga spot utama, ide aktivitas, dan jalan pintas untuk bertanya ke Teman Kabur, chatbot kami, supaya rencananya pas dengan budget dan daerahmu.' );
-
 	$guide = array(
 		'overwhelmed' => array(
 			'h'     => $en ? 'Overwhelmed: you need calm' : 'Overwhelmed: butuh tenang',
@@ -244,18 +240,53 @@ function me_mood_guide( $L ) {
 		'fresh'       => $en ? 'I need fresh air, any nice parks?' : 'Butuh udara segar, ada taman yang enak?',
 	);
 
+	$meta = array(
+		'overwhelmed' => array( 'phone', '#c9b8ff', 'Overwhelmed' ),
+		'bored'       => array( 'vinyl', '#ffd23f', 'Bored' ),
+		'lonely'      => array( 'journal', '#ff8fb3', 'Lonely / Me Time' ),
+		'creative'    => array( 'palette', '#ff7a3d', 'Creative' ),
+		'fresh'       => array( 'leaf', '#7be0a4', 'Need Fresh Air' ),
+	);
+
+	$jump = '';
+	foreach ( $meta as $slug => $m ) {
+		$jump .= '<li><a href="#' . $slug . '" style="--me-c:' . $m[1] . '"><span data-sticker="' . $m[0] . '" aria-hidden="true"></span>' . $m[2] . '</a></li>';
+	}
+	$out = b_section( 'me-section me-sec-green me-about-hero me-page-hero',
+		b_p( 'Mood Guide', 'me-kicker' )
+		. b_h( $en ? 'How are you feeling today?' : 'Lagi ngerasa apa hari ini?', 1, 'me-title me-about-title' )
+		. b_p( $en
+			? 'Spots grouped by what you need right now. Each mood has three main spots, activity ideas, and a shortcut to ask Escape Buddy, our chatbot, for a plan that fits your budget and area.'
+			: 'Spot dikelompokkan berdasarkan kebutuhanmu saat ini. Tiap mood punya tiga spot utama, ide aktivitas, dan jalan pintas untuk bertanya ke Teman Kabur, chatbot kami, supaya rencananya pas dengan budget dan daerahmu.', 'me-lede' )
+		. b_html( '<ul class="me-mood-jump">' . $jump . '</ul>' )
+	);
+
+	$n = 0;
 	foreach ( $guide as $slug => $g ) {
-		$items = array();
+		$n++;
+		$spots = '';
+		$i     = 0;
 		foreach ( $g['spots'] as $key => $why ) {
-			$items[] = '<a href="{{SPOT:' . $key . '}}"><strong>{{NAME:' . $key . '}}</strong></a>: ' . $why;
+			$i++;
+			$spots .= '<li><a href="{{SPOT:' . $key . '}}"><span class="me-about-num">' . $i . '</span><span><strong>{{NAME:' . $key . '}}</strong><span>' . $why . '</span></span><span class="me-mg-arrow" aria-hidden="true">→</span></a></li>';
 		}
-		$inner = b_h_anchor( $g['h'], $slug )
-			. b_p( $g['p'] )
-			. b_p( '<strong>' . ( $en ? 'Main spots:' : 'Spot utama:' ) . '</strong>' )
-			. b_list( $items )
-			. b_p( $g['idea'] )
-			. b_html( '<p class="me-mood-actions"><a class="me-btn me-btn--small" href="{{URL:spots}}?mood=' . $slug . '">' . ( $en ? 'Filter spots by this mood' : 'Saring spot dengan mood ini' ) . '</a> <button type="button" class="me-link-btn" data-open-chat="' . esc_attr( $asks[ $slug ] ) . '">' . ( $en ? 'Ask Escape Buddy →' : 'Tanya Teman Kabur →' ) . '</button></p>' );
-		$out  .= b_group( 'me-mood-block me-mood-' . $slug, $inner );
+		$parts = explode( ': ', $g['h'], 2 );
+		$idea  = ucfirst( preg_replace( '/^(Ide aktivitas|Activity ideas): /', '', $g['idea'] ) );
+		$html  = '<div class="me-mg">'
+			. '<div class="me-mg-intro">'
+			. '<span class="me-mg-art" data-sticker="' . $meta[ $slug ][0] . '" aria-hidden="true"></span>'
+			. '<p class="me-mg-step">' . sprintf( '%02d', $n ) . ' / 05</p>'
+			. '<h2 class="me-mg-title">' . $parts[0] . '</h2>'
+			. '<p class="me-mg-need">' . $parts[1] . '</p>'
+			. '<p>' . $g['p'] . '</p>'
+			. '</div>'
+			. '<div class="me-mg-side">'
+			. '<h3>' . ( $en ? 'Main spots' : 'Spot utama' ) . '</h3>'
+			. '<ol class="me-mg-spots">' . $spots . '</ol>'
+			. '<div class="me-mg-idea"><h3>' . ( $en ? 'Activity ideas' : 'Ide aktivitas' ) . '</h3><p>' . $idea . '</p></div>'
+			. '<p class="me-mood-actions"><a class="me-btn me-btn--small" href="{{URL:spots}}?mood=' . $slug . '">' . ( $en ? 'Filter spots by this mood' : 'Saring spot dengan mood ini' ) . '</a> <button type="button" class="me-link-btn" data-open-chat="' . esc_attr( $asks[ $slug ] ) . '">' . ( $en ? 'Ask Escape Buddy →' : 'Tanya Teman Kabur →' ) . '</button></p>'
+			. '</div></div>';
+		$out .= b_section( 'me-section me-mg-sec me-mood-' . $slug, b_html( $html ), $slug );
 	}
 	return $out;
 }
@@ -266,89 +297,153 @@ function me_mood_guide( $L ) {
 function me_ideas( $L ) {
 	$en = 'en' === $L;
 	$rows_id = array(
-		array( 'Reading date', 'Libreria, The Library', 'Saling memilihkan buku, baca 45 menit, lalu bertukar cerita', 'Rp25–75 ribu' ),
-		array( 'Solo café date', 'Kawan Seduh, Blue Doors', 'Simpan HP dan nikmati satu menu baru', 'Rp30–100 ribu' ),
-		array( 'Sketchwalk', 'Tugu Pahlawan, Taman Bungkul', 'Buat tiga sketsa cepat, masing-masing 10 menit', 'Rp0–30 ribu' ),
-		array( 'Journaling', 'Calibre, Perpustakaan Kota', 'Tulis tiga hal yang kamu lihat hari ini', 'Rp0–90 ribu' ),
-		array( 'Thrifting', 'Cantolan Kastok, Secondorder', 'Tentukan batas belanja sebelum masuk', 'Rp50–250 ribu' ),
-		array( 'Piknik', 'Taman Harmoni', 'Bawa alas dan bekal, bawa pulang sampahnya', 'Rp20–60 ribu' ),
-		array( 'Street photography', 'Jalan Tunjungan, Kota Lama', 'Pilih satu tema; minta izin sebelum memotret orang', 'Gratis' ),
-		array( 'Bookstore hopping', 'Uranus, lalu Libreria', 'Cari satu buku dari penulis yang belum kamu kenal', 'Rp30–200 ribu' ),
-		array( 'Window shopping', 'Jalan Tunjungan, Tunjungan Plaza', 'Jalan santai tanpa target belanja', 'Gratis' ),
-		array( 'Walking tour', 'Kota Lama (zona Eropa dan Pecinan)', 'Jalan mandiri, atau ikut BersukaRia Walk / Roodebrug', 'Gratis; tur berpemandu cek tarif' ),
-		array( 'Museum hopping', 'Museum Sepuluh Nopember, lalu UYCC', 'Sejarah di pagi hari, seni di sore hari', 'Rp30–60 ribu' ),
-		array( 'Coffee shop hopping', 'Calibre, lalu Blue Doors', 'Pesan ukuran kecil di tiap tempat', 'Rp80–190 ribu' ),
-		array( 'Sunset hunting', 'Alun-alun Surabaya, Jalan Tunjungan', 'Datang pukul 17.00 dan tunggu lampu kota menyala', 'Gratis' ),
-		array( 'Art exploration', 'Orasis, UYCC', 'Pilih satu karya favorit dan tulis alasannya', 'Rp25–140 ribu' ),
-		array( 'Solo date', 'Orasis atau Perpustakaan Kota, lalu kafe', 'Susun setengah hari sesuai suasana hati', 'Rp30–200 ribu' ),
-		array( 'Workshop keramik', 'Sanggoe Pottery Studio, Jl. Bratang Binangun I No.57', 'Reservasi dulu; tanyakan lama pembakaran. Buka 10.00–16.00 menurut Google Maps', 'Belum ditemukan' ),
-		array( 'Jogging dan jalan pagi', 'Taman Bungkul, Kebun Raya Mangrove', 'Berangkat sebelum panas', 'Rp0–5 ribu' ),
-		array( 'Wisata alam dan perahu', 'Kebun Raya Mangrove', 'Susur mangrove di pagi hari', 'Sekitar Rp25 ribu' ),
+		array( 'Reading date', 'Libreria, The Library', 'Saling memilihkan buku, baca 45 menit, lalu bertukar cerita', 'Rp25–75 ribu', 'calm', 'book' ),
+		array( 'Solo café date', 'Kawan Seduh, Blue Doors', 'Simpan HP dan nikmati satu menu baru', 'Rp30–100 ribu', 'calm', 'coffee' ),
+		array( 'Sketchwalk', 'Tugu Pahlawan, Taman Bungkul', 'Buat tiga sketsa cepat, masing-masing 10 menit', 'Rp0–30 ribu', 'city', 'pencil' ),
+		array( 'Journaling', 'Calibre, Perpustakaan Kota', 'Tulis tiga hal yang kamu lihat hari ini', 'Rp0–90 ribu', 'calm', 'journal' ),
+		array( 'Thrifting', 'Cantolan Kastok, Secondorder', 'Tentukan batas belanja sebelum masuk', 'Rp50–250 ribu', 'hunt', 'shirt' ),
+		array( 'Piknik', 'Taman Harmoni', 'Bawa alas dan bekal, bawa pulang sampahnya', 'Rp20–60 ribu', 'nature', 'daisy' ),
+		array( 'Street photography', 'Jalan Tunjungan, Kota Lama', 'Pilih satu tema; minta izin sebelum memotret orang', 'Gratis', 'city', 'camera' ),
+		array( 'Bookstore hopping', 'Uranus, lalu Libreria', 'Cari satu buku dari penulis yang belum kamu kenal', 'Rp30–200 ribu', 'hunt', 'vinyl' ),
+		array( 'Window shopping', 'Jalan Tunjungan, Tunjungan Plaza', 'Jalan santai tanpa target belanja', 'Gratis', 'city', 'heart' ),
+		array( 'Walking tour', 'Kota Lama (zona Eropa dan Pecinan)', 'Jalan mandiri, atau ikut BersukaRia Walk / Roodebrug', 'Gratis; tur berpemandu cek tarif', 'city', 'monument' ),
+		array( 'Museum hopping', 'Museum Sepuluh Nopember, lalu UYCC', 'Sejarah di pagi hari, seni di sore hari', 'Rp30–60 ribu', 'art', 'ticket' ),
+		array( 'Coffee shop hopping', 'Calibre, lalu Blue Doors', 'Pesan ukuran kecil di tiap tempat', 'Rp80–190 ribu', 'hunt', 'coffee' ),
+		array( 'Sunset hunting', 'Alun-alun Surabaya, Jalan Tunjungan', 'Datang pukul 17.00 dan tunggu lampu kota menyala', 'Gratis', 'city', 'sun' ),
+		array( 'Art exploration', 'Orasis, UYCC', 'Pilih satu karya favorit dan tulis alasannya', 'Rp25–140 ribu', 'art', 'palette' ),
+		array( 'Solo date', 'Orasis atau Perpustakaan Kota, lalu kafe', 'Susun setengah hari sesuai suasana hati', 'Rp30–200 ribu', 'calm', 'smiley' ),
+		array( 'Workshop keramik', 'Sanggoe Pottery Studio, Jl. Bratang Binangun I No.57', 'Reservasi dulu; tanyakan lama pembakaran. Buka 10.00–16.00 menurut Google Maps', 'Belum ditemukan', 'art', 'sparkle' ),
+		array( 'Jogging dan jalan pagi', 'Taman Bungkul, Kebun Raya Mangrove', 'Berangkat sebelum panas', 'Rp0–5 ribu', 'nature', 'tree' ),
+		array( 'Wisata alam dan perahu', 'Kebun Raya Mangrove', 'Susur mangrove di pagi hari', 'Sekitar Rp25 ribu', 'nature', 'leaf' ),
 	);
 	$rows_en = array(
-		array( 'Reading date', 'Libreria, The Library', 'Pick books for each other, read for 45 minutes, then swap stories', 'IDR 25–75k' ),
-		array( 'Solo café date', 'Kawan Seduh, Blue Doors', 'Put your phone away and try one new menu item', 'IDR 30–100k' ),
-		array( 'Sketchwalk', 'Tugu Pahlawan, Taman Bungkul', 'Do three quick sketches, 10 minutes each', 'IDR 0–30k' ),
-		array( 'Journaling', 'Calibre, Surabaya City Library', 'Write down three things you noticed today', 'IDR 0–90k' ),
-		array( 'Thrifting', 'Cantolan Kastok, Secondorder', 'Set a spending limit before you walk in', 'IDR 50–250k' ),
-		array( 'Picnic', 'Taman Harmoni', 'Bring a mat and snacks, take your rubbish home', 'IDR 20–60k' ),
-		array( 'Street photography', 'Jalan Tunjungan, Kota Lama', 'Pick one theme; ask before photographing people', 'Free' ),
-		array( 'Bookstore hopping', 'Uranus, then Libreria', 'Find one book by an author you do not know yet', 'IDR 30–200k' ),
-		array( 'Window shopping', 'Jalan Tunjungan, Tunjungan Plaza', 'Stroll with no shopping goal', 'Free' ),
-		array( 'Walking tour', 'Kota Lama (European and Chinatown zones)', 'Explore on your own, or join BersukaRia Walk / Roodebrug', 'Free; check guided tour prices' ),
-		array( 'Museum hopping', 'Ten November Museum, then UYCC', 'History in the morning, art in the afternoon', 'IDR 30–60k' ),
-		array( 'Coffee shop hopping', 'Calibre, then Blue Doors', 'Order a small size at each place', 'IDR 80–190k' ),
-		array( 'Sunset hunting', 'Alun-alun Surabaya, Jalan Tunjungan', 'Arrive at 17:00 and wait for the city lights', 'Free' ),
-		array( 'Art exploration', 'Orasis, UYCC', 'Pick one favourite artwork and write why', 'IDR 25–140k' ),
-		array( 'Solo date', 'Orasis or the City Library, then a café', 'Plan half a day around your mood', 'IDR 30–200k' ),
-		array( 'Pottery workshop', 'Sanggoe Pottery Studio, Jl. Bratang Binangun I No.57', 'Book ahead; ask how long firing takes. Open 10:00–16:00 according to Google Maps', 'Not found yet' ),
-		array( 'Jogging and morning walks', 'Taman Bungkul, Gunung Anyar Mangrove Garden', 'Head out before it gets hot', 'IDR 0–5k' ),
-		array( 'Nature and boat ride', 'Gunung Anyar Mangrove Garden', 'Cruise through the mangroves in the morning', 'About IDR 25k' ),
+		array( 'Reading date', 'Libreria, The Library', 'Pick books for each other, read for 45 minutes, then swap stories', 'IDR 25–75k', 'calm', 'book' ),
+		array( 'Solo café date', 'Kawan Seduh, Blue Doors', 'Put your phone away and try one new menu item', 'IDR 30–100k', 'calm', 'coffee' ),
+		array( 'Sketchwalk', 'Tugu Pahlawan, Taman Bungkul', 'Do three quick sketches, 10 minutes each', 'IDR 0–30k', 'city', 'pencil' ),
+		array( 'Journaling', 'Calibre, Surabaya City Library', 'Write down three things you noticed today', 'IDR 0–90k', 'calm', 'journal' ),
+		array( 'Thrifting', 'Cantolan Kastok, Secondorder', 'Set a spending limit before you walk in', 'IDR 50–250k', 'hunt', 'shirt' ),
+		array( 'Picnic', 'Taman Harmoni', 'Bring a mat and snacks, take your rubbish home', 'IDR 20–60k', 'nature', 'daisy' ),
+		array( 'Street photography', 'Jalan Tunjungan, Kota Lama', 'Pick one theme; ask before photographing people', 'Free', 'city', 'camera' ),
+		array( 'Bookstore hopping', 'Uranus, then Libreria', 'Find one book by an author you do not know yet', 'IDR 30–200k', 'hunt', 'vinyl' ),
+		array( 'Window shopping', 'Jalan Tunjungan, Tunjungan Plaza', 'Stroll with no shopping goal', 'Free', 'city', 'heart' ),
+		array( 'Walking tour', 'Kota Lama (European and Chinatown zones)', 'Explore on your own, or join BersukaRia Walk / Roodebrug', 'Free; check guided tour prices', 'city', 'monument' ),
+		array( 'Museum hopping', 'Ten November Museum, then UYCC', 'History in the morning, art in the afternoon', 'IDR 30–60k', 'art', 'ticket' ),
+		array( 'Coffee shop hopping', 'Calibre, then Blue Doors', 'Order a small size at each place', 'IDR 80–190k', 'hunt', 'coffee' ),
+		array( 'Sunset hunting', 'Alun-alun Surabaya, Jalan Tunjungan', 'Arrive at 17:00 and wait for the city lights', 'Free', 'city', 'sun' ),
+		array( 'Art exploration', 'Orasis, UYCC', 'Pick one favourite artwork and write why', 'IDR 25–140k', 'art', 'palette' ),
+		array( 'Solo date', 'Orasis or the City Library, then a café', 'Plan half a day around your mood', 'IDR 30–200k', 'calm', 'smiley' ),
+		array( 'Pottery workshop', 'Sanggoe Pottery Studio, Jl. Bratang Binangun I No.57', 'Book ahead; ask how long firing takes. Open 10:00–16:00 according to Google Maps', 'Not found yet', 'art', 'sparkle' ),
+		array( 'Jogging and morning walks', 'Taman Bungkul, Gunung Anyar Mangrove Garden', 'Head out before it gets hot', 'IDR 0–5k', 'nature', 'tree' ),
+		array( 'Nature and boat ride', 'Gunung Anyar Mangrove Garden', 'Cruise through the mangroves in the morning', 'About IDR 25k', 'nature', 'leaf' ),
 	);
 
-	$out  = b_p( $en
-		? 'Eighteen small activities to fill a 2–4 hour escape in Surabaya. Costs are estimates per person and do not include transport.'
-		: 'Delapan belas aktivitas kecil untuk mengisi micro escape 2–4 jam di Surabaya. Biaya adalah estimasi per orang, belum termasuk transportasi.' );
-	$out .= b_table(
-		$en ? array( 'Activity', 'Where', 'How to enjoy it', 'Estimate' ) : array( 'Aktivitas', 'Lokasi', 'Cara menikmatinya', 'Estimasi' ),
-		$en ? $rows_en : $rows_id
+	$rows = $en ? $rows_en : $rows_id;
+	$cats  = array(
+		'calm'   => array( $en ? 'Slow &amp; quiet' : 'Santai &amp; tenang', '#c9b8ff' ),
+		'city'   => array( $en ? 'Explore the city' : 'Jelajah kota', '#ffd23f' ),
+		'hunt'   => array( $en ? 'Hunting &amp; hopping' : 'Berburu &amp; hopping', '#ff8fb3' ),
+		'art'    => array( $en ? 'Art &amp; history' : 'Seni &amp; sejarah', '#ff9a5c' ),
+		'nature' => array( $en ? 'Nature &amp; movement' : 'Alam &amp; gerak', '#7be0a4' ),
 	);
-	$out .= b_h( $en ? 'One-day routes by budget' : 'Rute sehari sesuai budget', 2 );
-	$out .= b_table(
-		$en ? array( 'Budget', 'Route', 'Estimated total' ) : array( 'Budget', 'Rute sehari', 'Perkiraan total' ),
-		$en
-			? array(
-				array( 'Thrifty', 'Taman Bungkul, Surabaya City Library, Alun-alun Surabaya at dusk', 'IDR 20–50k' ),
-				array( 'Medium', 'Ten November Museum, Libreria Eatery and Uranus Bookstore, UYCC Art Gallery', 'IDR 90–200k' ),
-				array( 'Relaxed', 'Blue Doors, Orasis Art Space, The Library', 'IDR 200–300k' ),
-			)
-			: array(
-				array( 'Hemat', 'Taman Bungkul, Perpustakaan Kota, Alun-alun Surabaya saat senja', 'Rp20–50 ribu' ),
-				array( 'Sedang', 'Museum Sepuluh Nopember, Libreria Eatery dan Toko Buku Uranus, UYCC Art Gallery', 'Rp90–200 ribu' ),
-				array( 'Longgar', 'Blue Doors, Orasis Art Space, The Library', 'Rp200–300 ribu' ),
-			)
+
+	/* 1. Pembuka */
+	$hero = b_section( 'me-section me-sec-green me-about-hero me-page-hero',
+		b_html( '<span class="me-about-float me-about-float--a" data-sticker="camera" aria-hidden="true"></span><span class="me-about-float me-about-float--b" data-sticker="book" aria-hidden="true"></span><span class="me-about-float me-about-float--c" data-sticker="daisy" aria-hidden="true"></span>' )
+		. b_p( $en ? 'Activity ideas' : 'Ide aktivitas', 'me-kicker' )
+		. b_h( $en ? '18 ways to escape the screen for a while.' : '18 cara kabur sebentar dari layar.', 1, 'me-title me-about-title' )
+		. b_p( $en
+			? 'Small activities to fill a 2–4 hour escape in Surabaya, each with a place to go and a simple way to enjoy it. Costs are estimates per person and do not include transport.'
+			: 'Aktivitas kecil untuk mengisi micro escape 2–4 jam di Surabaya, lengkap dengan tempat dan cara menikmatinya. Biaya adalah estimasi per orang, belum termasuk transportasi.', 'me-lede' )
+		. b_html( '<div class="me-page-hero-btns"><a class="me-btn me-btn--sun" href="#ide">' . ( $en ? 'See the ideas' : 'Lihat idenya' ) . '</a><a class="me-btn" href="#rute">' . ( $en ? 'Routes by budget' : 'Rute sesuai budget' ) . '</a></div>' )
 	);
-	$out .= b_h( $en ? 'Tips for a micro escape in Surabaya' : 'Tips micro escape di Surabaya', 2 );
-	$out .= b_list( $en
+
+	/* 2. Kartu aktivitas + filter kategori */
+	$chips = '<button type="button" class="me-chip" data-idea-cat="all" aria-pressed="true">' . ( $en ? 'All' : 'Semua' ) . ' <span>18</span></button>';
+	$count = array_count_values( array_map( function ( $r ) { return $r[4]; }, $rows ) );
+	foreach ( $cats as $k => $c ) {
+		$chips .= '<button type="button" class="me-chip" data-idea-cat="' . $k . '" aria-pressed="false" style="--me-c:' . $c[1] . '"><i aria-hidden="true"></i>' . $c[0] . ' <span>' . $count[ $k ] . '</span></button>';
+	}
+	$free  = $en ? 'Free' : 'Gratis';
+	$cards = '';
+	foreach ( $rows as $r ) {
+		$is_free = 0 === strpos( $r[3], $free );
+		$cards  .= '<li class="me-idea" data-cat="' . $r[4] . '" style="--me-c:' . $cats[ $r[4] ][1] . '">'
+			. '<span class="me-idea-art" data-sticker="' . $r[5] . '" aria-hidden="true"></span>'
+			. '<span class="me-idea-price' . ( $is_free ? ' is-free' : '' ) . '">' . $r[3] . '</span>'
+			. '<span class="me-idea-cat">' . $cats[ $r[4] ][0] . '</span>'
+			. '<h3>' . $r[0] . '</h3>'
+			. '<p class="me-idea-where"><span>' . ( $en ? 'Where' : 'Di mana' ) . '</span>' . $r[1] . '</p>'
+			. '<p class="me-idea-how"><span>' . ( $en ? 'How' : 'Caranya' ) . '</span>' . $r[2] . '</p>'
+			. '</li>';
+	}
+	$ideas = b_section( 'me-section me-sec-cream',
+		b_p( $en ? 'Pick one' : 'Pilih satu', 'me-kicker' )
+		. b_h( $en ? 'What do you feel like doing?' : 'Lagi pengin ngapain?', 2, 'me-title' )
+		. b_html( '<div class="me-idea-filter" role="group" aria-label="' . ( $en ? 'Filter by category' : 'Saring kategori' ) . '">' . $chips . '</div><ul class="me-ideas" data-me-ideas>' . $cards . '</ul>' ),
+		'ide'
+	);
+
+	/* 3. Rute sehari */
+	$routes = $en
 		? array(
-			'Go in the morning or late afternoon: midday in Surabaya is very hot.',
-			'Carry an umbrella in the rainy season, and pick indoor spots (cafés, the library, museums, galleries) when it rains.',
-			'Switch your phone to airplane mode for the whole escape; take one photo at the end if you want a memory.',
-			'Check opening hours before you go: the Ten November Museum and Orasis are closed on Mondays, and Orasis requires a reservation.',
-			'Bring a refillable water bottle and take your rubbish home.',
-			'At thrift shops, check seams, stains, and zips, and only buy through official accounts.',
-			'Walking tours in Kota Lama are mentioned in Suara Surabaya\'s coverage of the old town revitalisation.',
+			array( 'Thrifty', 'IDR 20–50k', array( 'Taman Bungkul', 'Surabaya City Library', 'Alun-alun Surabaya at dusk' ) ),
+			array( 'Medium', 'IDR 90–200k', array( 'Ten November Museum', 'Libreria Eatery &amp; Uranus Bookstore', 'UYCC Art Gallery' ) ),
+			array( 'Relaxed', 'IDR 200–300k', array( 'Blue Doors', 'Orasis Art Space', 'The Library' ) ),
 		)
 		: array(
-			'Pergi pagi atau sore: siang hari Surabaya sangat terik.',
-			'Bawa payung saat musim hujan, dan pilih spot indoor (kafe, perpustakaan, museum, galeri) kalau hujan.',
-			'Nyalakan mode pesawat selama micro escape; ambil satu foto di akhir kalau ingin kenang-kenangan.',
-			'Cek jam buka sebelum berangkat: Museum Sepuluh Nopember dan Orasis tutup hari Senin, dan Orasis wajib reservasi.',
-			'Bawa botol minum isi ulang dan bawa pulang sampahmu.',
-			'Di thrift shop, cek jahitan, noda, dan ritsleting, dan bertransaksi hanya lewat akun resmi.',
-			'Penyelenggara walking tour Kota Lama disebut dalam liputan Suara Surabaya tentang revitalisasi Kota Lama.',
-		) );
-	return $out;
+			array( 'Hemat', 'Rp20–50 ribu', array( 'Taman Bungkul', 'Perpustakaan Kota', 'Alun-alun Surabaya saat senja' ) ),
+			array( 'Sedang', 'Rp90–200 ribu', array( 'Museum Sepuluh Nopember', 'Libreria Eatery &amp; Toko Buku Uranus', 'UYCC Art Gallery' ) ),
+			array( 'Longgar', 'Rp200–300 ribu', array( 'Blue Doors', 'Orasis Art Space', 'The Library' ) ),
+		);
+	$times = $en ? array( 'Morning', 'Midday', 'Afternoon' ) : array( 'Pagi', 'Siang', 'Sore' );
+	$rt    = '';
+	foreach ( $routes as $r ) {
+		$stops = '';
+		foreach ( $r[2] as $i => $st ) {
+			$stops .= '<li><span>' . $times[ $i ] . '</span>' . $st . '</li>';
+		}
+		$rt .= '<li class="me-route-card"><div class="me-route-top"><h3>' . $r[0] . '</h3><strong>' . $r[1] . '</strong></div><ol>' . $stops . '</ol></li>';
+	}
+	$route = b_section( 'me-section me-sec-sun',
+		b_p( $en ? 'One-day routes' : 'Rute sehari', 'me-kicker' )
+		. b_h( $en ? 'Three routes, three budgets' : 'Tiga rute, tiga budget', 2, 'me-title' )
+		. b_p( $en ? 'Estimated total per person, not including transport.' : 'Perkiraan total per orang, belum termasuk transportasi.', 'me-lede' )
+		. b_html( '<ul class="me-route-cards">' . $rt . '</ul>' ),
+		'rute'
+	);
+
+	/* 4. Tips */
+	$tips = $en
+		? array(
+			array( 'sun', 'Go in the morning or late afternoon: midday in Surabaya is very hot.' ),
+			array( 'leaf', 'Carry an umbrella in the rainy season, and pick indoor spots (cafés, the library, museums, galleries) when it rains.' ),
+			array( 'phone', 'Switch your phone to airplane mode for the whole escape; take one photo at the end if you want a memory.' ),
+			array( 'ticket', 'Check opening hours before you go: the Ten November Museum and Orasis are closed on Mondays, and Orasis requires a reservation.' ),
+			array( 'tree', 'Bring a refillable water bottle and take your rubbish home.' ),
+			array( 'shirt', 'At thrift shops, check seams, stains, and zips, and only buy through official accounts.' ),
+			array( 'monument', 'Walking tours in Kota Lama are mentioned in Suara Surabaya&#8217;s coverage of the old town revitalisation.' ),
+		)
+		: array(
+			array( 'sun', 'Pergi pagi atau sore: siang hari Surabaya sangat terik.' ),
+			array( 'leaf', 'Bawa payung saat musim hujan, dan pilih spot indoor (kafe, perpustakaan, museum, galeri) kalau hujan.' ),
+			array( 'phone', 'Nyalakan mode pesawat selama micro escape; ambil satu foto di akhir kalau ingin kenang-kenangan.' ),
+			array( 'ticket', 'Cek jam buka sebelum berangkat: Museum Sepuluh Nopember dan Orasis tutup hari Senin, dan Orasis wajib reservasi.' ),
+			array( 'tree', 'Bawa botol minum isi ulang dan bawa pulang sampahmu.' ),
+			array( 'shirt', 'Di thrift shop, cek jahitan, noda, dan ritsleting, dan bertransaksi hanya lewat akun resmi.' ),
+			array( 'monument', 'Penyelenggara walking tour Kota Lama disebut dalam liputan Suara Surabaya tentang revitalisasi Kota Lama.' ),
+		);
+	$tp = '';
+	foreach ( $tips as $t ) {
+		$tp .= '<li><span class="me-tip-art" data-sticker="' . $t[0] . '" aria-hidden="true"></span><p>' . $t[1] . '</p></li>';
+	}
+	$tip = b_section( 'me-section me-sec-green',
+		b_p( $en ? 'Before you go' : 'Sebelum berangkat', 'me-kicker' )
+		. b_h( $en ? 'Tips for a micro escape in Surabaya' : 'Tips micro escape di Surabaya', 2, 'me-title' )
+		. b_html( '<ul class="me-tips">' . $tp . '</ul>'
+			. '<div class="me-page-cta"><p>' . ( $en ? 'Still not sure which one to pick?' : 'Masih bingung pilih yang mana?' ) . '</p><button type="button" class="me-btn me-btn--sun" data-open-chat="">' . ( $en ? 'Ask Escape Buddy' : 'Tanya Teman Kabur' ) . '</button></div>' )
+	);
+
+	return $hero . $ideas . $route . $tip;
 }
 
 /* =========================================================
@@ -356,10 +451,18 @@ function me_ideas( $L ) {
  * ======================================================= */
 function me_spots_page( $L ) {
 	$en = 'en' === $L;
-	return b_p( $en
-		? 'All 15 spots in one place. Filter by mood, budget, and area, then open a spot for its address, opening hours, facilities, and map.'
-		: 'Semua 15 spot dalam satu tempat. Saring berdasarkan mood, budget, dan area, lalu buka spotnya untuk melihat alamat, jam buka, fasilitas, dan peta.' )
-		. b_shortcode( '[me_spots]' );
+	return b_section( 'me-section me-sec-green me-about-hero me-page-hero',
+		b_html( '<span class="me-about-float me-about-float--a" data-sticker="pin" aria-hidden="true"></span><span class="me-about-float me-about-float--b" data-sticker="coffee" aria-hidden="true"></span><span class="me-about-float me-about-float--c" data-sticker="tree" aria-hidden="true"></span>' )
+		. b_p( $en ? 'All spots' : 'Semua spot', 'me-kicker' )
+		. b_h( $en ? '15 places to escape to in Surabaya.' : '15 tempat buat kabur sebentar di Surabaya.', 1, 'me-title me-about-title' )
+		. b_p( $en
+			? 'All 15 spots in one place. Filter by mood, budget, and area, then open a spot for its address, opening hours, facilities, and map.'
+			: 'Semua 15 spot dalam satu tempat. Saring berdasarkan mood, budget, dan area, lalu buka spotnya untuk melihat alamat, jam buka, fasilitas, dan peta.', 'me-lede' )
+	)
+	. b_section( 'me-section me-sec-cream me-spots-sec', b_shortcode( '[me_spots]' ), 'spot' )
+	. b_section( 'me-section me-about-end me-page-end',
+		b_html( '<div class="me-about-cta"><h2 class="me-title me-diecut">' . ( $en ? 'Know a spot we missed?' : 'Tahu spot yang belum ada?' ) . '</h2><p>' . ( $en ? 'Share it with us, or let Escape Buddy pick one for you.' : 'Bagikan ke kami, atau biar Teman Kabur yang pilihkan untukmu.' ) . '</p><div class="me-about-cta-btns"><a class="me-btn me-btn--sun" href="{{URL:submit}}">' . ( $en ? 'Submit a spot' : 'Kirim spot' ) . '</a><button type="button" class="me-btn" data-open-chat="">' . ( $en ? 'Ask Escape Buddy' : 'Tanya Teman Kabur' ) . '</button></div></div>' )
+	);
 }
 
 function me_about( $L ) {
@@ -567,14 +670,38 @@ function me_about( $L ) {
 }
 
 function me_submit( $L ) {
-	$en = 'en' === $L;
-	return b_p( $en
-		? 'Know a café, park, shop, or corner of Surabaya that is perfect for a 2–4 hour escape? Tell us about it. We check every submission (location, opening hours, prices) before adding it to the site.'
-		: 'Tahu kafe, taman, toko, atau sudut Surabaya yang pas untuk kabur 2–4 jam? Ceritakan ke kami. Setiap usulan kami cek dulu (lokasi, jam buka, harga) sebelum ditambahkan ke website.' )
-		. b_shortcode( '{{FORM}}' )
+	$en    = 'en' === $L;
+	$steps = $en
+		? array( array( 'You send it', 'Fill in the form with the spot name, location, and why it is great.' ), array( 'We check it', 'We verify the location, opening hours, and prices.' ), array( 'It goes live', 'Once it checks out, the spot is added to the site.' ) )
+		: array( array( 'Kamu kirim', 'Isi form dengan nama spot, lokasi, dan alasan kenapa spot ini asyik.' ), array( 'Kami cek', 'Lokasi, jam buka, dan harga kami pastikan dulu.' ), array( 'Spot tayang', 'Kalau sudah sesuai, spot ditambahkan ke website.' ) );
+	$good  = $en
+		? array( 'Fits a 2–4 hour visit', 'Somewhere you can enjoy with your phone away', 'Affordable, or at least worth it', 'In Surabaya' )
+		: array( 'Pas untuk kunjungan 2–4 jam', 'Bisa dinikmati tanpa pegang HP', 'Terjangkau, atau setidaknya sepadan', 'Ada di Surabaya' );
+	$st = '';
+	foreach ( $steps as $i => $x ) {
+		$st .= '<li><span class="me-about-num">' . ( $i + 1 ) . '</span><div><h3>' . $x[0] . '</h3><p>' . $x[1] . '</p></div></li>';
+	}
+	$gd = '';
+	foreach ( $good as $g ) {
+		$gd .= '<li>' . $g . '</li>';
+	}
+	return b_section( 'me-section me-sec-green me-about-hero me-page-hero',
+		b_html( '<span class="me-about-float me-about-float--a" data-sticker="heart" aria-hidden="true"></span><span class="me-about-float me-about-float--b" data-sticker="pin" aria-hidden="true"></span><span class="me-about-float me-about-float--c" data-sticker="sparkle" aria-hidden="true"></span>' )
+		. b_p( $en ? 'Submit a spot' : 'Kirim spot', 'me-kicker' )
+		. b_h( $en ? 'Got a secret spot?' : 'Punya spot rahasia?', 1, 'me-title me-about-title' )
 		. b_p( $en
+			? 'Know a café, park, shop, or corner of Surabaya that is perfect for a 2–4 hour escape? Tell us about it. We check every submission (location, opening hours, prices) before adding it to the site.'
+			: 'Tahu kafe, taman, toko, atau sudut Surabaya yang pas untuk kabur 2–4 jam? Ceritakan ke kami. Setiap usulan kami cek dulu (lokasi, jam buka, harga) sebelum ditambahkan ke website.', 'me-lede' )
+	)
+	. b_section( 'me-section me-sec-cream me-submit-sec',
+		b_html( '<div class="me-submit"><aside class="me-submit-side"><h2>' . ( $en ? 'What happens next' : 'Setelah kamu kirim' ) . '</h2><ol class="me-submit-steps">' . $st . '</ol>'
+			. '<div class="me-submit-good"><span class="me-about-rule-pin" data-sticker="sparkle" aria-hidden="true"></span><h3>' . ( $en ? 'A good micro escape spot is…' : 'Spot micro escape yang pas itu…' ) . '</h3><ul>' . $gd . '</ul></div></aside><div class="me-submit-form">' )
+		. b_shortcode( '{{FORM}}' )
+		. b_html( '<p class="me-submit-privacy">' . ( $en
 			? 'Your name and email are only used to contact you about your submission.'
-			: 'Nama dan email hanya kami pakai untuk menghubungimu soal usulan spot ini.', 'me-note' );
+			: 'Nama dan email hanya kami pakai untuk menghubungimu soal usulan spot ini.' ) . '</p></div></div>' ),
+		'form'
+	);
 }
 
 /* =========================================================
@@ -631,24 +758,24 @@ return array(
 			'en' => array( 'title' => 'Home', 'slug' => 'home', 'order' => 0, 'landing' => true, 'content' => me_home( 'en' ) ),
 		),
 		'mood'   => array(
-			'id' => array( 'title' => 'Mood Guide', 'slug' => 'mood-guide', 'order' => 1, 'content' => me_mood_guide( 'id' ) ),
-			'en' => array( 'title' => 'Mood Guide', 'slug' => 'mood-guide-en', 'order' => 1, 'content' => me_mood_guide( 'en' ) ),
+			'id' => array( 'title' => 'Mood Guide', 'slug' => 'mood-guide', 'order' => 1, 'landing' => true, 'content' => me_mood_guide( 'id' ) ),
+			'en' => array( 'title' => 'Mood Guide', 'slug' => 'mood-guide-en', 'order' => 1, 'landing' => true, 'content' => me_mood_guide( 'en' ) ),
 		),
 		'spots'  => array(
-			'id' => array( 'title' => 'Semua Spot', 'slug' => 'semua-spot', 'order' => 2, 'content' => me_spots_page( 'id' ) ),
-			'en' => array( 'title' => 'All Spots', 'slug' => 'all-spots', 'order' => 2, 'content' => me_spots_page( 'en' ) ),
+			'id' => array( 'title' => 'Semua Spot', 'slug' => 'semua-spot', 'order' => 2, 'landing' => true, 'content' => me_spots_page( 'id' ) ),
+			'en' => array( 'title' => 'All Spots', 'slug' => 'all-spots', 'order' => 2, 'landing' => true, 'content' => me_spots_page( 'en' ) ),
 		),
 		'ideas'  => array(
-			'id' => array( 'title' => 'Ide Aktivitas', 'slug' => 'ide-aktivitas', 'order' => 3, 'content' => me_ideas( 'id' ) ),
-			'en' => array( 'title' => 'Activity Ideas', 'slug' => 'activity-ideas', 'order' => 3, 'content' => me_ideas( 'en' ) ),
+			'id' => array( 'title' => 'Ide Aktivitas', 'slug' => 'ide-aktivitas', 'order' => 3, 'landing' => true, 'content' => me_ideas( 'id' ) ),
+			'en' => array( 'title' => 'Activity Ideas', 'slug' => 'activity-ideas', 'order' => 3, 'landing' => true, 'content' => me_ideas( 'en' ) ),
 		),
 		'about'  => array(
 			'id' => array( 'title' => 'Tentang', 'slug' => 'tentang', 'order' => 4, 'landing' => true, 'content' => me_about( 'id' ) ),
 			'en' => array( 'title' => 'About', 'slug' => 'about', 'order' => 4, 'landing' => true, 'content' => me_about( 'en' ) ),
 		),
 		'submit' => array(
-			'id' => array( 'title' => 'Kirim Spot', 'slug' => 'kirim-spot', 'order' => 5, 'content' => me_submit( 'id' ) ),
-			'en' => array( 'title' => 'Submit a Spot', 'slug' => 'submit-a-spot', 'order' => 5, 'content' => me_submit( 'en' ) ),
+			'id' => array( 'title' => 'Kirim Spot', 'slug' => 'kirim-spot', 'order' => 5, 'landing' => true, 'content' => me_submit( 'id' ) ),
+			'en' => array( 'title' => 'Submit a Spot', 'slug' => 'submit-a-spot', 'order' => 5, 'landing' => true, 'content' => me_submit( 'en' ) ),
 		),
 	),
 	'categories' => array( 'id' => 'Spot', 'en' => 'Spots' ),

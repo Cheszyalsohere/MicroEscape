@@ -87,9 +87,23 @@
     });
   }
 
+  /* ---- Filter kategori di halaman Ide Aktivitas ---- */
+  document.querySelectorAll("[data-me-ideas]").forEach((list) => {
+    const bar = list.previousElementSibling;
+    if (!bar) return;
+    const cards = [...list.children];
+    bar.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-idea-cat]");
+      if (!b) return;
+      const cat = b.dataset.ideaCat;
+      bar.querySelectorAll("[data-idea-cat]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      cards.forEach((c) => { c.hidden = cat !== "all" && c.dataset.cat !== cat; });
+    });
+  });
+
   /* ---- Muncul saat di-scroll ---- */
   if (!reduced && "IntersectionObserver" in window) {
-    const targets = document.querySelectorAll(".me-section .me-title, .me-section .me-lede, .me-moods > li, .me-steps > li, .me-routes > li, .me-spot-card, .me-map, .entry-content > .wp-block-table");
+    const targets = document.querySelectorAll(".me-section .me-title, .me-section .me-lede, .me-moods > li, .me-steps > li, .me-routes > li, .me-spot-card, .me-map, .entry-content > .wp-block-table, .me-route-cards > li, .me-tips > li, .me-about-goals > li, .me-about-who > li, .me-about-feats > li, .me-mg");
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (!en.isIntersecting) return;
