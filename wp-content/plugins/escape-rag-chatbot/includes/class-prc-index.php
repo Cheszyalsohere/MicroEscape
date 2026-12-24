@@ -88,7 +88,7 @@ class PRC_Index {
 
 		$extra = (string) get_option( 'prc_extra_kb', '' );
 		if ( '' !== trim( $extra ) ) {
-			self::store_chunks( 0, 'kb', '', __( 'Knowledge base tambahan', 'prodi-rag-chatbot' ), home_url( '/' ), $extra );
+			self::store_chunks( 0, 'kb', '', __( 'Knowledge base tambahan', 'escape-rag-chatbot' ), home_url( '/' ), $extra );
 		}
 
 		return (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . self::table() ); // phpcs:ignore
@@ -100,7 +100,7 @@ class PRC_Index {
 		if ( '' === $text ) {
 			return;
 		}
-		self::store_chunks( $post->ID, $post->post_type, $lang, get_the_title( $post ), get_permalink( $post ), $text );
+		self::store_chunks( $post->ID, $post->post_type, $lang, html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ), get_permalink( $post ), $text );
 	}
 
 	/** Ubah HTML/blok Gutenberg menjadi teks biasa. */
@@ -192,6 +192,81 @@ class PRC_Index {
 	}
 
 	/**
+	 * Perluasan kueri (query expansion): kata mood/kebutuhan sehari-hari dipetakan ke kata yang
+	 * dipakai di konten spot, misalnya "capek" → tenang/overwhelmed, "murah" → gratis/hemat.
+	 */
+	private static function synonyms( $term ) {
+		static $map = null;
+		if ( null === $map ) {
+			$raw = array(
+				'overwhelmed' => 'tenang sepi distraksi',
+				'capek'       => 'tenang overwhelmed',
+				'lelah'       => 'tenang overwhelmed',
+				'stres'       => 'tenang overwhelmed',
+				'stress'      => 'tenang overwhelmed quiet',
+				'pusing'      => 'tenang overwhelmed',
+				'tenang'      => 'overwhelmed sepi',
+				'quiet'       => 'calm overwhelmed',
+				'calm'        => 'quiet overwhelmed',
+				'tired'       => 'quiet overwhelmed',
+				'bosan'       => 'bored seru thrift buku',
+				'bosen'       => 'bored seru thrift buku',
+				'gabut'       => 'bored seru thrift',
+				'bored'       => 'bosan fun thrift',
+				'boring'      => 'bored fun',
+				'sendiri'     => 'lonely solo time',
+				'sendirian'   => 'lonely solo time',
+				'kesepian'    => 'lonely solo sendiri',
+				'lonely'      => 'solo time sendiri',
+				'alone'       => 'solo lonely time',
+				'solo'        => 'lonely time',
+				'kreatif'     => 'creative seni sketsa museum',
+				'creative'    => 'kreatif art sketch museum',
+				'gambar'      => 'sketsa sketchwalk seni',
+				'sketsa'      => 'sketchwalk creative',
+				'alam'        => 'taman fresh mangrove',
+				'segar'       => 'fresh taman alam',
+				'fresh'       => 'taman park nature',
+				'nature'      => 'park fresh mangrove',
+				'outdoor'     => 'taman park fresh',
+				'murah'       => 'gratis hemat',
+				'hemat'       => 'gratis murah',
+				'cheap'       => 'free budget',
+				'free'        => 'gratis',
+				'gratis'      => 'free hemat',
+				'kopi'        => 'coffee kafe',
+				'ngopi'       => 'coffee kopi kafe',
+				'cafe'        => 'coffee kafe',
+				'kafe'        => 'coffee cafe',
+				'baca'        => 'buku reading perpustakaan',
+				'read'        => 'book reading library',
+				'buku'        => 'book reading',
+				'foto'        => 'fotografi photography',
+				'photo'       => 'photography',
+				'belanja'     => 'thrift shopping',
+				'baju'        => 'thrift vintage',
+				'clothes'     => 'thrift vintage',
+				'sejarah'     => 'museum history',
+				'history'     => 'museum sejarah',
+				'hujan'       => 'indoor',
+				'rain'        => 'indoor',
+				'jalan'       => 'walk jogging',
+				'olahraga'    => 'jogging',
+				'pacar'       => 'date',
+				'teman'       => 'date',
+			);
+			$map = array();
+			foreach ( $raw as $k => $v ) {
+				$key = self::tokenize( $k );
+				if ( $key ) {
+					$map[ $key[0] ] = self::tokenize( $v );
+				}
+			}
+		}
+		return isset( $map[ $term ] ) ? $map[ $term ] : array();
+	}
+
+	/**
 	 * Cari chunk paling relevan dengan BM25.
 	 *
 	 * @return array[] chunk + 'score', urut dari skor tertinggi.
@@ -200,27 +275,8 @@ class PRC_Index {
 		global $wpdb;
 		$q_terms = self::tokenize( $query );
 		// Perluasan sinonim sederhana (query expansion) untuk kata yang sering ditanyakan.
-		$synonyms = array(
-			'kerja'  => array( 'karier', 'profesi' ),
-			'karir'  => array( 'karier' ),
-			'job'    => array( 'career' ),
-			'work'   => array( 'career' ),
-			'biaya'  => array( 'ukt' ),
-			'bayar'  => array( 'ukt' ),
-			'fee'    => array( 'tuition' ),
-			'cost'   => array( 'tuition' ),
-			'lokasi' => array( 'alamat', 'kampus' ),
-			'mana'   => array( 'alamat' ),
-			'where'  => array( 'address' ),
-			'sks'    => array( 'studi' ),
-			'credit' => array( 'sks' ),
-			'apply'  => array( 'admission' ),
-			'masuk'  => array( 'jalur', 'daftar' ),
-		);
 		foreach ( $q_terms as $t ) {
-			if ( isset( $synonyms[ $t ] ) ) {
-				$q_terms = array_merge( $q_terms, $synonyms[ $t ] );
-			}
+			$q_terms = array_merge( $q_terms, self::synonyms( $t ) );
 		}
 		$q_terms = array_values( array_unique( $q_terms ) );
 		if ( empty( $q_terms ) ) {

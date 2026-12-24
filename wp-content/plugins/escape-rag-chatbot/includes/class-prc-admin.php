@@ -1,6 +1,6 @@
 <?php
 /**
- * Halaman pengaturan: Pengaturan → Prodi RAG Chatbot.
+ * Halaman pengaturan: Pengaturan → Micro Escape Chatbot.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -17,7 +17,7 @@ class PRC_Admin {
 	}
 
 	public static function menu() {
-		add_options_page( 'Prodi RAG Chatbot', 'Prodi RAG Chatbot', 'manage_options', 'prodi-rag-chatbot', array( __CLASS__, 'page' ) );
+		add_options_page( 'Micro Escape Chatbot', 'Micro Escape Chatbot', 'manage_options', 'escape-rag-chatbot', array( __CLASS__, 'page' ) );
 	}
 
 	public static function register() {
@@ -39,7 +39,7 @@ class PRC_Admin {
 		}
 		check_admin_referer( 'prc_reindex' );
 		$n = PRC_Index::reindex_all();
-		wp_safe_redirect( add_query_arg( array( 'page' => 'prodi-rag-chatbot', 'prc_indexed' => $n ), admin_url( 'options-general.php' ) ) );
+		wp_safe_redirect( add_query_arg( array( 'page' => 'escape-rag-chatbot', 'prc_indexed' => $n ), admin_url( 'options-general.php' ) ) );
 		exit;
 	}
 
@@ -51,7 +51,7 @@ class PRC_Admin {
 		$q       = isset( $_POST['q'] ) ? sanitize_text_field( wp_unslash( $_POST['q'] ) ) : '';
 		$results = PRC_Index::search( $q, '', (int) get_option( 'prc_top_k', 4 ) );
 		set_transient( 'prc_test_' . get_current_user_id(), array( 'q' => $q, 'results' => $results ), 300 );
-		wp_safe_redirect( add_query_arg( array( 'page' => 'prodi-rag-chatbot', 'prc_tested' => 1 ), admin_url( 'options-general.php' ) ) );
+		wp_safe_redirect( add_query_arg( array( 'page' => 'escape-rag-chatbot', 'prc_tested' => 1 ), admin_url( 'options-general.php' ) ) );
 		exit;
 	}
 
@@ -59,7 +59,7 @@ class PRC_Admin {
 		$key_set = '' !== get_option( 'prc_api_key', '' ) || defined( 'PRC_GROQ_API_KEY' );
 		?>
 		<div class="wrap">
-			<h1>Prodi RAG Chatbot</h1>
+			<h1>Micro Escape Chatbot</h1>
 			<p>Chatbot ini memakai teknik <strong>RAG (Retrieval-Augmented Generation)</strong>:
 				(1) semua halaman &amp; post dipecah jadi potongan teks, (2) saat ada pertanyaan, potongan paling relevan dicari dengan algoritma <strong>BM25</strong>,
 				(3) potongan itu dikirim sebagai konteks ke model <strong>Llama</strong> lewat <strong>Groq API</strong>, sehingga jawaban berdasar isi website.</p>
@@ -80,7 +80,7 @@ class PRC_Admin {
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<input type="hidden" name="action" value="prc_test">
 				<?php wp_nonce_field( 'prc_test' ); ?>
-				<input type="text" name="q" class="regular-text" placeholder="contoh: akreditasi prodi">
+				<input type="text" name="q" class="regular-text" placeholder="contoh: lagi overwhelmed budget 50 ribu">
 				<?php submit_button( 'Cari', 'secondary', 'submit', false ); ?>
 			</form>
 			<?php

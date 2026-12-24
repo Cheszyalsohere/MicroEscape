@@ -118,6 +118,17 @@
 	close.addEventListener('click', function () { setOpen(false); toggle.focus(); });
 	document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) setOpen(false); });
 
+	// Tombol mana pun di halaman dengan atribut data-open-chat membuka chat.
+	// Kalau atributnya berisi teks (misal data-open-chat="Aku lagi bosan"), teks itu langsung dikirim.
+	document.addEventListener('click', function (e) {
+		var trigger = e.target.closest ? e.target.closest('[data-open-chat]') : null;
+		if (!trigger) return;
+		e.preventDefault();
+		setOpen(true);
+		var preset = trigger.getAttribute('data-open-chat');
+		if (preset) send(preset);
+	});
+
 	form.addEventListener('submit', function (e) {
 		e.preventDefault();
 		send(input.value);

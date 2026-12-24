@@ -1,404 +1,510 @@
 <?php
 /**
- * Konten portal ID/EN.
- *
- * Sumber fakta (cek ulang sebelum presentasi):
- * - https://unair.ac.id/mengenal-prodi-ilmu-informasi-dan-perpustakaan-unair-yang-terakreditasi-internasional/
- * - https://unair.ac.id/kenali-keunggulan-prodi-ilmu-informasi-dan-perpustakaan-unair/
- * - https://unair.ac.id/3-prodi-fisip-unair-resmi-terakreditasi-internasional-fibaa/
+ * Konten Micro Escape Surabaya (Indonesia + English).
+ * Placeholder {{URL:kunci}} (halaman) dan {{SPOT:kunci}} (spot) diganti dengan permalink oleh setup.php.
  */
 
-$u = function ( $path ) {
-	return esc_url( home_url( $path ) );
-};
+$spots = require __DIR__ . '/spots.php';
 
-$maps = '<div class="pp-map"><iframe src="https://maps.google.com/maps?q=FISIP%20Universitas%20Airlangga%20Kampus%20Dharmawangsa%20Surabaya&amp;z=16&amp;output=embed" title="{{T}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>';
-
-/* =========================================================
- * BERANDA / HOME
- * ======================================================= */
-$home_id =
-	b_group( 'pp-section pp-hero',
-		b_p( 'FISIP · Universitas Airlangga', 'pp-eyebrow' )
-		. b_h( 'Ilmu Informasi dan Perpustakaan', 1 )
-		. b_p( 'Belajar mengelola, menata, dan membuka akses informasi — dari perpustakaan dan arsip hingga data dan pengetahuan digital. Program studi S1 di Kampus Dharmawangsa, Surabaya.' )
-		. b_buttons( array(
-			array( 'Info Pendaftaran', $u( '/penerimaan/' ) ),
-			array( 'Lihat Kurikulum', $u( '/kurikulum/' ), true ),
-		) )
-		. b_columns( 'pp-stats', array(
-			b_p( '<strong>2003</strong>Tahun berdiri' ),
-			b_p( '<strong>Unggul</strong>Akreditasi nasional' ),
-			b_p( '<strong>FIBAA</strong>Akreditasi internasional' ),
-			b_p( '<strong>144+</strong>SKS beban studi' ),
-		) )
-	)
-	. b_group( 'pp-section',
-		b_p( 'Kenapa IIP UNAIR', 'pp-eyebrow' )
-		. b_h( 'Dua disiplin dalam satu program studi' )
-		. b_p( 'IIP UNAIR memadukan ilmu perpustakaan dan ilmu informasi, sehingga lulusannya siap bekerja di lembaga informasi tradisional maupun di industri berbasis data.' )
-		. b_columns( 'pp-cards', array(
-			b_card( '📚', 'Perpustakaan modern', 'Organisasi informasi, katalogisasi, layanan pemustaka, hingga perpustakaan digital.' ),
-			b_card( '🗂️', 'Arsip & rekod', 'Manajemen arsip dan rekod, preservasi, serta tata kelola dokumen organisasi.' ),
-			b_card( '💡', 'Informasi & pengetahuan', 'Temu kembali informasi, manajemen pengetahuan, literasi informasi, dan analisis data.' ),
-		), 'pp-card' )
-	)
-	. b_group( 'pp-section pp-alt pp-video',
-		b_p( 'Video', 'pp-eyebrow' )
-		. b_h( 'Kenal lebih dekat' )
-		. b_p( 'Tonton gambaran kehidupan kampus dan kegiatan belajar di Universitas Airlangga.' )
-		. b_shortcode( '[pp_video]' )
-	)
-	. b_group( 'pp-section',
-		b_p( 'Prospek karier', 'pp-eyebrow' )
-		. b_h( 'Lulusan bisa berkarier sebagai' )
-		. b_list( array( 'Pustakawan', 'Arsiparis & records manager', 'Manajer informasi', 'Knowledge manager', 'Analis data & informasi', 'Peneliti', 'Kurator konten digital', 'Konsultan dokumentasi' ), 'pp-chips' )
-		. b_buttons( array( array( 'Selengkapnya', $u( '/prospek-karier/' ), true ) ) )
-	)
-	. b_group( 'pp-section pp-alt pp-news',
-		b_p( 'Berita', 'pp-eyebrow' )
-		. b_h( 'Kabar terbaru' )
-		. b_latest_posts()
-	)
-	. b_group( 'pp-section pp-cta',
-		b_h( 'Punya pertanyaan?' )
-		. b_p( 'Tanya langsung ke <strong>Asisten IIP</strong> (ikon chat di pojok kanan bawah) atau kirim pesan lewat formulir kontak.' )
-		. b_buttons( array( array( 'Hubungi Kami', $u( '/kontak/' ) ) ) )
-	);
-
-$home_en =
-	b_group( 'pp-section pp-hero',
-		b_p( 'FISIP · Universitas Airlangga', 'pp-eyebrow' )
-		. b_h( 'Library and Information Science', 1 )
-		. b_p( 'Learn to manage, organise, and open access to information — from libraries and archives to data and digital knowledge. An undergraduate program at the Dharmawangsa Campus, Surabaya.' )
-		. b_buttons( array(
-			array( 'Admissions', $u( '/en/admissions/' ) ),
-			array( 'View Curriculum', $u( '/en/curriculum/' ), true ),
-		) )
-		. b_columns( 'pp-stats', array(
-			b_p( '<strong>2003</strong>Year founded' ),
-			b_p( '<strong>Unggul</strong>National accreditation (Excellent)' ),
-			b_p( '<strong>FIBAA</strong>International accreditation' ),
-			b_p( '<strong>144+</strong>Credits (SKS)' ),
-		) )
-	)
-	. b_group( 'pp-section',
-		b_p( 'Why IIP UNAIR', 'pp-eyebrow' )
-		. b_h( 'Two disciplines in one program' )
-		. b_p( 'IIP UNAIR combines library science and information science, preparing graduates for traditional information institutions as well as data-driven industries.' )
-		. b_columns( 'pp-cards', array(
-			b_card( '📚', 'Modern libraries', 'Information organisation, cataloguing, user services, and digital libraries.' ),
-			b_card( '🗂️', 'Archives & records', 'Archives and records management, preservation, and organisational document governance.' ),
-			b_card( '💡', 'Information & knowledge', 'Information retrieval, knowledge management, information literacy, and data analysis.' ),
-		), 'pp-card' )
-	)
-	. b_group( 'pp-section pp-alt pp-video',
-		b_p( 'Video', 'pp-eyebrow' )
-		. b_h( 'Get to know us' )
-		. b_p( 'Watch a glimpse of campus life and learning at Universitas Airlangga.' )
-		. b_shortcode( '[pp_video]' )
-	)
-	. b_group( 'pp-section',
-		b_p( 'Careers', 'pp-eyebrow' )
-		. b_h( 'Graduates work as' )
-		. b_list( array( 'Librarians', 'Archivists & records managers', 'Information managers', 'Knowledge managers', 'Data & information analysts', 'Researchers', 'Digital content curators', 'Documentation consultants' ), 'pp-chips' )
-		. b_buttons( array( array( 'Learn more', $u( '/en/careers/' ), true ) ) )
-	)
-	. b_group( 'pp-section pp-alt pp-news',
-		b_p( 'News', 'pp-eyebrow' )
-		. b_h( 'Latest updates' )
-		. b_latest_posts()
-	)
-	. b_group( 'pp-section pp-cta',
-		b_h( 'Have a question?' )
-		. b_p( 'Ask the <strong>IIP Assistant</strong> (chat icon at the bottom right) or send us a message through the contact form.' )
-		. b_buttons( array( array( 'Contact Us', $u( '/en/contact/' ) ) ) )
-	);
-
-/* =========================================================
- * HALAMAN DALAM
- * ======================================================= */
-$about_id =
-	b_p( 'Program Studi S1 <strong>Ilmu Informasi dan Perpustakaan (IIP)</strong> berada di bawah Departemen Informasi dan Perpustakaan, Fakultas Ilmu Sosial dan Ilmu Politik (FISIP) Universitas Airlangga. Program studi ini berdiri pada tahun <strong>2003</strong> dan berlokasi di Kampus Dharmawangsa (Kampus B), Surabaya.' )
-	. b_h( 'Keunggulan' )
-	. b_list( array(
-		'Memadukan <strong>ilmu perpustakaan</strong> dan <strong>ilmu informasi</strong> dalam satu kurikulum.',
-		'Terakreditasi <strong>Unggul</strong> secara nasional.',
-		'Meraih akreditasi internasional dari <strong>FIBAA</strong> (Foundation for International Business Administration Accreditation), lembaga akreditasi yang berbasis di Jerman.',
-		'Berada di lingkungan FISIP sehingga mahasiswa juga mendapat perspektif ilmu sosial dalam memahami perilaku informasi masyarakat.',
-	) )
-	. b_h( 'Tujuan pendidikan' )
-	. b_p( 'Menghasilkan lulusan yang mampu mengelola sistem informasi, perpustakaan, arsip, dan dokumentasi; menguasai teknologi informasi untuk layanan informasi; serta mampu melakukan penelitian di bidang informasi dan perpustakaan.' )
-	. b_h( 'Profil lulusan' )
-	. b_list( array( 'Pengelola perpustakaan dan pusat informasi', 'Pengelola arsip dan rekod organisasi', 'Analis dan manajer informasi/pengetahuan', 'Peneliti bidang informasi' ) )
-	. b_p( 'Catatan: portal ini adalah proyek tugas mahasiswa. Informasi resmi terbaru tersedia di <a href="https://fisip.unair.ac.id" target="_blank" rel="noopener">fisip.unair.ac.id</a> dan <a href="https://unair.ac.id" target="_blank" rel="noopener">unair.ac.id</a>.', 'pp-note' );
-
-$about_en =
-	b_p( 'The undergraduate program in <strong>Library and Information Science (Ilmu Informasi dan Perpustakaan, IIP)</strong> belongs to the Department of Information and Library Science, Faculty of Social and Political Sciences (FISIP), Universitas Airlangga. It was founded in <strong>2003</strong> and is located at the Dharmawangsa Campus (Campus B), Surabaya.' )
-	. b_h( 'Highlights' )
-	. b_list( array(
-		'Combines <strong>library science</strong> and <strong>information science</strong> in a single curriculum.',
-		'Nationally accredited as <strong>Unggul</strong> (Excellent).',
-		'Internationally accredited by <strong>FIBAA</strong> (Foundation for International Business Administration Accreditation), based in Germany.',
-		'Part of FISIP, giving students a social-science perspective on how people seek and use information.',
-	) )
-	. b_h( 'Educational goals' )
-	. b_p( 'To produce graduates who can manage information systems, libraries, archives, and documentation; apply information technology to information services; and conduct research in library and information science.' )
-	. b_h( 'Graduate profile' )
-	. b_list( array( 'Library and information centre managers', 'Archives and records managers', 'Information/knowledge analysts and managers', 'Information science researchers' ) )
-	. b_p( 'Note: this portal is a student project. For the latest official information, visit <a href="https://fisip.unair.ac.id" target="_blank" rel="noopener">fisip.unair.ac.id</a> and <a href="https://unair.ac.id" target="_blank" rel="noopener">unair.ac.id</a>.', 'pp-note' );
-
-$curr_id =
-	b_p( 'Masa studi normal <strong>8 semester (4 tahun)</strong> dengan beban studi <strong>sekurang-kurangnya 144 SKS dan sebanyak-banyaknya 160 SKS</strong>. Berikut gambaran rumpun mata kuliah yang dipelajari.' )
-	. b_table( array( 'Rumpun', 'Contoh materi' ), array(
-		array( 'Dasar ilmu informasi', 'Pengantar ilmu informasi dan perpustakaan, perilaku informasi, masyarakat informasi' ),
-		array( 'Organisasi informasi', 'Katalogisasi, klasifikasi, metadata, tajuk subjek' ),
-		array( 'Manajemen perpustakaan', 'Manajemen perpustakaan, pengembangan koleksi, layanan pemustaka' ),
-		array( 'Kearsipan', 'Manajemen arsip dan rekod, preservasi dan konservasi' ),
-		array( 'Teknologi informasi', 'Perpustakaan digital, sistem temu kembali informasi, basis data, otomasi perpustakaan' ),
-		array( 'Pengetahuan & literasi', 'Manajemen pengetahuan, literasi informasi, bibliometrika' ),
-		array( 'Riset & praktik', 'Metode penelitian, magang/praktik kerja, skripsi' ),
-	) )
-	. b_p( 'Daftar mata kuliah resmi per semester dapat berubah setiap tahun akademik. Silakan cek buku pedoman akademik FISIP UNAIR untuk versi terbaru.', 'pp-note' );
-
-$curr_en =
-	b_p( 'The normal study period is <strong>8 semesters (4 years)</strong> with a study load of <strong>at least 144 and at most 160 credits (SKS)</strong>. Below is an overview of the course clusters.' )
-	. b_table( array( 'Cluster', 'Example topics' ), array(
-		array( 'Foundations', 'Introduction to library and information science, information behaviour, information society' ),
-		array( 'Information organisation', 'Cataloguing, classification, metadata, subject headings' ),
-		array( 'Library management', 'Library management, collection development, user services' ),
-		array( 'Archives', 'Archives and records management, preservation and conservation' ),
-		array( 'Information technology', 'Digital libraries, information retrieval systems, databases, library automation' ),
-		array( 'Knowledge & literacy', 'Knowledge management, information literacy, bibliometrics' ),
-		array( 'Research & practice', 'Research methods, internship, undergraduate thesis' ),
-	) )
-	. b_p( 'The official course list per semester may change each academic year. Please check the FISIP UNAIR academic handbook for the latest version.', 'pp-note' );
-
-$adm_id =
-	b_p( 'Calon mahasiswa dapat masuk Prodi IIP UNAIR melalui jalur seleksi nasional maupun jalur mandiri Universitas Airlangga.' )
-	. b_table( array( 'Jalur', 'Keterangan' ), array(
-		array( 'SNBP', 'Seleksi Nasional Berdasarkan Prestasi — memakai nilai rapor dan prestasi.' ),
-		array( 'SNBT', 'Seleksi Nasional Berdasarkan Tes — memakai hasil UTBK.' ),
-		array( 'Mandiri UNAIR', 'Seleksi yang diselenggarakan langsung oleh Universitas Airlangga.' ),
-	) )
-	. b_h( 'Langkah pendaftaran' )
-	. b_list( array(
-		'Pantau jadwal resmi di laman PPMB UNAIR (<a href="https://ppmb.unair.ac.id" target="_blank" rel="noopener">ppmb.unair.ac.id</a>) dan portal SNPMB.',
-		'Siapkan dokumen: identitas, rapor/sertifikat UTBK, dan berkas pendukung.',
-		'Daftar akun dan pilih program studi <em>Ilmu Informasi dan Perpustakaan</em>.',
-		'Ikuti seleksi, lalu cek pengumuman dan lakukan daftar ulang.',
-	), '', true )
-	. b_h( 'Biaya kuliah' )
-	. b_p( 'Biaya kuliah memakai sistem <strong>Uang Kuliah Tunggal (UKT)</strong> yang berjenjang sesuai kemampuan ekonomi. Besaran terbaru diumumkan resmi oleh UNAIR setiap tahun. Tersedia juga berbagai beasiswa, misalnya KIP Kuliah dan beasiswa dari mitra.' )
-	. b_p( 'Masih bingung? Kirim pertanyaan lewat <a href="' . $u( '/kontak/' ) . '">halaman Kontak</a> atau tanya Asisten IIP.', 'pp-note' );
-
-$adm_en =
-	b_p( 'Prospective students can enter the IIP program through national selection or Universitas Airlangga\'s own independent selection.' )
-	. b_table( array( 'Pathway', 'Description' ), array(
-		array( 'SNBP', 'National selection based on achievement — school report grades and achievements.' ),
-		array( 'SNBT', 'National selection based on a test — UTBK results.' ),
-		array( 'UNAIR Independent (Mandiri)', 'Selection held directly by Universitas Airlangga.' ),
-	) )
-	. b_h( 'How to apply' )
-	. b_list( array(
-		'Follow the official schedule on the UNAIR admissions site (<a href="https://ppmb.unair.ac.id" target="_blank" rel="noopener">ppmb.unair.ac.id</a>) and the SNPMB portal.',
-		'Prepare documents: ID, school reports/UTBK certificate, and supporting files.',
-		'Create an account and choose the <em>Library and Information Science</em> program.',
-		'Take the selection, check the announcement, and complete re-registration.',
-	), '', true )
-	. b_h( 'Tuition' )
-	. b_p( 'Tuition follows the <strong>single tuition fee (UKT)</strong> system, tiered by family income. Current amounts are announced officially by UNAIR each year. Scholarships such as KIP Kuliah and partner scholarships are also available.' )
-	. b_p( 'Still have questions? Send them via the <a href="' . $u( '/en/contact/' ) . '">Contact page</a> or ask the IIP Assistant.', 'pp-note' );
-
-$career_id =
-	b_p( 'Kebutuhan tenaga pengelola informasi terus tumbuh — tidak hanya di perpustakaan, tetapi juga di perusahaan, pemerintahan, media, dan startup.' )
-	. b_columns( 'pp-cards', array(
-		b_card( '🏛️', 'Lembaga informasi', 'Pustakawan di perpustakaan perguruan tinggi, sekolah, umum, dan khusus; pengelola pusat dokumentasi.' ),
-		b_card( '🏢', 'Organisasi & korporasi', 'Arsiparis, records manager, knowledge manager, dan pengelola sistem informasi perusahaan.' ),
-		b_card( '📊', 'Data & digital', 'Analis informasi, kurator konten digital, pengelola repositori, hingga peneliti dan akademisi.' ),
-	), 'pp-card' )
-	. b_h( 'Kompetensi yang dibangun' )
-	. b_list( array( 'Mengorganisasi dan mendeskripsikan informasi (metadata, klasifikasi)', 'Merancang layanan dan sistem temu kembali informasi', 'Mengelola arsip, rekod, dan preservasi digital', 'Literasi informasi dan riset' ) );
-
-$career_en =
-	b_p( 'Demand for information professionals keeps growing — not only in libraries but also in companies, government, media, and startups.' )
-	. b_columns( 'pp-cards', array(
-		b_card( '🏛️', 'Information institutions', 'Librarians in academic, school, public, and special libraries; documentation centre managers.' ),
-		b_card( '🏢', 'Organisations & companies', 'Archivists, records managers, knowledge managers, and corporate information system managers.' ),
-		b_card( '📊', 'Data & digital', 'Information analysts, digital content curators, repository managers, researchers and academics.' ),
-	), 'pp-card' )
-	. b_h( 'Skills you will build' )
-	. b_list( array( 'Organising and describing information (metadata, classification)', 'Designing information services and retrieval systems', 'Managing archives, records, and digital preservation', 'Information literacy and research' ) );
-
-$contact_id =
-	b_columns( '', array(
-		b_h( 'Alamat' )
-		. b_p( 'Program Studi Ilmu Informasi dan Perpustakaan<br>FISIP Universitas Airlangga<br>Kampus Dharmawangsa (Kampus B)<br>Jl. Dharmawangsa Dalam Selatan, Airlangga, Kec. Gubeng<br>Surabaya, Jawa Timur 60286' )
-		. b_p( 'Situs resmi: <a href="https://fisip.unair.ac.id" target="_blank" rel="noopener">fisip.unair.ac.id</a>' )
-		. b_html( str_replace( '{{T}}', 'Peta lokasi FISIP Universitas Airlangga', $maps ) ),
-		b_h( 'Kirim pesan' )
-		. b_p( 'Isi formulir di bawah ini. Pesanmu akan kami terima dan tindak lanjuti.' )
-		. b_shortcode( '{{FORM}}' ),
-	) );
-
-$contact_en =
-	b_columns( '', array(
-		b_h( 'Address' )
-		. b_p( 'Library and Information Science Study Program<br>FISIP Universitas Airlangga<br>Dharmawangsa Campus (Campus B)<br>Jl. Dharmawangsa Dalam Selatan, Airlangga, Gubeng<br>Surabaya, East Java 60286, Indonesia' )
-		. b_p( 'Official site: <a href="https://fisip.unair.ac.id" target="_blank" rel="noopener">fisip.unair.ac.id</a>' )
-		. b_html( str_replace( '{{T}}', 'Map of FISIP Universitas Airlangga', $maps ) ),
-		b_h( 'Send a message' )
-		. b_p( 'Fill in the form below and we will get back to you.' )
-		. b_shortcode( '{{FORM}}' ),
-	) );
-
-/* =========================================================
- * BERITA
- * ======================================================= */
-$posts = array(
-	array(
-		'id' => array(
-			'title'   => 'Prodi IIP UNAIR Raih Akreditasi Internasional FIBAA',
-			'slug'    => 'prodi-iip-raih-akreditasi-fibaa',
-			'date'    => '2026-10-02 09:00:00',
-			'excerpt' => 'Prodi Ilmu Informasi dan Perpustakaan menjadi salah satu prodi FISIP UNAIR yang terakreditasi internasional FIBAA.',
-			'content' => b_p( 'Program Studi Ilmu Informasi dan Perpustakaan (IIP) FISIP Universitas Airlangga termasuk dalam deretan program studi FISIP yang meraih akreditasi internasional dari <strong>FIBAA</strong> (Foundation for International Business Administration Accreditation), lembaga akreditasi yang berbasis di Jerman.' )
-				. b_p( 'Akreditasi internasional ini melengkapi status akreditasi nasional <strong>Unggul</strong> yang sudah dimiliki prodi. Bagi mahasiswa, akreditasi internasional memperkuat pengakuan kualitas pendidikan dan membuka peluang kerja sama akademik di tingkat global.' )
-				. b_p( 'Sumber: <a href="https://unair.ac.id/mengenal-prodi-ilmu-informasi-dan-perpustakaan-unair-yang-terakreditasi-internasional/" target="_blank" rel="noopener">UNAIR News</a>.' ),
-		),
-		'en' => array(
-			'title'   => 'IIP UNAIR Earns FIBAA International Accreditation',
-			'slug'    => 'iip-earns-fibaa-accreditation',
-			'date'    => '2026-10-02 09:00:00',
-			'excerpt' => 'The Library and Information Science program is one of the FISIP UNAIR programs internationally accredited by FIBAA.',
-			'content' => b_p( 'The Library and Information Science (IIP) program at FISIP Universitas Airlangga is among the FISIP programs that have earned international accreditation from <strong>FIBAA</strong> (Foundation for International Business Administration Accreditation), an accreditation agency based in Germany.' )
-				. b_p( 'This international accreditation complements the program\'s national <strong>Unggul</strong> (Excellent) accreditation. For students, it strengthens recognition of the program\'s quality and opens opportunities for global academic collaboration.' )
-				. b_p( 'Source: <a href="https://unair.ac.id/en/get-to-know-unairs-internationally-accredited-information-and-library-sciences/" target="_blank" rel="noopener">UNAIR News</a>.' ),
-		),
+$mood_names = array(
+	'id' => array(
+		'overwhelmed' => 'Overwhelmed (butuh tenang)',
+		'bored'       => 'Bored (butuh yang seru)',
+		'lonely'      => 'Lonely / Me Time (waktu buat diri sendiri)',
+		'creative'    => 'Creative (pengin berkarya)',
+		'fresh'       => 'Need Fresh Air (butuh udara segar)',
 	),
-	array(
-		'id' => array(
-			'title'   => 'Kenapa Belajar Ilmu Informasi di Era AI?',
-			'slug'    => 'kenapa-belajar-ilmu-informasi-di-era-ai',
-			'date'    => '2026-11-14 09:00:00',
-			'excerpt' => 'Di tengah banjir informasi dan kecerdasan buatan, kemampuan menata dan menilai informasi justru makin dibutuhkan.',
-			'content' => b_p( 'Kecerdasan buatan bisa menghasilkan teks dalam hitungan detik, tetapi siapa yang memastikan informasinya tertata, dapat ditemukan, dan dapat dipercaya? Di sinilah peran lulusan ilmu informasi dan perpustakaan.' )
-				. b_list( array( '<strong>Metadata dan organisasi informasi</strong> membuat data mudah ditemukan, termasuk oleh sistem AI.', '<strong>Literasi informasi</strong> membantu masyarakat menilai kebenaran informasi.', '<strong>Manajemen pengetahuan</strong> menjaga agar pengetahuan organisasi tidak hilang.' ) )
-				. b_p( 'Bahkan chatbot di portal ini memakai teknik <em>retrieval</em> — mencari potongan informasi yang relevan sebelum menjawab — yang berakar dari ilmu temu kembali informasi.' ),
-		),
-		'en' => array(
-			'title'   => 'Why Study Information Science in the Age of AI?',
-			'slug'    => 'why-study-information-science-age-of-ai',
-			'date'    => '2026-11-14 09:00:00',
-			'excerpt' => 'Amid information overload and artificial intelligence, the ability to organise and evaluate information matters more than ever.',
-			'content' => b_p( 'Artificial intelligence can produce text in seconds, but who makes sure information is organised, findable, and trustworthy? That is where library and information science graduates come in.' )
-				. b_list( array( '<strong>Metadata and information organisation</strong> make data findable, including by AI systems.', '<strong>Information literacy</strong> helps people evaluate what is true.', '<strong>Knowledge management</strong> keeps organisational knowledge from being lost.' ) )
-				. b_p( 'Even the chatbot on this portal uses <em>retrieval</em> — finding relevant pieces of information before answering — a technique rooted in information retrieval research.' ),
-		),
+	'en' => array(
+		'overwhelmed' => 'Overwhelmed (need calm)',
+		'bored'       => 'Bored (need something fun)',
+		'lonely'      => 'Lonely / Me Time (time for yourself)',
+		'creative'    => 'Creative (feeling inspired)',
+		'fresh'       => 'Need Fresh Air (want to be outdoors)',
 	),
-	array(
-		'id' => array(
-			'title'   => 'Tips Memilih Jalur Masuk ke Prodi IIP UNAIR',
-			'slug'    => 'tips-memilih-jalur-masuk-prodi-iip',
-			'date'    => '2026-12-05 09:00:00',
-			'excerpt' => 'SNBP, SNBT, atau Mandiri? Kenali perbedaannya agar strategi pendaftaranmu tepat.',
-			'content' => b_p( 'Ada tiga jalur utama untuk masuk Prodi IIP UNAIR: <strong>SNBP</strong>, <strong>SNBT</strong>, dan <strong>Mandiri UNAIR</strong>.' )
-				. b_list( array( 'Nilai rapor kuat dan konsisten? Manfaatkan <strong>SNBP</strong>.', 'Lebih percaya diri dengan tes? Persiapkan <strong>UTBK</strong> untuk SNBT.', 'Jalur <strong>Mandiri</strong> menjadi kesempatan tambahan setelah seleksi nasional.' ) )
-				. b_p( 'Selalu cek jadwal dan syarat terbaru di laman resmi PPMB UNAIR, ya!' ),
-		),
-		'en' => array(
-			'title'   => 'Tips for Choosing Your Admission Pathway to IIP UNAIR',
-			'slug'    => 'tips-choosing-admission-pathway-iip',
-			'date'    => '2026-12-05 09:00:00',
-			'excerpt' => 'SNBP, SNBT, or Independent? Understand the differences to plan your application.',
-			'content' => b_p( 'There are three main pathways into the IIP program: <strong>SNBP</strong>, <strong>SNBT</strong>, and <strong>UNAIR Independent (Mandiri)</strong>.' )
-				. b_list( array( 'Strong, consistent school grades? Go for <strong>SNBP</strong>.', 'More confident with tests? Prepare for the <strong>UTBK</strong> for SNBT.', 'The <strong>Independent</strong> pathway is an extra chance after national selection.' ) )
-				. b_p( 'Always check the latest schedule and requirements on the official UNAIR admissions site.' ),
-		),
-	),
+);
+$area_names = array(
+	'id' => array( 'barat' => 'Surabaya Barat', 'timur' => 'Surabaya Timur', 'pusat' => 'Surabaya Pusat', 'selatan' => 'Surabaya Selatan', 'utara' => 'Surabaya Utara' ),
+	'en' => array( 'barat' => 'West Surabaya', 'timur' => 'East Surabaya', 'pusat' => 'Central Surabaya', 'selatan' => 'South Surabaya', 'utara' => 'North Surabaya' ),
 );
 
 /* =========================================================
- * FORM
+ * Isi halaman tiap spot
+ * ======================================================= */
+function me_spot_content( $s, $L, $mood_names, $area_names ) {
+	$en    = 'en' === $L;
+	$moods = array();
+	foreach ( explode( ',', $s['moods'] ) as $m ) {
+		$moods[] = $mood_names[ $L ][ $m ];
+	}
+	$rows = array(
+		array( $en ? 'Type' : 'Jenis', $s['type'][ $L ] ),
+		array( $en ? 'Good for mood' : 'Cocok untuk mood', implode( ', ', $moods ) ),
+		array( $en ? 'Area' : 'Area', $area_names[ $L ][ $s['area'] ] ),
+		array( $en ? 'Address' : 'Alamat', $s['address'] ),
+		array( $en ? 'Opening hours' : 'Jam buka', $s['hours'][ $L ] ),
+		array( $en ? 'Cost per person' : 'Biaya per orang', $s['price'][ $L ] . ( $en ? ' (estimate)' : ' (estimasi)' ) ),
+		array( $en ? 'Facilities' : 'Fasilitas', $s['facilities'][ $L ] ),
+		array( $en ? 'Things to do' : 'Aktivitas', $s['activities'][ $L ] ),
+		array( $en ? 'Best time' : 'Waktu terbaik', $s['best'][ $L ] ),
+	);
+	if ( $s['link'] ) {
+		$rows[] = array( $en ? 'Website / social' : 'Website / medsos', $s['link'] );
+	}
+	if ( $s['note'][ $L ] ) {
+		$rows[] = array( $en ? 'Note' : 'Catatan', $s['note'][ $L ] );
+	}
+
+	$q     = rawurlencode( $s['maps'] );
+	$title = esc_attr( ( $en ? 'Map of ' : 'Peta lokasi ' ) . $s['title'] );
+	$map   = '<div class="me-spot-map"><iframe src="https://maps.google.com/maps?q=' . $q . '&amp;z=16&amp;output=embed" title="' . $title . '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>';
+
+	return b_p( $s['desc'][ $L ] )
+		. b_table( array( 'Info', $en ? 'Details' : 'Keterangan' ), $rows )
+		. b_h( $en ? 'Location' : 'Lokasi', 2 )
+		. b_html( $map )
+		. b_p( $en
+			? 'Prices and opening hours are estimates gathered from Google Maps, official accounts, local media, and visitor reviews. Check again before you go.'
+			: 'Harga dan jam buka adalah estimasi dari Google Maps, akun resmi, media lokal, dan ulasan pengunjung. Cek lagi sebelum berangkat.', 'me-note' );
+}
+
+$spot_posts = array();
+foreach ( $spots as $i => $s ) {
+	foreach ( array( 'id', 'en' ) as $L ) {
+		$spot_posts[ $s['key'] ][ $L ] = array(
+			'title'   => $s['title'],
+			'slug'    => $s['slug'][ $L ],
+			'excerpt' => $s['excerpt'][ $L ],
+			'content' => me_spot_content( $s, $L, $mood_names, $area_names ),
+			'meta'    => array(
+				'me_order'   => $i + 1,
+				'me_mood'    => $s['moods'],
+				'me_area'    => $s['area'],
+				'me_cost'    => $s['cost'],
+				'me_price'   => $s['price'][ $L ],
+				'me_type'    => $s['type'][ $L ],
+				'me_sticker' => $s['sticker'],
+				'me_maps'    => $s['maps'],
+			),
+		);
+	}
+}
+
+/* =========================================================
+ * Beranda
+ * ======================================================= */
+function me_home( $L ) {
+	$en = 'en' === $L;
+
+	$hero = '<section class="bomb" data-initial="9" data-limit="24" data-size="1">
+<div class="bomb-layer" aria-hidden="true"></div>
+<div class="bomb-content"><div class="bomb-center"><div class="bomb-stack">
+<p class="bomb-eyebrow">Micro Escape · Surabaya</p>
+<h1 class="bomb-headline me-diecut">' . ( $en ? 'Escape<br>a Little.' : 'Kabur<br>Sebentar.' ) . '</h1>
+<p class="bomb-lede">' . ( $en
+		? 'Small 2–4 hour escapes from your phone screen: quiet cafés, parks, bookstores, thrift shops, and art galleries around Surabaya. Pick one that fits your mood.'
+		: 'Pelarian kecil 2–4 jam dari layar HP: kafe tenang, taman, toko buku, thrift, sampai galeri seni di Surabaya. Pilih yang cocok sama mood-mu.' ) . '</p>
+<div class="bomb-ctas"><a class="me-btn me-btn--sun" href="#mood">' . ( $en ? 'Pick your mood' : 'Pilih mood-mu' ) . '</a><button type="button" class="me-btn" data-open-chat="">' . ( $en ? 'Ask Escape Buddy' : 'Tanya Teman Kabur' ) . '</button></div>
+</div></div></div>
+<p class="bomb-hint">' . ( $en ? 'Click anywhere to stick a sticker. Drag its edge to peel it off.' : 'Klik di mana aja buat nempel stiker. Tarik ujungnya buat mengelupas.' ) . '</p>
+<button type="button" class="bomb-clear" data-bomb-clear>' . ( $en ? 'Clear stickers' : 'Bersihkan stiker' ) . '</button>
+<img class="bomb-hand" alt="" aria-hidden="true" draggable="false">
+</section>';
+
+	$moods = b_section( 'me-section me-sec-cream',
+		b_p( 'Mood Guide', 'me-kicker' )
+		. b_h( $en ? 'How are you feeling today?' : 'Lagi ngerasa apa hari ini?', 2, 'me-title' )
+		. b_p( $en
+			? 'Pick a mood and we will show you the spots that fit. Or tap "Ask Escape Buddy" and our chatbot will suggest a plan based on your budget and where you are in Surabaya.'
+			: 'Pilih mood-mu, kami tunjukkan spot yang pas. Atau klik "Tanya Teman Kabur" biar chatbot kami yang kasih rekomendasi sesuai budget dan daerahmu di Surabaya.', 'me-lede' )
+		. b_shortcode( '[me_moods]' ),
+		'mood'
+	);
+
+	$steps = b_section( 'me-section me-sec-sun',
+		b_p( $en ? 'How it works' : 'Cara kerjanya', 'me-kicker' )
+		. b_h( $en ? 'A micro escape in three steps' : 'Micro escape dalam 3 langkah', 2, 'me-title' )
+		. b_html( '<ol class="me-steps">'
+			. '<li><strong>' . ( $en ? 'Pick a mood and a budget' : 'Pilih mood dan budget' ) . '</strong><p>' . ( $en ? 'Overwhelmed, bored, craving me time, feeling creative, or in need of fresh air? Decide your budget too: free, thrifty, or relaxed.' : 'Overwhelmed, bosan, butuh me time, lagi kreatif, atau butuh udara segar? Tentukan juga budget-nya: gratis, hemat, atau longgar.' ) . '</p></li>'
+			. '<li><strong>' . ( $en ? 'Escape for 2–4 hours' : 'Kabur 2–4 jam' ) . '</strong><p>' . ( $en ? 'Go to one spot, switch your phone to airplane mode, and enjoy one small activity: read for 45 minutes, do three quick sketches, or take a morning walk.' : 'Datangi satu spot, nyalakan mode pesawat, lalu nikmati satu aktivitas kecil: baca 45 menit, tiga sketsa cepat, atau jalan pagi.' ) . '</p></li>'
+			. '<li><strong>' . ( $en ? 'Share your secret spot' : 'Bagikan spot rahasiamu' ) . '</strong><p>' . ( $en ? 'Know a favourite place that is not listed yet? Send it through the Submit a Spot form so we can check and add it.' : 'Punya tempat favorit yang belum ada di sini? Kirim lewat form Kirim Spot supaya bisa kami cek dan tambahkan.' ) . '</p></li>'
+			. '</ol>' )
+	);
+
+	$map = b_section( 'me-section me-sec-green',
+		b_p( $en ? 'Spot map' : 'Peta spot', 'me-kicker' )
+		. b_h( $en ? '15 spots across Surabaya' : '15 spot di seluruh Surabaya', 2, 'me-title' )
+		. b_p( $en ? 'Tap a spot name to see where it is on Google Maps.' : 'Klik nama spot untuk melihat lokasinya di Google Maps.', 'me-lede' )
+		. b_shortcode( '[me_map]' )
+	);
+
+	$routes = b_section( 'me-section me-sec-cream',
+		b_p( $en ? 'By budget' : 'Sesuai budget', 'me-kicker' )
+		. b_h( $en ? 'One-day routes for every wallet' : 'Rute sehari, tiga pilihan dompet', 2, 'me-title' )
+		. b_p( $en ? 'Estimated cost per person, excluding transport.' : 'Estimasi biaya per orang, belum termasuk transportasi.', 'me-lede' )
+		. b_html( '<ul class="me-routes">'
+			. '<li><span class="me-route-tag">' . ( $en ? 'Thrifty' : 'Hemat' ) . '</span><span class="me-route-price">' . ( $en ? 'IDR 20–50k' : 'Rp20–50 ribu' ) . '</span><p>' . ( $en ? 'Taman Bungkul in the morning, the Surabaya City Library, then Alun-alun Surabaya at dusk.' : 'Taman Bungkul di pagi hari, Perpustakaan Kota, lalu Alun-alun Surabaya saat senja.' ) . '</p></li>'
+			. '<li><span class="me-route-tag">' . ( $en ? 'Medium' : 'Sedang' ) . '</span><span class="me-route-price">' . ( $en ? 'IDR 90–200k' : 'Rp90–200 ribu' ) . '</span><p>' . ( $en ? 'Ten November Museum, Libreria Eatery and Uranus Bookstore, then UYCC Art Gallery.' : 'Museum Sepuluh Nopember, Libreria Eatery dan Toko Buku Uranus, lalu UYCC Art Gallery.' ) . '</p></li>'
+			. '<li><span class="me-route-tag">' . ( $en ? 'Relaxed' : 'Longgar' ) . '</span><span class="me-route-price">' . ( $en ? 'IDR 200–300k' : 'Rp200–300 ribu' ) . '</span><p>' . ( $en ? 'Breakfast at Blue Doors, an exhibition at Orasis Art Space, then reading at The Library.' : 'Sarapan di Blue Doors, pameran di Orasis Art Space, lalu membaca di The Library.' ) . '</p></li>'
+			. '</ul>' )
+		. b_html( '<p style="margin-top:2.5rem"><a class="me-btn" href="{{URL:ideas}}">' . ( $en ? 'See 18 activity ideas' : 'Lihat 18 ide aktivitas' ) . '</a></p>' )
+	);
+
+	$trail = '<section class="trail" data-size="1" data-life="1.1" data-density="1" data-autopilot="true">
+<div class="trail-layer" aria-hidden="true"></div>
+<div class="trail-content"><div class="trail-center">
+<h2 class="trail-title trail-in">' . ( $en ? 'Got a<br>secret spot?' : 'Punya spot<br>rahasia?' ) . '</h2>
+<p class="trail-lede trail-in">' . ( $en
+		? 'Move your cursor to leave a trail of stickers. Then share your favourite place so others can escape a little too.'
+		: 'Gerakkan kursor buat ninggalin jejak stiker. Terus, bagikan tempat favoritmu biar orang lain juga bisa kabur sebentar.' ) . '</p>
+<div class="trail-ctas trail-in"><a class="me-btn me-btn--orange" href="{{URL:submit}}">' . ( $en ? 'Submit a spot' : 'Kirim spot' ) . '</a><a class="me-btn" href="{{URL:spots}}">' . ( $en ? 'See all spots' : 'Lihat semua spot' ) . '</a></div>
+</div></div>
+</section>';
+
+	return b_html( $hero ) . $moods . $steps . $map . $routes . b_html( $trail );
+}
+
+/* =========================================================
+ * Mood Guide
+ * ======================================================= */
+function me_mood_guide( $L ) {
+	$en  = 'en' === $L;
+	$out = b_p( $en
+		? 'The Mood Guide groups our spots by what you need right now. Each mood comes with three main spots, activity ideas, and a shortcut to ask Escape Buddy, our chatbot, for a plan that fits your budget and area.'
+		: 'Mood Guide mengelompokkan spot berdasarkan kebutuhanmu saat ini. Tiap mood punya tiga spot utama, ide aktivitas, dan jalan pintas untuk bertanya ke Teman Kabur, chatbot kami, supaya rencananya pas dengan budget dan daerahmu.' );
+
+	$guide = array(
+		'overwhelmed' => array(
+			'h'     => $en ? 'Overwhelmed: you need calm' : 'Overwhelmed: butuh tenang',
+			'p'     => $en
+				? 'For days when everything feels like too much. Look for low-distraction spaces: introvert-friendly cafés, quiet city corners, and reading rooms where nobody expects anything from you.'
+				: 'Untuk hari ketika semuanya terasa terlalu banyak. Cari ruang minim distraksi: kafe bertema introvert, sudut kota yang tenang, dan ruang baca tempat tidak ada yang menuntut apa-apa darimu.',
+			'spots' => array(
+				'libreria'     => $en ? 'books to read on the spot, calmest from 10:00 to 15:00 on weekdays.' : 'buku bebas dibaca, paling tenang pukul 10.00–15.00 di hari kerja.',
+				'the-library'  => $en ? 'floor-to-ceiling bookshelves, quiet in the morning.' : 'rak buku memenuhi ruangan, sepi di pagi hari.',
+				'perpustakaan' => $en ? 'free, with sofas and floor seating in the city centre.' : 'gratis, ada sofa dan area lesehan di pusat kota.',
+			),
+			'idea'  => $en ? 'Activity ideas: read for 45 minutes without your phone, write three things you noticed today, or walk the mangrove boardwalk in the morning.' : 'Ide aktivitas: baca 45 menit tanpa HP, tulis tiga hal yang kamu lihat hari ini, atau susuri jalur kayu mangrove di pagi hari.',
+		),
+		'bored'       => array(
+			'h'     => $en ? 'Bored: you need something fun' : 'Bored: butuh yang seru',
+			'p'     => $en
+				? 'For days when routine feels flat. Go somewhere with things to discover: aesthetic bookstores, thrift and vintage shops, markets, or plain window shopping.'
+				: 'Untuk hari ketika rutinitas terasa datar. Datangi tempat yang penuh hal untuk ditemukan: bookstore aesthetic, tempat thrifting dan toko vintage, pasar, atau window shopping.',
+			'spots' => array(
+				'uranus'      => $en ? 'discount books and stationery, with a door straight into Libreria.' : 'buku diskon dan alat tulis, ada pintu tembus ke Libreria.',
+				'cantolan'    => $en ? 'two floors of curated thrift for men, women, and kids.' : 'dua lantai thrift terkurasi untuk pria, wanita, dan anak.',
+				'secondorder' => $en ? 'mid-range brands below market price.' : 'merek kelas menengah di bawah harga pasar.',
+			),
+			'idea'  => $en ? 'Activity ideas: find one book by an author you have never heard of, try a styling challenge with a fixed budget, or window shop along Jalan Tunjungan.' : 'Ide aktivitas: cari satu buku dari penulis yang belum kamu kenal, coba styling challenge dengan batas budget, atau window shopping di Jalan Tunjungan.',
+		),
+		'lonely'      => array(
+			'h'     => $en ? 'Lonely / Me Time: time for yourself' : 'Lonely / Me Time: waktu buat diri sendiri',
+			'p'     => $en
+				? 'Being alone can feel good when it is on purpose. Try activities made for one: a reading date, journaling time, a solo café date, or a small picnic.'
+				: 'Sendirian bisa terasa menyenangkan kalau disengaja. Coba kegiatan yang memang enak dilakukan sendiri: reading date, journaling time, solo café date, atau piknik kecil.',
+			'spots' => array(
+				'kawan-seduh' => $en ? 'warm lights and a calmer outdoor area.' : 'lampu hangat dan area luar yang lebih tenang.',
+				'calibre'     => $en ? 'a cosy roaster for long sits with a journal.' : 'roaster hangat untuk duduk lama sambil journaling.',
+				'blue-doors'  => $en ? 'colonial architecture and early breakfasts from 06:00.' : 'arsitektur kolonial dan sarapan mulai pukul 06.00.',
+			),
+			'idea'  => $en ? 'Activity ideas: order one menu item you have never tried, write a letter to yourself, or take a small picnic to Taman Harmoni.' : 'Ide aktivitas: pesan satu menu yang belum pernah kamu coba, tulis surat untuk dirimu sendiri, atau bawa bekal piknik kecil ke Taman Harmoni.',
+		),
+		'creative'    => array(
+			'h'     => $en ? 'Creative: you want to make something' : 'Creative: pengin berkarya',
+			'p'     => $en
+				? 'For days when your head is full of ideas, or when you want to find some. Try a sketchwalk, street photography, art spaces, workshops, or museums.'
+				: 'Untuk hari ketika kepala penuh ide, atau justru sedang mencari ide. Coba area sketchwalk, street photography, ruang kesenian, workshop, atau museum.',
+			'spots' => array(
+				'museum' => $en ? 'history in the morning and a monument to sketch.' : 'sejarah di pagi hari dan monumen untuk disketsa.',
+				'orasis' => $en ? 'contemporary art with hands-on activities (reservation required).' : 'seni kontemporer dengan aktivitas untuk pengunjung (wajib reservasi).',
+				'uycc'   => $en ? 'fine art and installations above a café.' : 'seni rupa dan instalasi di atas kafe.',
+			),
+			'idea'  => $en ? 'Activity ideas: do three 10-minute sketches at Tugu Pahlawan, pick one theme for street photography in Kota Lama, or choose one favourite artwork and write why.' : 'Ide aktivitas: buat tiga sketsa cepat 10 menit di Tugu Pahlawan, pilih satu tema street photography di Kota Lama, atau pilih satu karya favorit lalu tulis alasannya.',
+		),
+		'fresh'       => array(
+			'h'     => $en ? 'Need Fresh Air: get outside' : 'Need Fresh Air: butuh udara segar',
+			'p'     => $en
+				? 'For days spent too long indoors. Get in touch with nature: parks and open spaces made for morning or late-afternoon walks.'
+				: 'Untuk hari ketika terlalu lama di dalam ruangan. Cari kegiatan yang bersentuhan dengan alam: taman dan ruang terbuka yang cocok untuk jalan pagi atau sore.',
+			'spots' => array(
+				'bungkul'  => $en ? 'shady trees, a jogging track, and food stalls.' : 'rindang, ada jalur jogging dan kuliner.',
+				'harmoni'  => $en ? 'flower gardens and a bamboo forest on a former landfill.' : 'taman bunga dan hutan bambu di bekas TPA.',
+				'mangrove' => $en ? 'boardwalks and boat rides, open until 16:00.' : 'jalur kayu dan perahu, buka sampai 16.00.',
+			),
+			'idea'  => $en ? 'Activity ideas: leave before the heat (before 08:00), bring a hat and water, and carry an umbrella in the rainy season.' : 'Ide aktivitas: berangkat sebelum panas (sebelum pukul 08.00), bawa topi dan air minum, dan siapkan payung di musim hujan.',
+		),
+	);
+
+	$asks = array(
+		'overwhelmed' => $en ? 'I feel overwhelmed and need a quiet place' : 'Aku lagi overwhelmed, butuh tempat tenang',
+		'bored'       => $en ? 'I\'m bored, any fun ideas?' : 'Aku lagi bosan, ada ide seru?',
+		'lonely'      => $en ? 'I want some me time alone, where should I go?' : 'Pengin me time sendirian, enaknya ke mana?',
+		'creative'    => $en ? 'I feel creative, where should I go?' : 'Lagi pengin kreatif, cocoknya ke mana?',
+		'fresh'       => $en ? 'I need fresh air, any nice parks?' : 'Butuh udara segar, ada taman yang enak?',
+	);
+
+	foreach ( $guide as $slug => $g ) {
+		$items = array();
+		foreach ( $g['spots'] as $key => $why ) {
+			$items[] = '<a href="{{SPOT:' . $key . '}}"><strong>{{NAME:' . $key . '}}</strong></a>: ' . $why;
+		}
+		$inner = b_h_anchor( $g['h'], $slug )
+			. b_p( $g['p'] )
+			. b_p( '<strong>' . ( $en ? 'Main spots:' : 'Spot utama:' ) . '</strong>' )
+			. b_list( $items )
+			. b_p( $g['idea'] )
+			. b_html( '<p class="me-mood-actions"><a class="me-btn me-btn--small" href="{{URL:spots}}?mood=' . $slug . '">' . ( $en ? 'Filter spots by this mood' : 'Saring spot dengan mood ini' ) . '</a> <button type="button" class="me-link-btn" data-open-chat="' . esc_attr( $asks[ $slug ] ) . '">' . ( $en ? 'Ask Escape Buddy →' : 'Tanya Teman Kabur →' ) . '</button></p>' );
+		$out  .= b_group( 'me-mood-block me-mood-' . $slug, $inner );
+	}
+	return $out;
+}
+
+/* =========================================================
+ * Ide aktivitas (18 ide + rute + tips)
+ * ======================================================= */
+function me_ideas( $L ) {
+	$en = 'en' === $L;
+	$rows_id = array(
+		array( 'Reading date', 'Libreria, The Library', 'Saling memilihkan buku, baca 45 menit, lalu bertukar cerita', 'Rp25–75 ribu' ),
+		array( 'Solo café date', 'Kawan Seduh, Blue Doors', 'Simpan HP dan nikmati satu menu baru', 'Rp30–100 ribu' ),
+		array( 'Sketchwalk', 'Tugu Pahlawan, Taman Bungkul', 'Buat tiga sketsa cepat, masing-masing 10 menit', 'Rp0–30 ribu' ),
+		array( 'Journaling', 'Calibre, Perpustakaan Kota', 'Tulis tiga hal yang kamu lihat hari ini', 'Rp0–90 ribu' ),
+		array( 'Thrifting', 'Cantolan Kastok, Secondorder', 'Tentukan batas belanja sebelum masuk', 'Rp50–250 ribu' ),
+		array( 'Piknik', 'Taman Harmoni', 'Bawa alas dan bekal, bawa pulang sampahnya', 'Rp20–60 ribu' ),
+		array( 'Street photography', 'Jalan Tunjungan, Kota Lama', 'Pilih satu tema; minta izin sebelum memotret orang', 'Gratis' ),
+		array( 'Bookstore hopping', 'Uranus, lalu Libreria', 'Cari satu buku dari penulis yang belum kamu kenal', 'Rp30–200 ribu' ),
+		array( 'Window shopping', 'Jalan Tunjungan, Tunjungan Plaza', 'Jalan santai tanpa target belanja', 'Gratis' ),
+		array( 'Walking tour', 'Kota Lama (zona Eropa dan Pecinan)', 'Jalan mandiri, atau ikut BersukaRia Walk / Roodebrug', 'Gratis; tur berpemandu cek tarif' ),
+		array( 'Museum hopping', 'Museum Sepuluh Nopember, lalu UYCC', 'Sejarah di pagi hari, seni di sore hari', 'Rp30–60 ribu' ),
+		array( 'Coffee shop hopping', 'Calibre, lalu Blue Doors', 'Pesan ukuran kecil di tiap tempat', 'Rp80–190 ribu' ),
+		array( 'Sunset hunting', 'Alun-alun Surabaya, Jalan Tunjungan', 'Datang pukul 17.00 dan tunggu lampu kota menyala', 'Gratis' ),
+		array( 'Art exploration', 'Orasis, UYCC', 'Pilih satu karya favorit dan tulis alasannya', 'Rp25–140 ribu' ),
+		array( 'Solo date', 'Orasis atau Perpustakaan Kota, lalu kafe', 'Susun setengah hari sesuai suasana hati', 'Rp30–200 ribu' ),
+		array( 'Workshop keramik', 'Sanggoe Pottery Studio, Jl. Bratang Binangun I No.57', 'Reservasi dulu; tanyakan lama pembakaran. Buka 10.00–16.00 menurut Google Maps', 'Belum ditemukan' ),
+		array( 'Jogging dan jalan pagi', 'Taman Bungkul, Kebun Raya Mangrove', 'Berangkat sebelum panas', 'Rp0–5 ribu' ),
+		array( 'Wisata alam dan perahu', 'Kebun Raya Mangrove', 'Susur mangrove di pagi hari', 'Sekitar Rp25 ribu' ),
+	);
+	$rows_en = array(
+		array( 'Reading date', 'Libreria, The Library', 'Pick books for each other, read for 45 minutes, then swap stories', 'IDR 25–75k' ),
+		array( 'Solo café date', 'Kawan Seduh, Blue Doors', 'Put your phone away and try one new menu item', 'IDR 30–100k' ),
+		array( 'Sketchwalk', 'Tugu Pahlawan, Taman Bungkul', 'Do three quick sketches, 10 minutes each', 'IDR 0–30k' ),
+		array( 'Journaling', 'Calibre, Surabaya City Library', 'Write down three things you noticed today', 'IDR 0–90k' ),
+		array( 'Thrifting', 'Cantolan Kastok, Secondorder', 'Set a spending limit before you walk in', 'IDR 50–250k' ),
+		array( 'Picnic', 'Taman Harmoni', 'Bring a mat and snacks, take your rubbish home', 'IDR 20–60k' ),
+		array( 'Street photography', 'Jalan Tunjungan, Kota Lama', 'Pick one theme; ask before photographing people', 'Free' ),
+		array( 'Bookstore hopping', 'Uranus, then Libreria', 'Find one book by an author you do not know yet', 'IDR 30–200k' ),
+		array( 'Window shopping', 'Jalan Tunjungan, Tunjungan Plaza', 'Stroll with no shopping goal', 'Free' ),
+		array( 'Walking tour', 'Kota Lama (European and Chinatown zones)', 'Explore on your own, or join BersukaRia Walk / Roodebrug', 'Free; check guided tour prices' ),
+		array( 'Museum hopping', 'Ten November Museum, then UYCC', 'History in the morning, art in the afternoon', 'IDR 30–60k' ),
+		array( 'Coffee shop hopping', 'Calibre, then Blue Doors', 'Order a small size at each place', 'IDR 80–190k' ),
+		array( 'Sunset hunting', 'Alun-alun Surabaya, Jalan Tunjungan', 'Arrive at 17:00 and wait for the city lights', 'Free' ),
+		array( 'Art exploration', 'Orasis, UYCC', 'Pick one favourite artwork and write why', 'IDR 25–140k' ),
+		array( 'Solo date', 'Orasis or the City Library, then a café', 'Plan half a day around your mood', 'IDR 30–200k' ),
+		array( 'Pottery workshop', 'Sanggoe Pottery Studio, Jl. Bratang Binangun I No.57', 'Book ahead; ask how long firing takes. Open 10:00–16:00 according to Google Maps', 'Not found yet' ),
+		array( 'Jogging and morning walks', 'Taman Bungkul, Gunung Anyar Mangrove Garden', 'Head out before it gets hot', 'IDR 0–5k' ),
+		array( 'Nature and boat ride', 'Gunung Anyar Mangrove Garden', 'Cruise through the mangroves in the morning', 'About IDR 25k' ),
+	);
+
+	$out  = b_p( $en
+		? 'Eighteen small activities to fill a 2–4 hour escape in Surabaya. Costs are estimates per person and do not include transport.'
+		: 'Delapan belas aktivitas kecil untuk mengisi micro escape 2–4 jam di Surabaya. Biaya adalah estimasi per orang, belum termasuk transportasi.' );
+	$out .= b_table(
+		$en ? array( 'Activity', 'Where', 'How to enjoy it', 'Estimate' ) : array( 'Aktivitas', 'Lokasi', 'Cara menikmatinya', 'Estimasi' ),
+		$en ? $rows_en : $rows_id
+	);
+	$out .= b_h( $en ? 'One-day routes by budget' : 'Rute sehari sesuai budget', 2 );
+	$out .= b_table(
+		$en ? array( 'Budget', 'Route', 'Estimated total' ) : array( 'Budget', 'Rute sehari', 'Perkiraan total' ),
+		$en
+			? array(
+				array( 'Thrifty', 'Taman Bungkul, Surabaya City Library, Alun-alun Surabaya at dusk', 'IDR 20–50k' ),
+				array( 'Medium', 'Ten November Museum, Libreria Eatery and Uranus Bookstore, UYCC Art Gallery', 'IDR 90–200k' ),
+				array( 'Relaxed', 'Blue Doors, Orasis Art Space, The Library', 'IDR 200–300k' ),
+			)
+			: array(
+				array( 'Hemat', 'Taman Bungkul, Perpustakaan Kota, Alun-alun Surabaya saat senja', 'Rp20–50 ribu' ),
+				array( 'Sedang', 'Museum Sepuluh Nopember, Libreria Eatery dan Toko Buku Uranus, UYCC Art Gallery', 'Rp90–200 ribu' ),
+				array( 'Longgar', 'Blue Doors, Orasis Art Space, The Library', 'Rp200–300 ribu' ),
+			)
+	);
+	$out .= b_h( $en ? 'Tips for a micro escape in Surabaya' : 'Tips micro escape di Surabaya', 2 );
+	$out .= b_list( $en
+		? array(
+			'Go in the morning or late afternoon: midday in Surabaya is very hot.',
+			'Carry an umbrella in the rainy season, and pick indoor spots (cafés, the library, museums, galleries) when it rains.',
+			'Switch your phone to airplane mode for the whole escape; take one photo at the end if you want a memory.',
+			'Check opening hours before you go: the Ten November Museum and Orasis are closed on Mondays, and Orasis requires a reservation.',
+			'Bring a refillable water bottle and take your rubbish home.',
+			'At thrift shops, check seams, stains, and zips, and only buy through official accounts.',
+			'Walking tours in Kota Lama are mentioned in Suara Surabaya\'s coverage of the old town revitalisation.',
+		)
+		: array(
+			'Pergi pagi atau sore: siang hari Surabaya sangat terik.',
+			'Bawa payung saat musim hujan, dan pilih spot indoor (kafe, perpustakaan, museum, galeri) kalau hujan.',
+			'Nyalakan mode pesawat selama micro escape; ambil satu foto di akhir kalau ingin kenang-kenangan.',
+			'Cek jam buka sebelum berangkat: Museum Sepuluh Nopember dan Orasis tutup hari Senin, dan Orasis wajib reservasi.',
+			'Bawa botol minum isi ulang dan bawa pulang sampahmu.',
+			'Di thrift shop, cek jahitan, noda, dan ritsleting, dan bertransaksi hanya lewat akun resmi.',
+			'Penyelenggara walking tour Kota Lama disebut dalam liputan Suara Surabaya tentang revitalisasi Kota Lama.',
+		) );
+	return $out;
+}
+
+/* =========================================================
+ * Semua spot, Tentang, Kirim Spot
+ * ======================================================= */
+function me_spots_page( $L ) {
+	$en = 'en' === $L;
+	return b_p( $en
+		? 'All 15 spots in one place. Filter by mood, budget, and area, then open a spot for its address, opening hours, facilities, and map.'
+		: 'Semua 15 spot dalam satu tempat. Saring berdasarkan mood, budget, dan area, lalu buka spotnya untuk melihat alamat, jam buka, fasilitas, dan peta.' )
+		. b_shortcode( '[me_spots]' );
+}
+
+function me_about( $L ) {
+	$en = 'en' === $L;
+	if ( $en ) {
+		return b_h( 'Why Micro Escape?', 2 )
+			. b_p( 'Many of us spend hours a day on our phones, even on weekends. Micro Escape Surabaya started from a simple idea: you do not need a long holiday to rest from the screen. Two to four hours in the right place can be enough, as long as the place fits how you feel.' )
+			. b_h( 'Our goal', 2 )
+			. b_list( array(
+				'Help people find fun, low-cost activities outside their usual routine in Surabaya.',
+				'Match activities to mood, so recommendations feel personal instead of generic.',
+				'Encourage less screen time with small, concrete activities: read for 45 minutes, sketch for 10, walk in the morning.',
+			) )
+			. b_h( 'Who it is for', 2 )
+			. b_p( 'University students and young workers in Surabaya who want a short break, newcomers who do not know the city yet, and visitors looking for local spots beyond the usual tourist list.' )
+			. b_h( 'How we curate', 2 )
+			. b_p( 'Each spot was researched by our team from Google Maps, official accounts, local media (such as Suara Surabaya, ANTARA, and What\'s New Indonesia), and visitor reviews. Prices and opening hours are estimates and are marked when they still need checking.' )
+			. b_h( 'Website features', 2 )
+			. b_list( array(
+				'<strong>Mood Guide</strong>: five moods (Overwhelmed, Bored, Lonely / Me Time, Creative, Need Fresh Air) with matching spots.',
+				'<strong>Spot filter</strong>: narrow the list by mood, budget, and area.',
+				'<strong>Interactive map</strong>: every spot on an embedded Google Map.',
+				'<strong>Escape Buddy chatbot</strong>: a RAG chatbot that searches this website\'s content, then uses a Llama model to write a recommendation based on your mood, budget, area, and time.',
+				'<strong>Submit a Spot</strong>: a form for sharing your own secret spot.',
+			) )
+			. b_shortcode( '[me_video]' )
+			. b_h( 'Credits', 2 )
+			. b_p( 'Spot data: our team\'s research. Maps: Google Maps. Sticker illustrations: drawn in SVG for this website. Interactive sticker effect adapted from the "Sticker Bomb" HTML/CSS/JS template. Fonts: Bagel Fat One and Bricolage Grotesque (Google Fonts).' )
+			. b_p( 'Micro Escape Surabaya is a student project for a university course. It is not affiliated with any of the places listed.', 'me-note' );
+	}
+	return b_h( 'Kenapa Micro Escape?', 2 )
+		. b_p( 'Banyak dari kita menghabiskan berjam-jam sehari di depan layar HP, bahkan saat akhir pekan. Micro Escape Surabaya berangkat dari ide sederhana: kamu tidak butuh liburan panjang untuk rehat dari layar. Dua sampai empat jam di tempat yang tepat sudah cukup, asal tempatnya cocok dengan perasaanmu.' )
+		. b_h( 'Tujuan kami', 2 )
+		. b_list( array(
+			'Membantu orang menemukan aktivitas seru dan terjangkau di luar rutinitas biasa di Surabaya.',
+			'Mencocokkan aktivitas dengan mood, supaya rekomendasinya terasa personal, bukan sekadar daftar tempat.',
+			'Mengajak mengurangi screen time lewat aktivitas kecil yang konkret: baca 45 menit, sketsa 10 menit, jalan pagi.',
+		) )
+		. b_h( 'Untuk siapa', 2 )
+		. b_p( 'Mahasiswa dan pekerja muda di Surabaya yang butuh jeda singkat, pendatang yang belum kenal kota ini, dan wisatawan yang mencari spot lokal di luar daftar wisata biasa.' )
+		. b_h( 'Cara kami mengkurasi', 2 )
+		. b_p( 'Setiap spot diriset oleh tim kami dari Google Maps, akun resmi, media lokal (seperti Suara Surabaya, ANTARA, dan What\'s New Indonesia), serta ulasan pengunjung. Harga dan jam buka adalah estimasi dan diberi tanda kalau masih perlu dicek.' )
+		. b_h( 'Fitur website', 2 )
+		. b_list( array(
+			'<strong>Mood Guide</strong>: lima mood (Overwhelmed, Bored, Lonely / Me Time, Creative, Need Fresh Air) dengan spot yang cocok.',
+			'<strong>Filter spot</strong>: saring daftar berdasarkan mood, budget, dan area.',
+			'<strong>Peta interaktif</strong>: semua spot di embed Google Maps.',
+			'<strong>Chatbot Teman Kabur</strong>: chatbot RAG yang mencari jawaban dari konten website ini, lalu memakai model Llama untuk menyusun rekomendasi sesuai mood, budget, area, dan waktumu.',
+			'<strong>Kirim Spot</strong>: form untuk membagikan spot rahasiamu.',
+		) )
+		. b_shortcode( '[me_video]' )
+		. b_h( 'Kredit', 2 )
+		. b_p( 'Data spot: riset tim kami. Peta: Google Maps. Ilustrasi stiker: digambar dalam SVG khusus untuk website ini. Efek stiker interaktif diadaptasi dari template HTML/CSS/JS "Sticker Bomb". Font: Bagel Fat One dan Bricolage Grotesque (Google Fonts).' )
+		. b_p( 'Micro Escape Surabaya adalah proyek mahasiswa untuk tugas mata kuliah. Website ini tidak berafiliasi dengan tempat-tempat yang tercantum.', 'me-note' );
+}
+
+function me_submit( $L ) {
+	$en = 'en' === $L;
+	return b_p( $en
+		? 'Know a café, park, shop, or corner of Surabaya that is perfect for a 2–4 hour escape? Tell us about it. We check every submission (location, opening hours, prices) before adding it to the site.'
+		: 'Tahu kafe, taman, toko, atau sudut Surabaya yang pas untuk kabur 2–4 jam? Ceritakan ke kami. Setiap usulan kami cek dulu (lokasi, jam buka, harga) sebelum ditambahkan ke website.' )
+		. b_shortcode( '{{FORM}}' )
+		. b_p( $en
+			? 'Your name and email are only used to contact you about your submission.'
+			: 'Nama dan email hanya kami pakai untuk menghubungimu soal usulan spot ini.', 'me-note' );
+}
+
+/* =========================================================
+ * Form Kirim Spot (Contact Form 7)
  * ======================================================= */
 $forms = array(
 	'id' => array(
-		'title'     => 'Form Kontak (ID)',
-		'form'      => "<label> Nama lengkap\n    [text* your-name autocomplete:name] </label>\n\n<label> Email\n    [email* your-email autocomplete:email] </label>\n\n<label> Saya adalah\n    [select your-role \"Calon mahasiswa\" \"Orang tua/wali\" \"Mahasiswa\" \"Alumni\" \"Lainnya\"] </label>\n\n<label> Topik\n    [select your-subject \"Pendaftaran\" \"Kurikulum\" \"Beasiswa\" \"Kerja sama\" \"Lainnya\"] </label>\n\n<label> Pesan\n    [textarea* your-message] </label>\n\n[submit \"Kirim Pesan\"]",
-		'mail_body' => "Dari: [your-name] <[your-email]>\nStatus: [your-role]\nTopik: [your-subject]\n\nPesan:\n[your-message]",
+		'title'     => 'Kirim Spot (ID)',
+		'form'      => "<label> Nama kamu\n    [text* your-name autocomplete:name] </label>\n\n<label> Email\n    [email* your-email autocomplete:email] </label>\n\n<label> Nama spot\n    [text* spot-name placeholder \"misal: Kedai kopi di Jl. Darmo\"] </label>\n\n<label> Alamat atau link Google Maps\n    [text* spot-location] </label>\n\n<label> Cocok untuk mood apa?\n    [select spot-mood \"Overwhelmed\" \"Bored\" \"Lonely / Me Time\" \"Creative\" \"Need Fresh Air\"] </label>\n\n<label> Estimasi biaya per orang\n    [text spot-cost placeholder \"misal: Rp30–50 ribu\"] </label>\n\n<label> Kenapa spot ini cocok buat micro escape?\n    [textarea* spot-why] </label>\n\n[submit \"Kirim spot\"]",
+		'subject'   => '[Micro Escape] Usulan spot: [spot-name]',
+		'mail_body' => "Dari: [your-name] <[your-email]>\n\nSpot: [spot-name]\nLokasi: [spot-location]\nMood: [spot-mood]\nEstimasi biaya: [spot-cost]\n\nAlasan:\n[spot-why]",
 		'messages'  => array(
-			'mail_sent_ok'             => 'Terima kasih! Pesanmu sudah terkirim.',
-			'mail_sent_ng'             => 'Maaf, pesan gagal dikirim. Coba lagi nanti.',
-			'validation_error'         => 'Ada isian yang belum benar. Periksa kembali lalu kirim ulang.',
-			'spam'                     => 'Maaf, pesan gagal dikirim.',
-			'invalid_required'         => 'Kolom ini wajib diisi.',
-			'invalid_email'            => 'Alamat email tidak valid.',
-			'invalid_too_long'         => 'Isian terlalu panjang.',
-			'invalid_too_short'        => 'Isian terlalu pendek.',
+			'mail_sent_ok'      => 'Makasih! Usulan spotmu sudah terkirim dan akan kami cek dulu.',
+			'mail_sent_ng'      => 'Maaf, usulan gagal dikirim. Coba lagi nanti.',
+			'validation_error'  => 'Ada isian yang belum benar. Periksa lagi lalu kirim ulang.',
+			'spam'              => 'Maaf, usulan gagal dikirim.',
+			'invalid_required'  => 'Kolom ini wajib diisi.',
+			'invalid_email'     => 'Alamat email tidak valid.',
+			'invalid_too_long'  => 'Isian terlalu panjang.',
+			'invalid_too_short' => 'Isian terlalu pendek.',
 		),
 	),
 	'en' => array(
-		'title'     => 'Contact Form (EN)',
-		'form'      => "<label> Full name\n    [text* your-name autocomplete:name] </label>\n\n<label> Email\n    [email* your-email autocomplete:email] </label>\n\n<label> I am a\n    [select your-role \"Prospective student\" \"Parent/guardian\" \"Current student\" \"Alumnus\" \"Other\"] </label>\n\n<label> Topic\n    [select your-subject \"Admissions\" \"Curriculum\" \"Scholarships\" \"Partnership\" \"Other\"] </label>\n\n<label> Message\n    [textarea* your-message] </label>\n\n[submit \"Send Message\"]",
-		'mail_body' => "From: [your-name] <[your-email]>\nRole: [your-role]\nTopic: [your-subject]\n\nMessage:\n[your-message]",
-		'messages'  => array(),
+		'title'     => 'Submit a Spot (EN)',
+		'form'      => "<label> Your name\n    [text* your-name autocomplete:name] </label>\n\n<label> Email\n    [email* your-email autocomplete:email] </label>\n\n<label> Spot name\n    [text* spot-name placeholder \"e.g. a coffee bar on Jl. Darmo\"] </label>\n\n<label> Address or Google Maps link\n    [text* spot-location] </label>\n\n<label> Which mood does it suit?\n    [select spot-mood \"Overwhelmed\" \"Bored\" \"Lonely / Me Time\" \"Creative\" \"Need Fresh Air\"] </label>\n\n<label> Estimated cost per person\n    [text spot-cost placeholder \"e.g. IDR 30–50k\"] </label>\n\n<label> Why is it good for a micro escape?\n    [textarea* spot-why] </label>\n\n[submit \"Submit spot\"]",
+		'subject'   => '[Micro Escape] Spot submission: [spot-name]',
+		'mail_body' => "From: [your-name] <[your-email]>\n\nSpot: [spot-name]\nLocation: [spot-location]\nMood: [spot-mood]\nEstimated cost: [spot-cost]\n\nWhy:\n[spot-why]",
+		'messages'  => array(
+			'mail_sent_ok' => 'Thanks! Your spot has been sent and we will check it first.',
+		),
 	),
 );
 
 /* =========================================================
- * Knowledge base tambahan untuk chatbot (FAQ)
+ * Knowledge base tambahan untuk chatbot (ringkasan lintas spot)
  * ======================================================= */
 $kb = <<<KB
-FAQ Prodi Ilmu Informasi dan Perpustakaan (IIP) FISIP Universitas Airlangga.
-Nama resmi: Program Studi S1 Ilmu Informasi dan Perpustakaan, Departemen Informasi dan Perpustakaan, Fakultas Ilmu Sosial dan Ilmu Politik (FISIP), Universitas Airlangga (UNAIR). Dalam bahasa Inggris: Library and Information Science.
-Tahun berdiri: 2003.
-Akreditasi: nasional Unggul (Excellent); internasional FIBAA (Foundation for International Business Administration Accreditation, Jerman).
-Lokasi: Kampus Dharmawangsa (Kampus B) UNAIR, Jl. Dharmawangsa Dalam Selatan, Airlangga, Kecamatan Gubeng, Surabaya, Jawa Timur 60286. Dekat pusat kota Surabaya.
-Lama studi: normal 8 semester (4 tahun). Beban studi minimal 144 SKS, maksimal 160 SKS.
-Jalur masuk: SNBP (rapor/prestasi), SNBT (UTBK), dan Mandiri UNAIR. Info resmi di ppmb.unair.ac.id.
-Biaya kuliah: sistem Uang Kuliah Tunggal (UKT) berjenjang sesuai kemampuan ekonomi; nominal terbaru diumumkan resmi UNAIR setiap tahun. Beasiswa: KIP Kuliah dan beasiswa mitra.
-Karier lulusan: pustakawan, arsiparis, records manager, manajer informasi, knowledge manager, analis data dan informasi, kurator konten digital, pengelola repositori, peneliti, akademisi.
-Kontak: gunakan formulir di halaman Kontak portal ini, atau situs resmi fisip.unair.ac.id.
-Portal ini adalah proyek tugas mahasiswa, bukan situs resmi Universitas Airlangga.
+Micro Escape Surabaya: portal kurasi aktivitas santai 2–4 jam di Surabaya untuk rehat dari layar HP (mengurangi screen time). Chatbot-nya bernama Teman Kabur (Escape Buddy). Micro Escape Surabaya is a guide to relaxed 2–4 hour activities in Surabaya to take a break from screens.
+Lima mood: Overwhelmed (butuh tenang, ruang minim distraksi): Libreria Eatery, The Library Coffee & Pastries, Perpustakaan Umum Kota Surabaya, juga Kebun Raya Mangrove dan Calibre. Bored (butuh yang seru): Toko Buku Uranus, Cantolan Kastok, Secondorder Store, juga Museum Sepuluh Nopember dan Orasis. Lonely / Me Time (waktu sendiri): Kawan Seduh Coffee, Calibre Coffee Roasters, Blue Doors, juga Taman Harmoni, UYCC, The Library, Libreria, Perpustakaan Kota. Creative (pengin berkarya): Museum Sepuluh Nopember, Orasis Art Space, UYCC Art Gallery, juga Taman Bungkul (sketchwalk), Blue Doors (foto arsitektur), Toko Buku Uranus (alat gambar). Need Fresh Air (udara segar): Taman Bungkul, Taman Harmoni Keputih, Kebun Raya Mangrove Gunung Anyar.
+Spot gratis / free: Taman Bungkul (jajan Rp15–40 ribu), Taman Harmoni (parkir Rp3–5 ribu), Perpustakaan Kota, Toko Buku Uranus (masuk gratis). Hemat sampai Rp50 ribu / budget up to IDR 50k: Kebun Raya Mangrove (tiket Rp5 ribu), Museum Sepuluh Nopember (Rp5–8 ribu), Libreria Eatery (Rp25–50 ribu), Kawan Seduh (Rp25–50 ribu), UYCC (Rp25–50 ribu, belum pasti), The Library (mulai Rp25 ribu), Calibre (Rp35–65 ribu). Sedang Rp50–100 ribu: Blue Doors (Rp50–100 ribu), Cantolan Kastok (Rp50–200 ribu per item), Orasis (±Rp88 ribu). Longgar: Secondorder (Rp75–250 ribu per item).
+Area / districts: Surabaya Barat (West): The Library Coffee & Pastries (Pakuwon Indah, Wiyung), Orasis Art Space (Bukit Golf, Sambikerep). Surabaya Timur (East): Libreria Eatery, Toko Buku Uranus (Ngagel Jaya, Gubeng), Kawan Seduh (Dharmahusada, Gubeng), Cantolan Kastok (Nginden, Sukolilo), Taman Harmoni (Keputih, Sukolilo), Kebun Raya Mangrove (Medokan Ayu, Rungkut). Surabaya Pusat (Central): Calibre (Ketabang, Genteng), Blue Doors (Imam Bonjol, Tegalsari), Perpustakaan Kota (Balai Pemuda, Genteng), Secondorder (Dinoyo, Tegalsari), UYCC (Embong Tanjung, Genteng). Surabaya Selatan (South): Taman Bungkul (Darmo, Wonokromo). Surabaya Utara (North): Museum Sepuluh Nopember (Tugu Pahlawan, Bubutan).
+Waktu / timing: Pagi (morning): Blue Doors buka 06.00, Taman Bungkul 06.00–08.00, Taman Harmoni 06.00–09.00, Kebun Raya Mangrove buka 07.30, Museum Sepuluh Nopember 08.00–10.00, The Library dan Perpustakaan Kota pagi hari kerja, Kawan Seduh pagi. Siang: Libreria 10.00–15.00, Calibre, Uranus, Secondorder, Orasis sesi 11.00. Sore (late afternoon): Taman Bungkul 16.00–18.00, UYCC sore hari kerja, Alun-alun Surabaya dan Jalan Tunjungan saat senja (sunset). Malam (evening): kafe dan thrift buka sampai sekitar 22.00 (Libreria, Calibre, Kawan Seduh, Blue Doors, Cantolan Kastok, Secondorder), Perpustakaan Kota Senin–Kamis sampai 21.00. Mangrove tutup 16.00 (tidak cocok untuk sunset). Saat hujan (rainy day, indoor): kafe, Perpustakaan Kota, Museum Sepuluh Nopember, UYCC, Orasis, Toko Buku Uranus.
+Hari Senin / Mondays: Museum Sepuluh Nopember tutup; Orasis tutup dan wajib reservasi. Minggu pagi Taman Bungkul ramai karena car free day.
+Berdua / with a friend or date: reading date di Libreria atau The Library, art date di Orasis, gallery date di UYCC, coffee shop hopping Calibre lalu Blue Doors.
+Tips: datang pagi karena siang Surabaya terik; bawa payung di musim hujan; mode pesawat selama micro escape; cek jam buka sebelum berangkat; di thrift shop cek jahitan, noda, ritsleting dan hanya bertransaksi lewat akun resmi. Harga dan jam buka adalah estimasi.
+Kirim spot: pengunjung bisa mengusulkan spot rahasia lewat halaman Kirim Spot (Submit a Spot). Website ini proyek UAS mahasiswa dan tidak berafiliasi dengan tempat yang tercantum.
 KB;
 
 return array(
-	'pages'      => array(
-		'home'       => array(
-			'id' => array( 'title' => 'Beranda', 'slug' => 'beranda', 'order' => 0, 'landing' => true, 'content' => $home_id ),
-			'en' => array( 'title' => 'Home', 'slug' => 'home', 'order' => 0, 'landing' => true, 'content' => $home_en ),
+	'spots' => $spot_posts,
+	'pages' => array(
+		'home'   => array(
+			'id' => array( 'title' => 'Beranda', 'slug' => 'beranda', 'order' => 0, 'landing' => true, 'content' => me_home( 'id' ) ),
+			'en' => array( 'title' => 'Home', 'slug' => 'home', 'order' => 0, 'landing' => true, 'content' => me_home( 'en' ) ),
 		),
-		'about'      => array(
-			'id' => array( 'title' => 'Profil Prodi', 'slug' => 'profil', 'order' => 1, 'content' => $about_id ),
-			'en' => array( 'title' => 'About', 'slug' => 'about', 'order' => 1, 'content' => $about_en ),
+		'mood'   => array(
+			'id' => array( 'title' => 'Mood Guide', 'slug' => 'mood-guide', 'order' => 1, 'content' => me_mood_guide( 'id' ) ),
+			'en' => array( 'title' => 'Mood Guide', 'slug' => 'mood-guide-en', 'order' => 1, 'content' => me_mood_guide( 'en' ) ),
 		),
-		'curriculum' => array(
-			'id' => array( 'title' => 'Kurikulum', 'slug' => 'kurikulum', 'order' => 2, 'content' => $curr_id ),
-			'en' => array( 'title' => 'Curriculum', 'slug' => 'curriculum', 'order' => 2, 'content' => $curr_en ),
+		'spots'  => array(
+			'id' => array( 'title' => 'Semua Spot', 'slug' => 'semua-spot', 'order' => 2, 'content' => me_spots_page( 'id' ) ),
+			'en' => array( 'title' => 'All Spots', 'slug' => 'all-spots', 'order' => 2, 'content' => me_spots_page( 'en' ) ),
 		),
-		'admission'  => array(
-			'id' => array( 'title' => 'Penerimaan', 'slug' => 'penerimaan', 'order' => 3, 'content' => $adm_id ),
-			'en' => array( 'title' => 'Admissions', 'slug' => 'admissions', 'order' => 3, 'content' => $adm_en ),
+		'ideas'  => array(
+			'id' => array( 'title' => 'Ide Aktivitas', 'slug' => 'ide-aktivitas', 'order' => 3, 'content' => me_ideas( 'id' ) ),
+			'en' => array( 'title' => 'Activity Ideas', 'slug' => 'activity-ideas', 'order' => 3, 'content' => me_ideas( 'en' ) ),
 		),
-		'career'     => array(
-			'id' => array( 'title' => 'Prospek Karier', 'slug' => 'prospek-karier', 'order' => 4, 'content' => $career_id ),
-			'en' => array( 'title' => 'Careers', 'slug' => 'careers', 'order' => 4, 'content' => $career_en ),
+		'about'  => array(
+			'id' => array( 'title' => 'Tentang', 'slug' => 'tentang', 'order' => 4, 'content' => me_about( 'id' ) ),
+			'en' => array( 'title' => 'About', 'slug' => 'about', 'order' => 4, 'content' => me_about( 'en' ) ),
 		),
-		'news'       => array(
-			'id' => array( 'title' => 'Berita', 'slug' => 'berita', 'order' => 5, 'content' => '' ),
-			'en' => array( 'title' => 'News', 'slug' => 'news', 'order' => 5, 'content' => '' ),
-		),
-		'contact'    => array(
-			'id' => array( 'title' => 'Kontak', 'slug' => 'kontak', 'order' => 6, 'content' => $contact_id ),
-			'en' => array( 'title' => 'Contact', 'slug' => 'contact', 'order' => 6, 'content' => $contact_en ),
+		'submit' => array(
+			'id' => array( 'title' => 'Kirim Spot', 'slug' => 'kirim-spot', 'order' => 5, 'content' => me_submit( 'id' ) ),
+			'en' => array( 'title' => 'Submit a Spot', 'slug' => 'submit-a-spot', 'order' => 5, 'content' => me_submit( 'en' ) ),
 		),
 	),
+	'categories' => array( 'id' => 'Spot', 'en' => 'Spots' ),
 	'menu'       => array(
-		'id' => array( 'home', 'about', 'curriculum', 'admission', 'career', 'news', 'contact' ),
-		'en' => array( 'home', 'about', 'curriculum', 'admission', 'career', 'news', 'contact' ),
+		'id' => array( 'home', 'mood', 'spots', 'ideas', 'about', 'submit' ),
+		'en' => array( 'home', 'mood', 'spots', 'ideas', 'about', 'submit' ),
 	),
-	'categories' => array( 'id' => 'Kabar Prodi', 'en' => 'Program News' ),
-	'posts'      => $posts,
 	'forms'      => $forms,
 	'kb'         => $kb,
 );

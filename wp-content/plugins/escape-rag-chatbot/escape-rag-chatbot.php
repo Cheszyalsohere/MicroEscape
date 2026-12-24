@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name: Prodi RAG Chatbot
- * Description: Chatbot Retrieval-Augmented Generation (RAG). Konten halaman & post WordPress dipecah menjadi potongan (chunk), dicari dengan BM25, lalu dikirim sebagai konteks ke model Llama melalui Groq API.
+ * Plugin Name: Micro Escape Chatbot
+ * Description: Chatbot RAG "Teman Kabur" untuk portal Micro Escape Surabaya. Konten spot, mood guide, dan ide aktivitas dipecah menjadi potongan (chunk), dicari dengan BM25, lalu dikirim sebagai konteks ke model Llama melalui Groq API untuk rekomendasi sesuai mood, budget, dan area pengguna.
  * Version:     1.0.0
- * Text Domain: prodi-rag-chatbot
+ * Text Domain: escape-rag-chatbot
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -48,24 +48,24 @@ add_action( 'wp_enqueue_scripts', function () {
 	$lang = prc_current_lang();
 	$en   = 'en' === $lang;
 	wp_localize_script( 'prc-widget', 'PRC', array(
-		'endpoint' => esc_url_raw( rest_url( 'prodi-rag/v1/chat' ) ),
+		'endpoint' => esc_url_raw( rest_url( 'escape-rag/v1/chat' ) ),
 		'nonce'    => wp_create_nonce( 'wp_rest' ),
 		'lang'     => $lang,
 		'i18n'     => array(
-			'title'       => get_option( 'prc_bot_name', 'Asisten IIP' ),
-			'subtitle'    => $en ? 'Ask about the study program' : 'Tanya seputar prodi',
+			'title'       => $en ? get_option( 'prc_bot_name_en', 'Escape Buddy' ) : get_option( 'prc_bot_name', 'Teman Kabur' ),
+			'subtitle'    => $en ? 'Tell me your mood, I\'ll find a spot' : 'Ceritain mood-mu, aku cariin spot',
 			'greeting'    => $en
-				? 'Hi! I can answer questions about the Library and Information Science program at FISIP UNAIR — admissions, curriculum, careers, and more.'
-				: 'Halo! Aku bisa menjawab pertanyaan seputar Prodi Ilmu Informasi dan Perpustakaan FISIP UNAIR — pendaftaran, kurikulum, prospek karier, dan lainnya.',
-			'placeholder' => $en ? 'Type your question…' : 'Ketik pertanyaanmu…',
+				? 'Hi! I\'m Escape Buddy. How are you feeling today? Pick a mood below or tell me your mood, budget, and which part of Surabaya you\'re in, and I\'ll suggest a 2–4 hour escape.'
+				: 'Halo! Aku Teman Kabur. Lagi ngerasa gimana hari ini? Pilih mood di bawah, atau ceritain mood, budget, dan kamu lagi di daerah Surabaya mana. Nanti aku cariin pelarian 2–4 jam yang pas.',
+			'placeholder' => $en ? 'e.g. bored, budget 50k, East Surabaya' : 'misal: lagi bosan, budget 50rb, Surabaya Timur',
 			'send'        => $en ? 'Send' : 'Kirim',
-			'sources'     => $en ? 'Sources' : 'Sumber',
+			'sources'     => $en ? 'Spots' : 'Spot',
 			'error'       => $en ? 'Sorry, something went wrong. Please try again.' : 'Maaf, terjadi kesalahan. Coba lagi ya.',
-			'open'        => $en ? 'Open chat assistant' : 'Buka asisten chat',
+			'open'        => $en ? 'Open Escape Buddy chat' : 'Buka chat Teman Kabur',
 			'close'       => $en ? 'Close' : 'Tutup',
 			'suggestions' => $en
-				? array( 'What is the accreditation?', 'How do I apply?', 'What careers can graduates pursue?' )
-				: array( 'Akreditasi prodi apa?', 'Bagaimana cara daftar?', 'Lulusannya bisa kerja apa?' ),
+				? array( 'I feel overwhelmed', 'I\'m bored', 'I want some me time', 'I feel creative', 'I need fresh air' )
+				: array( 'Aku lagi overwhelmed', 'Aku lagi bosan', 'Pengin me time sendirian', 'Lagi pengin kreatif', 'Butuh udara segar' ),
 		),
 	) );
 } );

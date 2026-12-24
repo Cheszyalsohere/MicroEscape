@@ -94,3 +94,22 @@ function b_latest_posts() {
 function b_card( $icon, $title, $text ) {
 	return b_p( $icon, 'pp-icon' ) . b_h( $title, 3 ) . b_p( $text );
 }
+
+/** Group full-width dengan anchor opsional (untuk link #mood dsb.). */
+function b_section( $class, $inner, $anchor = '' ) {
+	$a = array( 'className' => $class );
+	if ( $anchor ) {
+		$a['anchor'] = $anchor;
+	}
+	$id = $anchor ? ' id="' . $anchor . '"' : '';
+	return "<!-- wp:group" . b_attrs( $a ) . " -->\n<div{$id} class=\"wp-block-group {$class}\">\n{$inner}</div>\n<!-- /wp:group -->\n";
+}
+
+/** Heading dengan anchor. */
+function b_h_anchor( $text, $anchor, $level = 2 ) {
+	$a = array( 'anchor' => $anchor );
+	if ( 2 !== $level ) {
+		$a['level'] = $level;
+	}
+	return "<!-- wp:heading" . b_attrs( $a ) . " -->\n<h{$level} class=\"wp-block-heading\" id=\"{$anchor}\">{$text}</h{$level}>\n<!-- /wp:heading -->\n";
+}

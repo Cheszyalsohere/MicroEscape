@@ -1,6 +1,6 @@
 <?php
 /**
- * REST endpoint: POST /wp-json/prodi-rag/v1/chat
+ * REST endpoint: POST /wp-json/escape-rag/v1/chat
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -14,7 +14,7 @@ class PRC_Rest {
 	}
 
 	public static function routes() {
-		register_rest_route( 'prodi-rag/v1', '/chat', array(
+		register_rest_route( 'escape-rag/v1', '/chat', array(
 			'methods'             => 'POST',
 			'callback'            => array( __CLASS__, 'chat' ),
 			'permission_callback' => '__return_true', // publik; dibatasi rate-limit di bawah
@@ -60,11 +60,14 @@ class PRC_Rest {
 		}
 
 		// Retrieval: gabungkan pertanyaan terakhir sebelumnya agar pertanyaan lanjutan ("biayanya?") tetap nyambung.
+		// Dua pesan pengguna sebelumnya ikut dipakai supaya preferensi yang sudah disebut
+		// (mood, budget, area) tetap terbawa saat pengguna hanya menjawab "50 ribu" atau "Surabaya Timur".
 		$query = $message;
-		for ( $i = count( $history ) - 1; $i >= 0; $i-- ) {
+		$found = 0;
+		for ( $i = count( $history ) - 1; $i >= 0 && $found < 2; $i-- ) {
 			if ( 'user' === $history[ $i ]['role'] ) {
 				$query .= ' ' . $history[ $i ]['content'];
-				break;
+				$found++;
 			}
 		}
 		$chunks = PRC_Index::search( $query, $lang, (int) get_option( 'prc_top_k', 4 ) );
