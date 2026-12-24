@@ -1,6 +1,7 @@
 <?php
 /**
- * Pemanggilan LLM (Llama) lewat Groq — API kompatibel OpenAI.
+ * Pemanggilan LLM (Llama) lewat OpenRouter atau Groq. Keduanya memakai API kompatibel OpenAI,
+ * jadi cukup ganti endpoint, API key, dan ID model.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -9,8 +10,54 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class PRC_LLM {
 
-	const DEFAULT_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
-	const DEFAULT_MODEL    = 'llama-3.3-70b-versatile';
+	const DEFAULT_ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
+	const DEFAULT_MODEL    = 'meta-llama/llama-3.3-70b-instruct';
+
+	/** Provider yang didukung: label, endpoint, model bawaan, nama option API key, tempat membuat key. */
+	public static function providers() {
+		return array(
+			'openrouter' => array(
+				'label'    => 'OpenRouter',
+				'endpoint' => 'https://openrouter.ai/api/v1/chat/completions',
+				'models'   => 'https://openrouter.ai/api/v1/models',
+				'model'    => 'meta-llama/llama-3.3-70b-instruct',
+				'key'      => 'prc_openrouter_key',
+				'key_url'  => 'https://openrouter.ai/settings/keys',
+			),
+			'groq'       => array(
+				'label'    => 'Groq',
+				'endpoint' => 'https://api.groq.com/openai/v1/chat/completions',
+				'models'   => 'https://api.groq.com/openai/v1/models',
+				'model'    => 'openai/gpt-oss-120b',
+				'key'      => 'prc_api_key',
+				'key_url'  => 'https://console.groq.com/keys',
+			),
+		);
+	}
+
+	/** Provider aktif beserta API key, endpoint, dan model yang dipakai. */
+	public static function config() {
+		$all  = self::providers();
+		$slug = (string) get_option( 'prc_provider', 'openrouter' );
+		$slug = isset( $all[ $slug ] ) ? $slug : 'openrouter';
+		$p    = $all[ $slug ];
+		$key  = trim( (string) get_option( $p['key'], '' ) );
+		if ( '' === $key && 'groq' === $slug && defined( 'PRC_GROQ_API_KEY' ) ) {
+			$key = PRC_GROQ_API_KEY;
+		}
+		if ( '' === $key && 'openrouter' === $slug && defined( 'PRC_OPENROUTER_API_KEY' ) ) {
+			$key = PRC_OPENROUTER_API_KEY;
+		}
+		$model = trim( (string) get_option( 'prc_model_' . $slug, '' ) );
+		return array(
+			'slug'     => $slug,
+			'label'    => $p['label'],
+			'endpoint' => $p['endpoint'],
+			'models'   => $p['models'],
+			'model'    => '' === $model ? $p['model'] : $model,
+			'key'      => $key,
+		);
+	}
 
 	public static function system_prompt( $lang ) {
 		$custom = trim( (string) get_option( 'prc_system_prompt', '' ) );
@@ -39,12 +86,10 @@ class PRC_LLM {
 	 * @return string|WP_Error
 	 */
 	public static function answer( $question, $chunks, $history, $lang ) {
-		$api_key = trim( (string) get_option( 'prc_api_key', '' ) );
-		if ( '' === $api_key && defined( 'PRC_GROQ_API_KEY' ) ) {
-			$api_key = PRC_GROQ_API_KEY;
-		}
+		$cfg     = self::config();
+		$api_key = $cfg['key'];
 		if ( '' === $api_key ) {
-			return new WP_Error( 'prc_no_key', 'API key Groq belum diisi di Pengaturan → Micro Escape Chatbot.' );
+			return new WP_Error( 'prc_no_key', 'API key ' . $cfg['label'] . ' belum diisi di Pengaturan → Micro Escape Chatbot.' );
 		}
 
 		$context = '';
@@ -64,9 +109,9 @@ class PRC_LLM {
 			'content' => "KONTEKS:\n{$context}\nPERTANYAAN: {$question}\n\n(Jawab dalam " . ( 'en' === $lang ? 'English' : 'Bahasa Indonesia' ) . '.)',
 		);
 
-		$model   = trim( (string) get_option( 'prc_model', self::DEFAULT_MODEL ) );
+		$model   = $cfg['model'];
 		$payload = array(
-			'model'       => '' === $model ? self::DEFAULT_MODEL : $model,
+			'model'       => $model,
 			'messages'    => $messages,
 			'temperature' => 0.2,
 			'max_tokens'  => 700,
@@ -81,12 +126,19 @@ class PRC_LLM {
 			$payload['max_tokens']       = 1500;
 		}
 
-		$response = wp_remote_post( get_option( 'prc_endpoint', self::DEFAULT_ENDPOINT ), array(
+		$headers = array(
+			'Authorization' => 'Bearer ' . $api_key,
+			'Content-Type'  => 'application/json',
+		);
+		if ( 'openrouter' === $cfg['slug'] ) {
+			// Identitas aplikasi untuk dashboard OpenRouter (opsional, tidak berisi data pengguna).
+			$headers['HTTP-Referer'] = home_url( '/' );
+			$headers['X-Title']      = 'Micro Escape Surabaya';
+		}
+
+		$response = wp_remote_post( $cfg['endpoint'], array(
 			'timeout' => 45,
-			'headers' => array(
-				'Authorization' => 'Bearer ' . $api_key,
-				'Content-Type'  => 'application/json',
-			),
+			'headers' => $headers,
 			'body'    => wp_json_encode( $payload ),
 		) );
 
@@ -97,7 +149,7 @@ class PRC_LLM {
 		$body = json_decode( wp_remote_retrieve_body( $response ), true );
 		if ( 200 !== $code ) {
 			$msg = isset( $body['error']['message'] ) ? $body['error']['message'] : 'HTTP ' . $code;
-			return new WP_Error( 'prc_llm_error', 'Groq API: ' . $msg );
+			return new WP_Error( 'prc_llm_error', $cfg['label'] . ' API: ' . $msg );
 		}
 		$text = isset( $body['choices'][0]['message']['content'] ) ? trim( $body['choices'][0]['message']['content'] ) : '';
 		return '' === $text ? new WP_Error( 'prc_empty', 'Jawaban kosong dari model.' ) : $text;

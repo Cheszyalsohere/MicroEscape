@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Micro Escape Chatbot
- * Description: Chatbot RAG "Teman Kabur" untuk portal Micro Escape Surabaya. Konten spot, mood guide, dan ide aktivitas dipecah menjadi potongan (chunk), dicari dengan BM25, lalu dikirim sebagai konteks ke model Llama melalui Groq API untuk rekomendasi sesuai mood, budget, dan area pengguna.
+ * Description: Chatbot RAG "Teman Kabur" untuk portal Micro Escape Surabaya. Konten spot, mood guide, dan ide aktivitas dipecah menjadi potongan (chunk), dicari dengan BM25, lalu dikirim sebagai konteks ke model Llama melalui OpenRouter (atau Groq) untuk rekomendasi sesuai mood, budget, dan area pengguna.
  * Version:     1.0.0
  * Text Domain: escape-rag-chatbot
  */

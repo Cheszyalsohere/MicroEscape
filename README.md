@@ -2,7 +2,7 @@
 
 Portal kurasi aktivitas santai **2–4 jam di Surabaya** untuk rehat dari layar HP. Spotnya disusun berdasarkan **mood**:
 Overwhelmed, Bored, Lonely / Me Time, Creative, dan Need Fresh Air. Website tersedia dalam dua bahasa (ID/EN) dan punya
-chatbot **RAG "Teman Kabur" / "Escape Buddy"** berbasis **Llama (Groq API)** yang memberi rekomendasi sesuai mood, budget,
+chatbot **RAG "Teman Kabur" / "Escape Buddy"** berbasis **Llama 3.3 70B lewat OpenRouter** yang memberi rekomendasi sesuai mood, budget,
 area, dan waktu pengguna.
 
 > Data 15 spot berasal dari dokumen riset kelompok "City Spots & Activity Hunter – Surabaya". Harga dan jam buka adalah estimasi.
@@ -37,7 +37,10 @@ Data spot ada di `setup/spots.php`, teks halaman di `setup/content.php`. Ubah di
 
 ## Yang WAJIB dilakukan sebelum rekam video
 
-1. **API key Groq (gratis):** buat di https://console.groq.com/keys → isi di *Pengaturan › Micro Escape Chatbot* → Simpan. Tanpa ini chatbot menjawab "API key Groq belum diisi".
+1. **API key OpenRouter:** daftar di https://openrouter.ai, isi saldo (Credits) sedikit, lalu buat key di https://openrouter.ai/settings/keys → isi di *Pengaturan › Micro Escape Chatbot › OpenRouter API key* → Simpan.
+   - Model Llama di OpenRouter **berbayar per pemakaian** tapi sangat murah: Llama 3.3 70B sekitar US$0,002 per pertanyaan (saldo US$5 ≈ 2.500 pertanyaan). Untuk lebih hemat, isi *Model OpenRouter* dengan `meta-llama/llama-4-scout` (≈ US$0,0003 per pertanyaan).
+   - Groq tetap tersedia sebagai cadangan gratis (pilih *Provider LLM: Groq*), tapi Groq **sudah tidak punya model Llama untuk chat**, jadi yang dipakai di sana `openai/gpt-oss-120b`.
+   - Cek model yang tersedia: `docker compose run --rm cli eval-file /setup/list-models.php`.
 2. **Cek ulang data spot** di `setup/spots.php` (harga, jam buka, alamat), terutama yang ditandai "perlu cek" / "belum pasti" (Orasis, UYCC, Museum Sepuluh Nopember).
 3. **Halaman Tentang:** tambahkan nama anggota kelompok dan NIM kalau perlu tampil di website.
 4. **Opsional:** isi URL video YouTube di *Pengaturan › Umum › URL Video YouTube* supaya video tampil di halaman Tentang.
@@ -58,7 +61,7 @@ Data spot ada di `setup/spots.php`, teks halaman di `setup/content.php`. Ubah di
 ```
 Pesan pengguna (+ 2 pesan sebelumnya) ─► tokenisasi + stemming + perluasan sinonim mood
      ─► BM25 mencari 5 potongan konten paling relevan (spot, Mood Guide, Ide Aktivitas, knowledge base)
-     ─► potongan + pertanyaan dikirim ke Llama 3.3 70B (Groq)
+     ─► potongan + pertanyaan dikirim ke Llama 3.3 70B (OpenRouter)
      ─► rekomendasi 1–3 spot + link spot ditampilkan di widget
 ```
 

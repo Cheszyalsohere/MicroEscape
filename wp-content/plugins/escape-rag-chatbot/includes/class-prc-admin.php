@@ -23,9 +23,11 @@ class PRC_Admin {
 	public static function register() {
 		$text = array( 'sanitize_callback' => 'sanitize_text_field' );
 		register_setting( 'prc', 'prc_enabled', array( 'sanitize_callback' => 'absint', 'default' => 1 ) );
+		register_setting( 'prc', 'prc_provider', $text );
 		register_setting( 'prc', 'prc_api_key', $text );
-		register_setting( 'prc', 'prc_model', $text );
-		register_setting( 'prc', 'prc_endpoint', array( 'sanitize_callback' => 'esc_url_raw' ) );
+		register_setting( 'prc', 'prc_openrouter_key', $text );
+		register_setting( 'prc', 'prc_model_openrouter', $text );
+		register_setting( 'prc', 'prc_model_groq', $text );
 		register_setting( 'prc', 'prc_bot_name', $text );
 		register_setting( 'prc', 'prc_top_k', array( 'sanitize_callback' => 'absint', 'default' => 4 ) );
 		register_setting( 'prc', 'prc_rate_limit', array( 'sanitize_callback' => 'absint', 'default' => 20 ) );
@@ -56,13 +58,15 @@ class PRC_Admin {
 	}
 
 	public static function page() {
-		$key_set = '' !== get_option( 'prc_api_key', '' ) || defined( 'PRC_GROQ_API_KEY' );
+		$cfg       = PRC_LLM::config();
+		$providers = PRC_LLM::providers();
 		?>
 		<div class="wrap">
 			<h1>Micro Escape Chatbot</h1>
 			<p>Chatbot ini memakai teknik <strong>RAG (Retrieval-Augmented Generation)</strong>:
 				(1) semua halaman &amp; post dipecah jadi potongan teks, (2) saat ada pertanyaan, potongan paling relevan dicari dengan algoritma <strong>BM25</strong>,
-				(3) potongan itu dikirim sebagai konteks ke model <strong>Llama</strong> lewat <strong>Groq API</strong>, sehingga jawaban berdasar isi website.</p>
+				(3) potongan itu dikirim sebagai konteks ke model <strong>Llama</strong> lewat <strong>OpenRouter</strong> (atau Groq), sehingga jawaban berdasar isi website.</p>
+			<p>Sedang dipakai: <strong><?php echo esc_html( $cfg['label'] ); ?></strong> · model <code><?php echo esc_html( $cfg['model'] ); ?></code> · API key <?php echo '' !== $cfg['key'] ? '✅ sudah diisi' : '⚠️ belum diisi'; ?></p>
 
 			<?php if ( isset( $_GET['prc_indexed'] ) ) : ?>
 				<div class="notice notice-success"><p>Index selesai: <?php echo (int) $_GET['prc_indexed']; ?> potongan teks tersimpan.</p></div>
@@ -110,15 +114,25 @@ class PRC_Admin {
 				<?php settings_fields( 'prc' ); ?>
 				<table class="form-table">
 					<tr><th>Aktifkan widget</th><td><label><input type="checkbox" name="prc_enabled" value="1" <?php checked( get_option( 'prc_enabled', 1 ) ); ?>> Tampilkan chatbot di website</label></td></tr>
-					<tr><th>Groq API key</th><td>
-						<input type="password" name="prc_api_key" class="regular-text" value="<?php echo esc_attr( get_option( 'prc_api_key', '' ) ); ?>" autocomplete="off">
-						<p class="description"><?php echo $key_set ? '✅ Sudah diisi.' : '⚠️ Belum diisi.'; ?> Buat gratis di <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>.</p>
+					<tr><th>Provider LLM</th><td>
+						<select name="prc_provider">
+							<?php foreach ( $providers as $slug => $p ) : ?>
+								<option value="<?php echo esc_attr( $slug ); ?>" <?php selected( $cfg['slug'], $slug ); ?>><?php echo esc_html( $p['label'] ); ?></option>
+							<?php endforeach; ?>
+						</select>
+						<p class="description">OpenRouter menyediakan model Llama (berbayar per pemakaian, sangat murah). Groq gratis tapi sudah tidak punya model Llama untuk chat.</p>
 					</td></tr>
-					<tr><th>Model</th><td><input type="text" name="prc_model" class="regular-text" value="<?php echo esc_attr( get_option( 'prc_model', PRC_LLM::DEFAULT_MODEL ) ); ?>">
-						<p class="description">ID model di Groq. Model yang tersedia bisa berubah; cek daftarnya dengan <code>docker compose run --rm cli eval-file /setup/list-models.php</code>.</p></td></tr>
-					<tr><th>Endpoint</th><td><input type="url" name="prc_endpoint" class="regular-text" value="<?php echo esc_attr( get_option( 'prc_endpoint', PRC_LLM::DEFAULT_ENDPOINT ) ); ?>">
-						<p class="description">Endpoint kompatibel OpenAI. Untuk Ollama lokal: <code>http://host.docker.internal:11434/v1/chat/completions</code>.</p></td></tr>
-					<tr><th>Nama bot</th><td><input type="text" name="prc_bot_name" class="regular-text" value="<?php echo esc_attr( get_option( 'prc_bot_name', 'Asisten IIP' ) ); ?>"></td></tr>
+					<?php foreach ( $providers as $slug => $p ) : ?>
+						<tr><th><?php echo esc_html( $p['label'] ); ?> API key</th><td>
+							<input type="password" name="<?php echo esc_attr( $p['key'] ); ?>" class="regular-text" value="<?php echo esc_attr( get_option( $p['key'], '' ) ); ?>" autocomplete="off">
+							<p class="description"><?php echo '' !== get_option( $p['key'], '' ) ? '✅ Sudah diisi.' : '⚠️ Belum diisi.'; ?> Buat di <a href="<?php echo esc_url( $p['key_url'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html( preg_replace( '#^https://#', '', $p['key_url'] ) ); ?></a>.</p>
+						</td></tr>
+						<tr><th>Model <?php echo esc_html( $p['label'] ); ?></th><td>
+							<input type="text" name="prc_model_<?php echo esc_attr( $slug ); ?>" class="regular-text" value="<?php echo esc_attr( get_option( 'prc_model_' . $slug, '' ) ); ?>" placeholder="<?php echo esc_attr( $p['model'] ); ?>">
+							<p class="description">Kosongkan untuk memakai <code><?php echo esc_html( $p['model'] ); ?></code>. Daftar model: <code>docker compose run --rm cli eval-file /setup/list-models.php</code>.</p>
+						</td></tr>
+					<?php endforeach; ?>
+					<tr><th>Nama bot</th><td><input type="text" name="prc_bot_name" class="regular-text" value="<?php echo esc_attr( get_option( 'prc_bot_name', 'Teman Kabur' ) ); ?>"></td></tr>
 					<tr><th>Jumlah potongan konteks (top-k)</th><td><input type="number" min="1" max="10" name="prc_top_k" value="<?php echo (int) get_option( 'prc_top_k', 4 ); ?>"></td></tr>
 					<tr><th>Batas pertanyaan / IP / 10 menit</th><td><input type="number" min="1" name="prc_rate_limit" value="<?php echo (int) get_option( 'prc_rate_limit', 20 ); ?>"></td></tr>
 					<tr><th>System prompt (opsional)</th><td><textarea name="prc_system_prompt" rows="6" class="large-text" placeholder="Kosongkan untuk memakai prompt bawaan."><?php echo esc_textarea( get_option( 'prc_system_prompt', '' ) ); ?></textarea></td></tr>
