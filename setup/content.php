@@ -134,7 +134,8 @@ function me_home( $L ) {
 		b_p( $en ? 'Spot map' : 'Peta spot', 'me-kicker' )
 		. b_h( $en ? '15 spots across Surabaya' : '15 spot di seluruh Surabaya', 2, 'me-title' )
 		. b_p( $en ? 'Tap a spot name to see where it is on Google Maps.' : 'Klik nama spot untuk melihat lokasinya di Google Maps.', 'me-lede' )
-		. b_shortcode( '[me_map]' )
+		. b_shortcode( '[me_map]' ),
+		'peta'
 	);
 
 	$routes = b_section( 'me-section me-sec-cream',
@@ -363,56 +364,210 @@ function me_spots_page( $L ) {
 
 function me_about( $L ) {
 	$en = 'en' === $L;
-	if ( $en ) {
-		return b_h( 'Why Micro Escape?', 2 )
-			. b_p( 'Many of us spend hours a day on our phones, even on weekends. Micro Escape Surabaya started from a simple idea: you do not need a long holiday to rest from the screen. Two to four hours in the right place can be enough, as long as the place fits how you feel.' )
-			. b_h( 'Our goal', 2 )
-			. b_list( array(
-				'Help people find fun, low-cost activities outside their usual routine in Surabaya.',
-				'Match activities to mood, so recommendations feel personal instead of generic.',
-				'Encourage less screen time with small, concrete activities: read for 45 minutes, sketch for 10, walk in the morning.',
-			) )
-			. b_h( 'Who it is for', 2 )
-			. b_p( 'University students and young workers in Surabaya who want a short break, newcomers who do not know the city yet, and visitors looking for local spots beyond the usual tourist list.' )
-			. b_h( 'How we curate', 2 )
-			. b_p( 'Each spot was researched by our team from Google Maps, official accounts, local media (such as Suara Surabaya, ANTARA, and What\'s New Indonesia), and visitor reviews. Prices and opening hours are estimates and are marked when they still need checking.' )
-			. b_h( 'Website features', 2 )
-			. b_list( array(
-				'<strong>Mood Guide</strong>: five moods (Overwhelmed, Bored, Lonely / Me Time, Creative, Need Fresh Air) with matching spots.',
-				'<strong>Spot filter</strong>: narrow the list by mood, budget, and area.',
-				'<strong>Interactive map</strong>: every spot on an embedded Google Map.',
-				'<strong>Escape Buddy chatbot</strong>: a RAG chatbot that searches this website\'s content, then uses a large language model to write a recommendation based on your mood, budget, area, and time.',
-				'<strong>Submit a Spot</strong>: a form for sharing your own secret spot.',
-			) )
-			. b_shortcode( '[me_video]' )
-			. b_h( 'Credits', 2 )
-			. b_p( 'Spot data: our team\'s research. Maps: Google Maps. Sticker illustrations: drawn in SVG for this website. Interactive sticker effect adapted from the "Sticker Bomb" HTML/CSS/JS template. Fonts: Bagel Fat One and Bricolage Grotesque (Google Fonts).' )
-			. b_p( 'Micro Escape Surabaya is an independent guide and is not affiliated with any of the places listed.', 'me-note' );
+	$t  = $en ? array(
+		'kicker'   => 'About Micro Escape',
+		'title'    => 'You don&#8217;t need a long holiday.',
+		'lede'     => 'Two to four hours in the right place is enough to rest from the screen, as long as the place fits how you feel. That is the whole idea behind Micro Escape Surabaya.',
+		'stats'    => array( array( '15', 'curated spots' ), array( '5', 'moods' ), array( '2–4', 'hours per escape' ), array( 'Rp0', 'cheapest escape' ) ),
+		'why_k'    => 'Why we made this',
+		'why_h'    => 'Weekends kept disappearing into our phones.',
+		'why_p'    => array(
+			'Many of us spend hours a day scrolling, even on our days off. Planning a trip feels like too much effort, so we stay home and scroll some more.',
+			'Micro Escape lowers the bar: one spot, one small activity, a few hours. No itinerary, no big budget, just a reason to step outside.',
+		),
+		'rule_h'   => 'Our small rule',
+		'rule'     => array( 'Airplane mode on.', 'One activity, done slowly.', 'Go home with a lighter head.' ),
+		'goal_k'   => 'Our goals',
+		'goal_h'   => 'Three things we care about',
+		'goals'    => array(
+			array( 'Easy to reach', 'Fun, affordable activities outside your usual routine, all within Surabaya.' ),
+			array( 'Personal, not generic', 'Spots are matched to your mood, so suggestions feel like they were picked for you.' ),
+			array( 'Less screen, more doing', 'Small, concrete activities: read for 45 minutes, sketch for 10, walk in the morning.' ),
+		),
+		'who_k'    => 'Who it is for',
+		'who_h'    => 'Made for people who need a short break',
+		'who'      => array(
+			array( 'headphones', 'Students &amp; young workers', 'Busy weeks, short breaks. You want something nearby that fits a free afternoon.' ),
+			array( 'pin', 'Newcomers', 'New to Surabaya and not sure where to start? These spots are a gentle way to get to know the city.' ),
+			array( 'camera', 'Visitors', 'Looking for local places beyond the usual tourist list, from bookstores to mangrove trails.' ),
+		),
+		'how_k'    => 'How we curate',
+		'how_h'    => 'Every spot is checked before it goes up',
+		'how'      => array(
+			array( 'Research', 'We gather details from several sources, not just one.' ),
+			array( 'Cross-check', 'Address, opening hours, and prices are compared between sources.' ),
+			array( 'Mark it', 'Anything that is an estimate or still needs checking is labelled as such.' ),
+		),
+		'src_l'    => 'Our sources',
+		'src'      => array( 'Google Maps', 'Official accounts', 'Suara Surabaya', 'ANTARA', 'What&#8217;s New Indonesia', 'Visitor reviews' ),
+		'feat_k'   => 'What&#8217;s inside',
+		'feat_h'   => 'Everything on this site',
+		'feats'    => array(
+			array( 'smiley', 'Mood Guide', 'Five moods, each with matching spots.', 'mood', 'Open Mood Guide' ),
+			array( 'pin', 'Spot filter', 'Narrow the list by mood, budget, and area.', 'spots', 'Browse spots' ),
+			array( 'tree', 'Interactive map', 'Every spot on an embedded Google Map.', 'home', 'See the map' ),
+			array( 'phone', 'Escape Buddy', 'A chatbot that searches this site&#8217;s content and suggests a plan for your mood, budget, area, and time.', '', 'Ask Escape Buddy' ),
+			array( 'heart', 'Submit a Spot', 'Share a secret spot of your own with us.', 'submit', 'Submit a spot' ),
+		),
+		'cta_h'    => 'Ready to escape a little?',
+		'cta_p'    => 'Pick a mood, or let Escape Buddy suggest a plan.',
+		'cta_a'    => 'Pick your mood',
+		'cta_b'    => 'Ask Escape Buddy',
+		'credit_h' => 'Credits',
+		'credits'  => array(
+			array( 'Spot data', 'Micro Escape team research' ),
+			array( 'Maps', 'Google Maps' ),
+			array( 'Stickers', 'Drawn in SVG for this site' ),
+			array( 'Sticker effect', 'Adapted from the &#8220;Sticker Bomb&#8221; HTML/CSS/JS template' ),
+			array( 'Fonts', 'Bagel Fat One &amp; Bricolage Grotesque (Google Fonts)' ),
+		),
+		'note'     => 'Micro Escape Surabaya is an independent guide and is not affiliated with any of the places listed.',
+	) : array(
+		'kicker'   => 'Tentang Micro Escape',
+		'title'    => 'Kamu nggak butuh liburan panjang.',
+		'lede'     => 'Dua sampai empat jam di tempat yang tepat sudah cukup buat rehat dari layar, asal tempatnya cocok sama perasaanmu. Itu inti dari Micro Escape Surabaya.',
+		'stats'    => array( array( '15', 'spot pilihan' ), array( '5', 'mood' ), array( '2–4', 'jam per escape' ), array( 'Rp0', 'escape termurah' ) ),
+		'why_k'    => 'Kenapa kami bikin ini',
+		'why_h'    => 'Akhir pekan sering habis di layar HP.',
+		'why_p'    => array(
+			'Banyak dari kita menghabiskan berjam-jam sehari untuk scroll, bahkan saat libur. Merencanakan jalan-jalan terasa ribet, jadi akhirnya di rumah dan scroll lagi.',
+			'Micro Escape bikin semuanya lebih ringan: satu spot, satu aktivitas kecil, beberapa jam. Tanpa itinerary, tanpa budget besar, cukup alasan untuk keluar sebentar.',
+		),
+		'rule_h'   => 'Aturan kecil kami',
+		'rule'     => array( 'Mode pesawat nyala.', 'Satu aktivitas, pelan-pelan.', 'Pulang dengan kepala lebih ringan.' ),
+		'goal_k'   => 'Tujuan kami',
+		'goal_h'   => 'Tiga hal yang kami pegang',
+		'goals'    => array(
+			array( 'Mudah dijangkau', 'Aktivitas seru dan terjangkau di luar rutinitas, semuanya di Surabaya.' ),
+			array( 'Personal, bukan sekadar daftar', 'Spot dicocokkan dengan mood, jadi rekomendasinya terasa dipilih untukmu.' ),
+			array( 'Kurangi layar, perbanyak aksi', 'Aktivitas kecil yang konkret: baca 45 menit, sketsa 10 menit, jalan pagi.' ),
+		),
+		'who_k'    => 'Untuk siapa',
+		'who_h'    => 'Dibuat untuk yang butuh jeda singkat',
+		'who'      => array(
+			array( 'headphones', 'Mahasiswa &amp; pekerja muda', 'Minggu yang padat, jeda yang singkat. Kamu butuh tempat dekat yang pas untuk satu sore kosong.' ),
+			array( 'pin', 'Pendatang baru', 'Baru di Surabaya dan bingung mulai dari mana? Spot-spot ini cara santai untuk kenalan dengan kota.' ),
+			array( 'camera', 'Wisatawan', 'Cari tempat lokal di luar daftar wisata biasa, dari toko buku sampai jalur mangrove.' ),
+		),
+		'how_k'    => 'Cara kami mengkurasi',
+		'how_h'    => 'Setiap spot dicek sebelum tayang',
+		'how'      => array(
+			array( 'Riset', 'Detail spot dikumpulkan dari beberapa sumber, bukan cuma satu.' ),
+			array( 'Cek silang', 'Alamat, jam buka, dan harga dibandingkan antarsumber.' ),
+			array( 'Beri tanda', 'Info yang masih estimasi atau perlu dicek ulang diberi keterangan.' ),
+		),
+		'src_l'    => 'Sumber kami',
+		'src'      => array( 'Google Maps', 'Akun resmi', 'Suara Surabaya', 'ANTARA', 'What&#8217;s New Indonesia', 'Ulasan pengunjung' ),
+		'feat_k'   => 'Isi website',
+		'feat_h'   => 'Apa saja yang ada di sini',
+		'feats'    => array(
+			array( 'smiley', 'Mood Guide', 'Lima mood, masing-masing dengan spot yang cocok.', 'mood', 'Buka Mood Guide' ),
+			array( 'pin', 'Filter spot', 'Saring daftar berdasarkan mood, budget, dan area.', 'spots', 'Lihat semua spot' ),
+			array( 'tree', 'Peta interaktif', 'Semua spot di embed Google Maps.', 'home', 'Lihat peta' ),
+			array( 'phone', 'Teman Kabur', 'Chatbot yang mencari dari konten website ini lalu menyusun rencana sesuai mood, budget, area, dan waktumu.', '', 'Tanya Teman Kabur' ),
+			array( 'heart', 'Kirim Spot', 'Bagikan spot rahasiamu ke kami.', 'submit', 'Kirim spot' ),
+		),
+		'cta_h'    => 'Siap kabur sebentar?',
+		'cta_p'    => 'Pilih mood-mu, atau biar Teman Kabur yang kasih rencana.',
+		'cta_a'    => 'Pilih mood-mu',
+		'cta_b'    => 'Tanya Teman Kabur',
+		'credit_h' => 'Kredit',
+		'credits'  => array(
+			array( 'Data spot', 'Riset tim Micro Escape' ),
+			array( 'Peta', 'Google Maps' ),
+			array( 'Stiker', 'Digambar dalam SVG khusus untuk website ini' ),
+			array( 'Efek stiker', 'Diadaptasi dari template HTML/CSS/JS &#8220;Sticker Bomb&#8221;' ),
+			array( 'Font', 'Bagel Fat One &amp; Bricolage Grotesque (Google Fonts)' ),
+		),
+		'note'     => 'Micro Escape Surabaya adalah panduan independen dan tidak berafiliasi dengan tempat-tempat yang tercantum.',
+	);
+
+	/* 1. Pembuka */
+	$stats = '';
+	foreach ( $t['stats'] as $i => $st ) {
+		$stats .= '<li style="--i:' . $i . '"><strong>' . $st[0] . '</strong><span>' . $st[1] . '</span></li>';
 	}
-	return b_h( 'Kenapa Micro Escape?', 2 )
-		. b_p( 'Banyak dari kita menghabiskan berjam-jam sehari di depan layar HP, bahkan saat akhir pekan. Micro Escape Surabaya berangkat dari ide sederhana: kamu tidak butuh liburan panjang untuk rehat dari layar. Dua sampai empat jam di tempat yang tepat sudah cukup, asal tempatnya cocok dengan perasaanmu.' )
-		. b_h( 'Tujuan kami', 2 )
-		. b_list( array(
-			'Membantu orang menemukan aktivitas seru dan terjangkau di luar rutinitas biasa di Surabaya.',
-			'Mencocokkan aktivitas dengan mood, supaya rekomendasinya terasa personal, bukan sekadar daftar tempat.',
-			'Mengajak mengurangi screen time lewat aktivitas kecil yang konkret: baca 45 menit, sketsa 10 menit, jalan pagi.',
-		) )
-		. b_h( 'Untuk siapa', 2 )
-		. b_p( 'Mahasiswa dan pekerja muda di Surabaya yang butuh jeda singkat, pendatang yang belum kenal kota ini, dan wisatawan yang mencari spot lokal di luar daftar wisata biasa.' )
-		. b_h( 'Cara kami mengkurasi', 2 )
-		. b_p( 'Setiap spot diriset oleh tim kami dari Google Maps, akun resmi, media lokal (seperti Suara Surabaya, ANTARA, dan What\'s New Indonesia), serta ulasan pengunjung. Harga dan jam buka adalah estimasi dan diberi tanda kalau masih perlu dicek.' )
-		. b_h( 'Fitur website', 2 )
-		. b_list( array(
-			'<strong>Mood Guide</strong>: lima mood (Overwhelmed, Bored, Lonely / Me Time, Creative, Need Fresh Air) dengan spot yang cocok.',
-			'<strong>Filter spot</strong>: saring daftar berdasarkan mood, budget, dan area.',
-			'<strong>Peta interaktif</strong>: semua spot di embed Google Maps.',
-			'<strong>Chatbot Teman Kabur</strong>: chatbot RAG yang mencari jawaban dari konten website ini, lalu memakai model bahasa (LLM) untuk menyusun rekomendasi sesuai mood, budget, area, dan waktumu.',
-			'<strong>Kirim Spot</strong>: form untuk membagikan spot rahasiamu.',
-		) )
+	$hero = b_section( 'me-section me-sec-green me-about-hero',
+		b_html( '<span class="me-about-float me-about-float--a" data-sticker="phone" aria-hidden="true"></span><span class="me-about-float me-about-float--b" data-sticker="coffee" aria-hidden="true"></span><span class="me-about-float me-about-float--c" data-sticker="leaf" aria-hidden="true"></span>' )
+		. b_p( $t['kicker'], 'me-kicker' )
+		. b_h( $t['title'], 1, 'me-title me-about-title' )
+		. b_p( $t['lede'], 'me-lede' )
+		. b_html( '<ul class="me-about-stats">' . $stats . '</ul>' )
+	);
+
+	/* 2. Cerita + aturan kecil */
+	$rule = '';
+	foreach ( $t['rule'] as $r ) {
+		$rule .= '<li>' . $r . '</li>';
+	}
+	$why = b_section( 'me-section me-sec-cream',
+		b_html( '<div class="me-about-story"><div><p class="me-kicker">' . $t['why_k'] . '</p><h2 class="me-title">' . $t['why_h'] . '</h2><p class="me-about-big">' . $t['why_p'][0] . '</p><p>' . $t['why_p'][1] . '</p></div>'
+			. '<aside class="me-about-rule"><span class="me-about-rule-pin" data-sticker="sparkle" aria-hidden="true"></span><h3>' . $t['rule_h'] . '</h3><ol>' . $rule . '</ol></aside></div>' )
+	);
+
+	/* 3. Tujuan */
+	$goals = '';
+	foreach ( $t['goals'] as $i => $g ) {
+		$goals .= '<li><span class="me-about-num">' . sprintf( '%02d', $i + 1 ) . '</span><h3>' . $g[0] . '</h3><p>' . $g[1] . '</p></li>';
+	}
+	$goal = b_section( 'me-section me-sec-sun',
+		b_p( $t['goal_k'], 'me-kicker' )
+		. b_h( $t['goal_h'], 2, 'me-title' )
+		. b_html( '<ol class="me-about-goals">' . $goals . '</ol>' )
+	);
+
+	/* 4. Untuk siapa */
+	$who = '';
+	foreach ( $t['who'] as $w ) {
+		$who .= '<li><span class="me-about-who-art" data-sticker="' . $w[0] . '" aria-hidden="true"></span><h3>' . $w[1] . '</h3><p>' . $w[2] . '</p></li>';
+	}
+	$whos = b_section( 'me-section me-sec-cream',
+		b_p( $t['who_k'], 'me-kicker' )
+		. b_h( $t['who_h'], 2, 'me-title' )
+		. b_html( '<ul class="me-about-who">' . $who . '</ul>' )
+	);
+
+	/* 5. Cara kurasi */
+	$how = '';
+	foreach ( $t['how'] as $i => $h ) {
+		$how .= '<li><span class="me-about-num">' . ( $i + 1 ) . '</span><h3>' . $h[0] . '</h3><p>' . $h[1] . '</p></li>';
+	}
+	$src = '';
+	foreach ( $t['src'] as $sc ) {
+		$src .= '<li>' . $sc . '</li>';
+	}
+	$curate = b_section( 'me-section me-sec-green',
+		b_p( $t['how_k'], 'me-kicker' )
+		. b_h( $t['how_h'], 2, 'me-title' )
+		. b_html( '<ol class="me-about-how">' . $how . '</ol><div class="me-about-src"><span>' . $t['src_l'] . '</span><ul>' . $src . '</ul></div>' )
+	);
+
+	/* 6. Fitur */
+	$feat = '';
+	foreach ( $t['feats'] as $f ) {
+		$btn = $f[3]
+			? '<a class="me-link-btn" href="{{URL:' . $f[3] . '}}' . ( 'home' === $f[3] ? '#peta' : '' ) . '">' . $f[4] . ' →</a>'
+			: '<button type="button" class="me-link-btn" data-open-chat="">' . $f[4] . ' →</button>';
+		$feat .= '<li><span class="me-about-feat-art" data-sticker="' . $f[0] . '" aria-hidden="true"></span><h3>' . $f[1] . '</h3><p>' . $f[2] . '</p>' . $btn . '</li>';
+	}
+	$feats = b_section( 'me-section me-sec-cream me-about-feats-sec',
+		b_p( $t['feat_k'], 'me-kicker' )
+		. b_h( $t['feat_h'], 2, 'me-title' )
+		. b_html( '<ul class="me-about-feats">' . $feat . '</ul>' )
 		. b_shortcode( '[me_video]' )
-		. b_h( 'Kredit', 2 )
-		. b_p( 'Data spot: riset tim kami. Peta: Google Maps. Ilustrasi stiker: digambar dalam SVG khusus untuk website ini. Efek stiker interaktif diadaptasi dari template HTML/CSS/JS "Sticker Bomb". Font: Bagel Fat One dan Bricolage Grotesque (Google Fonts).' )
-		. b_p( 'Micro Escape Surabaya adalah panduan independen dan tidak berafiliasi dengan tempat-tempat yang tercantum.', 'me-note' );
+	);
+
+	/* 7. Ajakan + kredit */
+	$cred = '';
+	foreach ( $t['credits'] as $c ) {
+		$cred .= '<div><dt>' . $c[0] . '</dt><dd>' . $c[1] . '</dd></div>';
+	}
+	$end = b_section( 'me-section me-about-end',
+		b_html( '<div class="me-about-cta"><h2 class="me-title me-diecut">' . $t['cta_h'] . '</h2><p>' . $t['cta_p'] . '</p><div class="me-about-cta-btns"><a class="me-btn me-btn--sun" href="{{URL:mood}}">' . $t['cta_a'] . '</a><button type="button" class="me-btn" data-open-chat="">' . $t['cta_b'] . '</button></div></div>'
+			. '<div class="me-about-credits"><h2>' . $t['credit_h'] . '</h2><dl>' . $cred . '</dl><p>' . $t['note'] . '</p></div>' )
+	);
+
+	return $hero . $why . $goal . $whos . $curate . $feats . $end;
 }
 
 function me_submit( $L ) {
@@ -492,8 +647,8 @@ return array(
 			'en' => array( 'title' => 'Activity Ideas', 'slug' => 'activity-ideas', 'order' => 3, 'content' => me_ideas( 'en' ) ),
 		),
 		'about'  => array(
-			'id' => array( 'title' => 'Tentang', 'slug' => 'tentang', 'order' => 4, 'content' => me_about( 'id' ) ),
-			'en' => array( 'title' => 'About', 'slug' => 'about', 'order' => 4, 'content' => me_about( 'en' ) ),
+			'id' => array( 'title' => 'Tentang', 'slug' => 'tentang', 'order' => 4, 'landing' => true, 'content' => me_about( 'id' ) ),
+			'en' => array( 'title' => 'About', 'slug' => 'about', 'order' => 4, 'landing' => true, 'content' => me_about( 'en' ) ),
 		),
 		'submit' => array(
 			'id' => array( 'title' => 'Kirim Spot', 'slug' => 'kirim-spot', 'order' => 5, 'content' => me_submit( 'id' ) ),
