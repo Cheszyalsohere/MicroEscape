@@ -69,6 +69,24 @@
     });
   });
 
+  /* ---- Embed Google Maps menghitung tata letaknya sekali saat dimuat. Kalau ukuran kotaknya
+     berubah sesudah itu (lebar layar berubah, HP diputar), peta tampil kecil di pojok.
+     Muat ulang peta setelah ukurannya stabil. ---- */
+  if ("ResizeObserver" in window) {
+    document.querySelectorAll('iframe[src*="maps.google."], iframe[src*="google.com/maps"]').forEach((frame) => {
+      let loadedW = 0, loadedH = 0, timer = 0;
+      const remember = () => { loadedW = frame.clientWidth; loadedH = frame.clientHeight; };
+      frame.addEventListener("load", remember);
+      remember(); // iframe bisa saja sudah termuat sebelum skrip ini jalan
+      new ResizeObserver(() => {
+        if (!loadedW) return;
+        if (Math.abs(frame.clientWidth - loadedW) < 40 && Math.abs(frame.clientHeight - loadedH) < 40) return;
+        clearTimeout(timer);
+        timer = setTimeout(() => { remember(); frame.src = frame.src; }, 400);
+      }).observe(frame);
+    });
+  }
+
   /* ---- Muncul saat di-scroll ---- */
   if (!reduced && "IntersectionObserver" in window) {
     const targets = document.querySelectorAll(".me-section .me-title, .me-section .me-lede, .me-moods > li, .me-steps > li, .me-routes > li, .me-spot-card, .me-map, .entry-content > .wp-block-table");

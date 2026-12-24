@@ -302,6 +302,7 @@ body:not(.me-landing) .entry-content .me-btn:not(.me-btn--orange):hover {
 	.me-map { grid-template-columns: 1fr; }
 	.me-map-list { max-height: 260px; }
 	.me-map-frame iframe { min-height: 340px; }
+	.me-map-frame figcaption { flex-direction: column; align-items: flex-start; gap: 4px; }
 }
 
 /* ---------- Rute budget ---------- */
