@@ -38,8 +38,8 @@ class PRC_LLM {
 	/** Provider aktif beserta API key, endpoint, dan model yang dipakai. */
 	public static function config() {
 		$all  = self::providers();
-		$slug = (string) get_option( 'prc_provider', 'openrouter' );
-		$slug = isset( $all[ $slug ] ) ? $slug : 'openrouter';
+		$slug = (string) get_option( 'prc_provider', 'groq' );
+		$slug = isset( $all[ $slug ] ) ? $slug : 'groq';
 		$p    = $all[ $slug ];
 		$key  = trim( (string) get_option( $p['key'], '' ) );
 		if ( '' === $key && 'groq' === $slug && defined( 'PRC_GROQ_API_KEY' ) ) {
