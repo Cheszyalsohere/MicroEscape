@@ -2,238 +2,224 @@
 
 # Micro Escape Surabaya
 
-**Kabur sebentar dari layar. Temukan pelarian 2–4 jam di Surabaya yang pas dengan mood-mu.**
+**Portal kurasi aktivitas singkat di Surabaya berbasis mood, dengan rekomendasi personal dari chatbot RAG.**
 
-<sub>Portal WordPress dua bahasa dengan Mood Guide, 15 spot pilihan, dan chatbot RAG yang memberi rekomendasi personal.</sub>
-
-<br>
-
-![WordPress](https://img.shields.io/badge/WordPress-7.x-21759B?logo=wordpress&logoColor=white)
+![WordPress](https://img.shields.io/badge/WordPress-6.x%20%2F%207.x-21759B?logo=wordpress&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-8.3-777BB4?logo=php&logoColor=white)
+![MariaDB](https://img.shields.io/badge/MariaDB-11-003545?logo=mariadb&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
-![Groq](https://img.shields.io/badge/LLM-Groq-F55036)
-![Bilingual](https://img.shields.io/badge/Bahasa-ID%20%C2%B7%20EN-0B5D4B)
+![LLM](https://img.shields.io/badge/LLM-Groq%20%7C%20OpenRouter-F55036)
 
-<br>
-
-<img src="docs/banner.jpg" alt="Kolase foto spot Micro Escape: Blue Doors, Cantolan Kastok, Taman Harmoni, Orasis Art Space, The Library, Kebun Raya Mangrove" width="100%">
-
-<sub>Dokumentasi foto oleh tim Micro Escape</sub>
+<img src="docs/banner.jpg" alt="Kolase foto spot Micro Escape" width="100%">
 
 </div>
 
----
+## Ikhtisar
 
-## Daftar isi
+Micro Escape Surabaya adalah situs WordPress dwibahasa (Indonesia dan Inggris) yang mengkurasi 15 lokasi di Surabaya
+untuk aktivitas berdurasi 2–4 jam. Setiap lokasi dipetakan ke lima kategori mood: *Overwhelmed*, *Bored*,
+*Lonely / Me Time*, *Creative*, dan *Need Fresh Air*.
 
-- [Tentang proyek](#tentang-proyek)
-- [Sekilas teknis](#sekilas-teknis)
-- [Fitur](#fitur)
-- [Menjalankan di laptop](#menjalankan-di-laptop)
-- [Konfigurasi awal](#konfigurasi-awal)
-- [Chatbot RAG: Teman Kabur](#chatbot-rag-teman-kabur)
-- [Deploy ke hosting](#deploy-ke-hosting)
-- [Struktur proyek](#struktur-proyek)
-- [Kredit](#kredit)
+Repositori ini berisi dua komponen buatan sendiri dan satu set skrip provisioning:
 
----
-
-## Tentang proyek
-
-Akhir pekan sering habis untuk scrolling. **Micro Escape** mengajak orang keluar sebentar: ngopi di kafe yang tenang,
-berburu baju thrift, sketchwalk di museum, atau jalan pagi di taman. Semua spot dikurasi berdasarkan **lima mood**:
-
-| | Mood | Untuk saat kamu… | Contoh spot |
-|:-:|---|---|---|
-| 🫖 | **Overwhelmed** | butuh ruang tenang, minim distraksi | The Library, Perpustakaan Kota |
-| 🎟️ | **Bored** | pengin sesuatu yang seru dan baru | Cantolan Kastok, Secondorder |
-| 📖 | **Lonely / Me Time** | ingin menikmati waktu sendiri | Kawan Seduh, Blue Doors |
-| 🎨 | **Creative** | mencari inspirasi dan ruang berkarya | Orasis, UYCC, Museum 10 Nopember |
-| 🌿 | **Need Fresh Air** | butuh udara segar dan alam | Taman Harmoni, Bungkul, Mangrove |
-
-Data 15 spot berasal dari riset tim Micro Escape, *City Spots & Activity Hunter – Surabaya*. Harga dan jam buka adalah estimasi.
-
----
-
-## Sekilas teknis
-
-| Bagian | Implementasi | Di mana melihatnya |
+| Komponen | Lokasi | Fungsi |
 |---|---|---|
-| **Peta** | Google Maps interaktif berisi 15 spot (klik nama spot, peta ikut berpindah), plus peta di tiap halaman spot. Video YouTube opsional di halaman Tentang. | Beranda › *Peta spot* |
-| **Kirim Spot** | Form **Kirim Spot** (Contact Form 7, versi ID & EN). Usulan tersimpan di **Flamingo**. | Halaman Kirim Spot → wp-admin › Flamingo |
-| **Dua bahasa** | **Polylang**: semua halaman, spot, kategori, menu, dan form tersedia dalam ID & EN. | Tombol *Indonesia / English* di menu |
-| **Tampilan** | Child theme `micro-escape` dari Astra bergaya *sticker bomb*: palet hijau–krem–kuning, tipografi Bagel Fat One + Bricolage Grotesque, layout beranda baru, animasi kustom. | `wp-content/themes/micro-escape/` |
-| **Chatbot RAG** | Plugin buatan sendiri: konten website → BM25 → LLM → rekomendasi personal dengan link spot. | Tombol chat kuning di kanan bawah |
+| Child theme `micro-escape` | `wp-content/themes/micro-escape/` | Tampilan, shortcode, filter spot, peta interaktif, efek stiker |
+| Plugin `escape-rag-chatbot` | `wp-content/plugins/escape-rag-chatbot/` | Indexing konten, retrieval BM25, integrasi LLM, REST API, widget chat |
+| Skrip provisioning | `setup/` | Membangun seluruh konten (spot, halaman, form, menu, media) secara idempoten |
 
----
+## Tech stack
 
-## Fitur
+- **CMS:** WordPress dengan parent theme [Astra](https://wordpress.org/themes/astra/)
+- **Multibahasa:** [Polylang](https://wordpress.org/plugins/polylang/)
+- **Form:** [Contact Form 7](https://wordpress.org/plugins/contact-form-7/) dan [Flamingo](https://wordpress.org/plugins/flamingo/) untuk penyimpanan pesan
+- **LLM:** API kompatibel OpenAI melalui [Groq](https://groq.com) (default) atau [OpenRouter](https://openrouter.ai)
+- **Frontend:** CSS dan JavaScript tanpa framework maupun build step
+- **Lingkungan lokal:** Docker Compose (WordPress, MariaDB, WP-CLI)
 
-**Beranda sticker bomb.** Klik di mana saja untuk menempel stiker, tarik ujungnya untuk mengelupas. Diadaptasi dari
-template HTML *Sticker Bomb* dengan 20 stiker SVG baru bertema micro escape: cangkir kopi, buku, kaos thrift,
-piringan hitam, tiket museum, Tugu Pahlawan, sampai HP dalam "mode tidur".
+## Memulai
 
-**Mood Guide.** Lima kartu mood. Masing-masing mengarah ke spot yang cocok, atau langsung membuka chatbot dengan pertanyaan yang sudah terisi.
+### Prasyarat
 
-**Semua Spot.** Filter berdasarkan mood × budget (gratis, ≤ Rp50 rb, ≤ Rp100 rb) × area (Barat, Timur, Pusat, Selatan, Utara).
-Filter tersimpan di URL, misalnya `/semua-spot/?mood=bored`, jadi bisa dibagikan.
+- Docker dan Docker Compose
+- API key [Groq](https://console.groq.com/keys) (tersedia gratis) atau [OpenRouter](https://openrouter.ai/settings/keys)
 
-**Halaman spot.** Galeri foto, info lengkap (alamat, jam, estimasi biaya, fasilitas, aktivitas, waktu terbaik), dan peta lokasi.
+### Instalasi
 
-**Ide Aktivitas.** 18 ide aktivitas, rute sehari per budget, dan tips micro escape di Surabaya.
-
-**Ramah gerak.** Semua animasi berhenti otomatis kalau pengguna mengaktifkan *reduce motion* di perangkatnya.
-
----
-
-## Menjalankan di laptop
-
-**Butuh:** [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-
-```powershell
+```bash
 git clone https://github.com/Cheszyalsohere/MicroEscape.git
 cd MicroEscape
 docker compose up -d
-```
 
-Saat pertama kali (atau untuk mengembalikan semua konten seperti semula), jalankan script setup. Script ini membuat
-15 spot × 2 bahasa, 6 halaman per bahasa, 40 foto, form, menu, dan index chatbot:
+# Instal WordPress beserta theme dan plugin pihak ketiga
+docker compose run --rm cli core install --url=http://localhost:8088 --title="Micro Escape" \
+  --admin_user=admin --admin_password='<password>' --admin_email=admin@example.test --skip-email
+docker compose run --rm cli theme install astra
+docker compose run --rm cli plugin install polylang contact-form-7 flamingo --activate
 
-```powershell
+# Bangun seluruh konten, media, menu, dan index chatbot
 docker compose run --rm cli eval-file /setup/setup.php
 ```
 
-| | Alamat |
-|---|---|
-| Website (ID) | http://localhost:8088 |
-| Website (EN) | http://localhost:8088/en/ |
-| Admin | http://localhost:8088/wp-admin |
-
-<details>
-<summary><b>Akun admin lokal</b></summary>
-
-<br>
-
-User `admin`, password `admin_local_123`.
-Akun ini **khusus untuk Docker di laptop**. Ganti password-nya segera setelah website dipindahkan ke hosting.
-
-</details>
-
-> [!TIP]
-> Data spot ada di `setup/spots.php` dan teks halaman di `setup/content.php`. Ubah di sana lalu jalankan ulang setup,
-> atau edit langsung lewat wp-admin.
-
----
-
-## Konfigurasi awal
-
-- [ ] **Isi API key Groq (gratis).** Buat di [console.groq.com/keys](https://console.groq.com/keys), lalu isi di *Pengaturan › Micro Escape Chatbot › Groq API key*.
-- [ ] **Cek ulang data spot** di `setup/spots.php`, terutama yang ditandai "perlu cek" (Orasis, UYCC, Museum Sepuluh Nopember).
-- [ ] **Lengkapi halaman Tentang** dengan profil tim.
-- [ ] **Cek sumber foto.** Kalau ada foto yang bukan milik tim, cantumkan sumbernya di halaman spot atau Tentang.
-- [ ] *(Opsional)* Isi URL video YouTube di *Pengaturan › Umum* supaya tampil di halaman Tentang.
+Situs tersedia di `http://localhost:8088` (Indonesia) dan `http://localhost:8088/en/` (Inggris).
 
 > [!NOTE]
-> Groq sudah tidak menyediakan model Llama untuk chat, jadi chatbot memakai model open-weight `openai/gpt-oss-120b`.
-> Kalau ingin memakai Llama, pilih *Provider LLM: OpenRouter* di pengaturan chatbot. Model Llama di sana berbayar per pemakaian
-> (Llama 3.3 70B ≈ US$0,002 per pertanyaan). Cek model yang tersedia dengan
-> `docker compose run --rm cli eval-file /setup/list-models.php`.
+> `setup/setup.php` menghapus lalu membangun ulang semua post, halaman, form, dan menu. Media yang sudah diimpor
+> dipakai ulang berdasarkan meta `_me_photo`, sehingga skrip aman dijalankan berulang kali.
 
----
+### Konfigurasi LLM
 
-## Chatbot RAG: Teman Kabur
+Atur provider, API key, dan model di **Settings › Micro Escape Chatbot**. API key juga dapat didefinisikan di
+`wp-config.php` agar tidak tersimpan di database:
 
-**Teman Kabur** (*Escape Buddy* di versi English) tidak mengarang tempat. Setiap jawabannya diambil dari isi website sendiri.
+```php
+define( 'PRC_GROQ_API_KEY', 'gsk_...' );
+define( 'PRC_OPENROUTER_API_KEY', 'sk-or-...' );
+```
+
+| Provider | Model default | Catatan |
+|---|---|---|
+| Groq | `openai/gpt-oss-120b` | Tanpa biaya, dengan batas pemakaian |
+| OpenRouter | `meta-llama/llama-3.3-70b-instruct` | Berbayar per token |
+
+Untuk melihat model yang tersedia pada provider aktif:
+
+```bash
+docker compose run --rm cli eval-file /setup/list-models.php
+```
+
+## Arsitektur chatbot
+
+Chatbot menerapkan *retrieval-augmented generation*: jawaban hanya disusun dari konten situs, bukan dari pengetahuan umum model.
 
 ```mermaid
 flowchart LR
-    A["💬 Pesan pengguna<br/>+ 2 pesan sebelumnya"] --> B["Tokenisasi, stemming,<br/>sinonim mood"]
-    B --> C[("Index konten<br/>wp_prc_chunks")]
-    C -->|BM25, top 5| D["Potongan paling relevan<br/>spot · Mood Guide · ide aktivitas"]
-    D --> E["🤖 LLM<br/>Groq gpt-oss-120b"]
-    E --> F["1–3 rekomendasi spot<br/>+ link sumber"]
+    Q["Pesan pengguna<br/>+ 2 pesan sebelumnya"] --> T["Tokenisasi, stemming,<br/>ekspansi sinonim"]
+    T --> I[("wp_prc_chunks")]
+    I -->|"BM25, top-k"| C["Potongan konteks"]
+    C --> L["LLM"]
+    L --> A["Jawaban + sumber"]
 ```
 
-| Tahap | Cara kerja |
+**Indexing.** Post dan halaman dibersihkan dari markup, dipecah menjadi potongan 160 kata dengan overlap 40 kata, lalu
+disimpan di tabel `{prefix}prc_chunks` beserta frekuensi termnya. Index diperbarui otomatis melalui hook `save_post`
+dan dibersihkan melalui `before_delete_post` serta `trashed_post`. Teks di luar post dapat ditambahkan melalui opsi
+*knowledge base tambahan*.
+
+**Retrieval.** Skor BM25 (k1 = 1.5, b = 0.75) dengan ekspansi sinonim untuk istilah sehari-hari, misalnya
+*capek* → overwhelmed dan *gabut* → bored. Potongan dalam bahasa halaman aktif diprioritaskan. Dua pesan pengguna
+sebelumnya ikut dimasukkan ke query agar preferensi seperti budget dan area tetap terbawa antarpesan.
+
+**Generation.** System prompt membatasi rekomendasi pada lokasi yang muncul di konteks, mewajibkan harga disebut
+sebagai estimasi, melarang pengarangan jarak atau waktu tempuh, dan menolak pertanyaan di luar topik. Bahasa jawaban
+mengikuti bahasa halaman. Model berbasis reasoning (`gpt-oss`, `qwen3`) otomatis mendapat parameter reasoning yang sesuai.
+
+**Sumber.** Respons hanya menyertakan tautan ke halaman yang benar-benar disebut di dalam jawaban.
+
+### REST API
+
+```http
+POST /wp-json/escape-rag/v1/chat
+Content-Type: application/json
+
+{
+  "message": "Budget 50 ribu, saya di Surabaya Timur",
+  "lang": "id",
+  "history": [
+    { "role": "user", "content": "Saya sedang bosan" },
+    { "role": "assistant", "content": "..." }
+  ]
+}
+```
+
+```json
+{
+  "answer": "**Cantolan Kastok Thrift Store** ...",
+  "sources": [{ "title": "Cantolan Kastok Thrift Store", "url": "http://localhost:8088/..." }]
+}
+```
+
+| Parameter | Tipe | Keterangan |
+|---|---|---|
+| `message` | string, wajib | Pesan pengguna |
+| `lang` | `id` \| `en` | Bahasa jawaban dan prioritas retrieval. Default `id` |
+| `history` | array | Maksimal 6 pesan terakhir, dengan `role` berupa `user` atau `assistant` |
+
+Endpoint bersifat publik dan dibatasi per IP (default 20 permintaan per 10 menit, dapat diubah di halaman pengaturan).
+Halaman pengaturan juga menyediakan alat **Uji retrieval** untuk melihat skor BM25 tanpa memanggil LLM.
+
+## Theme
+
+Shortcode yang disediakan child theme:
+
+| Shortcode | Keluaran |
 |---|---|
-| **Indexing** | Setiap halaman dan spot dibersihkan dari HTML, dipotong per ±160 kata (overlap 40), lalu disimpan beserta frekuensi katanya. Halaman yang disimpan di wp-admin otomatis ter-index ulang. |
-| **Retrieval** | Algoritma BM25 ditambah kamus sinonim bahasa sehari-hari: *capek/stres* → overwhelmed, *gabut* → bored, *murah* → gratis. Bahasa halaman diprioritaskan. |
-| **Personalisasi** | Bot mengenali mood, budget, area, waktu, dan sendiri/berdua. Kalau budget atau area belum disebut, bot bertanya **satu** hal saja. Dua pesan sebelumnya ikut dipakai saat mencari, jadi preferensi tidak hilang. |
-| **Pagar pengaman** | Hanya merekomendasikan spot yang ada di website, menyebut harga sebagai estimasi, tidak mengarang jarak, menjawab sesuai bahasa halaman, dan menolak pertanyaan di luar topik. |
+| `[me_moods]` | Kartu lima mood beserta tautan ke spot terkait dan tombol pembuka chat |
+| `[me_spots]` | Grid spot dengan filter mood, budget, dan area. State filter disinkronkan ke query string |
+| `[me_map]` | Daftar spot dan embed Google Maps yang berpindah sesuai spot terpilih |
+| `[me_video]` | Embed YouTube dari opsi `me_youtube_url` (Settings › General) |
 
-**Contoh percakapan:**
+Setiap spot adalah post biasa dengan meta berikut:
 
-1. Klik chip **"Aku lagi bosan"**. Bot merekomendasikan thrift shop dan toko buku, lalu menanyakan budget.
-2. Jawab **"budget 50 ribu, aku di Surabaya Timur"**. Bot menyaring ulang, hanya spot di Timur yang tersisa.
-3. Di halaman English: **"I need fresh air this morning"**. Bot merekomendasikan taman dalam bahasa Inggris.
-4. Tanya **"resep nasi goreng"**. Bot menolak dengan sopan.
+| Meta | Contoh | Keterangan |
+|---|---|---|
+| `me_mood` | `bored,creative` | Slug mood, dipisah koma |
+| `me_area` | `timur` | `barat`, `timur`, `pusat`, `selatan`, atau `utara` |
+| `me_cost` | `50` | Perkiraan biaya minimum dalam ribu rupiah, dipakai untuk filter budget |
+| `me_price` | `Rp50–200 ribu` | Label harga untuk tampilan |
+| `me_type` | `Thrift shop` | Jenis tempat |
+| `me_sticker` | `shirt` | Ikon stiker dari `assets/stickers.js` |
+| `me_maps` | `Cantolan Kastok Surabaya` | Query Google Maps |
+| `me_gallery` | `[12, 13, 14]` | ID attachment galeri. Elemen pertama menjadi featured image |
 
-Untuk menjelaskan bagian *Retrieval* tanpa LLM, buka menu **Uji retrieval** di halaman pengaturan chatbot. Di sana terlihat skor BM25 tiap potongan konten.
-
-<sub>Endpoint: <code>POST /wp-json/escape-rag/v1/chat</code> · batas 20 pertanyaan per IP per 10 menit.</sub>
-
----
-
-## Deploy ke hosting
-
-1. Siapkan hosting yang mendukung WordPress (misalnya Hostinger) dan install WordPress di sana.
-2. Di WordPress lokal, install plugin **All-in-One WP Migration** lalu pilih *Export → File*.
-3. Di WordPress hosting, install plugin yang sama lalu *Import* file tersebut.
-4. Setelah online:
-   - Ganti password admin.
-   - Buka *Pengaturan › Permalink* lalu klik *Simpan*.
-   - Klik **Index ulang semua konten** di pengaturan chatbot, lalu coba chatbotnya.
-
-> [!IMPORTANT]
-> Vercel dan hosting statis sejenis **tidak bisa** menjalankan WordPress, karena WordPress butuh PHP dan MySQL.
-
-<details>
-<summary><b>Supaya email dari form juga terkirim</b></summary>
-
-<br>
-
-Pasang plugin SMTP (misalnya WP Mail SMTP), lalu hapus baris `skip_mail: on` di *Contact › (nama form) › Additional Settings*.
-Tanpa langkah ini, usulan spot tetap aman tersimpan di Flamingo.
-
-</details>
-
----
+Elemen dengan atribut `data-open-chat="..."` akan membuka widget chat dan mengirim isi atributnya sebagai pesan.
+Seluruh animasi menghormati `prefers-reduced-motion`.
 
 ## Struktur proyek
 
 ```text
-MicroEscape/
-├── docker-compose.yml               WordPress + MariaDB + WP-CLI
-├── docs/banner.jpg                  gambar sampul README
+.
+├── docker-compose.yml
+├── docs/banner.jpg
 ├── setup/
-│   ├── setup.php                    membangun ulang seluruh konten
-│   ├── spots.php                    data 15 spot (ID & EN)
-│   ├── content.php                  teks halaman, form, knowledge base
-│   ├── photos/                      40 foto spot (sudah diperkecil)
-│   └── list-models.php              daftar model LLM yang tersedia
+│   ├── setup.php                   provisioning konten (idempoten)
+│   ├── spots.php                   data 15 spot (ID dan EN)
+│   ├── content.php                 halaman, form, knowledge base
+│   ├── blocks.php                  helper markup blok Gutenberg
+│   ├── photos/                     media spot (maks. 1400 px)
+│   ├── list-models.php             daftar model pada provider aktif
+│   └── test-retrieval.php          uji retrieval dari CLI
 └── wp-content/
-    ├── themes/micro-escape/         child theme Astra
-    │   ├── style.css                seluruh gaya visual
-    │   ├── functions.php            shortcode mood, spot, peta, video
+    ├── themes/micro-escape/
+    │   ├── functions.php           helper, shortcode, filter konten
+    │   ├── style.css               design token dan seluruh gaya
     │   └── assets/
-    │       ├── stickers.js          stiker SVG, sticker bomb, sticker trail
-    │       └── site.js              filter spot, peta interaktif, animasi
-    └── plugins/escape-rag-chatbot/  plugin chatbot RAG
+    │       ├── stickers.js         stiker SVG, StickerBomb, StickerTrail
+    │       └── site.js             filter spot, peta, animasi scroll
+    └── plugins/escape-rag-chatbot/
+        ├── escape-rag-chatbot.php  bootstrap dan pengaturan widget
+        ├── includes/
+        │   ├── class-prc-index.php indexing dan BM25
+        │   ├── class-prc-llm.php   provider, prompt, pemanggilan LLM
+        │   ├── class-prc-rest.php  endpoint REST dan rate limit
+        │   └── class-prc-admin.php halaman pengaturan
+        └── assets/                 widget chat (JS, CSS)
 ```
 
----
+## Deployment
+
+Situs membutuhkan PHP 8.x dan MySQL/MariaDB, sehingga tidak dapat di-deploy ke platform statis atau serverless
+seperti Vercel. Untuk shared hosting atau VPS:
+
+1. Ekspor situs lokal dengan All-in-One WP Migration atau Duplicator, lalu impor di server tujuan.
+2. Simpan ulang permalink melalui *Settings › Permalinks*.
+3. Bangun ulang index melalui *Settings › Micro Escape Chatbot › Index ulang semua konten*.
+4. Untuk mengirim email dari form, pasang plugin SMTP lalu hapus `skip_mail: on` dari *Additional Settings* form.
+   Tanpa SMTP, pesan tetap tersimpan di Flamingo.
 
 ## Kredit
 
-| | |
-|---|---|
-| **Data & foto spot** | Riset dan dokumentasi tim Micro Escape |
-| **Inspirasi visual** | Template HTML *Sticker Bomb — Leave Your Mark* |
-| **Theme & plugin** | [Astra](https://wordpress.org/themes/astra/), [Polylang](https://wordpress.org/plugins/polylang/), [Contact Form 7](https://wordpress.org/plugins/contact-form-7/), [Flamingo](https://wordpress.org/plugins/flamingo/) |
-| **Font** | [Bagel Fat One](https://fonts.google.com/specimen/Bagel+Fat+One), [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) |
-| **LLM** | [Groq](https://groq.com) · opsional [OpenRouter](https://openrouter.ai) |
-
-<div align="center">
-<br>
-<sub>Simpan HP-mu, lalu kabur sebentar. 🌿</sub>
-</div>
+- Data dan foto lokasi: riset dan dokumentasi tim Micro Escape
+- Efek stiker interaktif diadaptasi dari template HTML *Sticker Bomb — Leave Your Mark*
+- Font: [Bagel Fat One](https://fonts.google.com/specimen/Bagel+Fat+One) dan [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque)
+- Harga dan jam operasional lokasi merupakan estimasi dan dapat berubah sewaktu-waktu
