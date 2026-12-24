@@ -190,7 +190,7 @@ add_shortcode( 'me_spots', function () {
 	foreach ( me_spots() as $p ) {
 		$m    = me_spot_meta( $p->ID );
 		$out .= sprintf(
-			'<li class="me-spot-card" data-mood="%1$s" data-cost="%2$d" data-area="%3$s" style="--me-c:%4$s"><a href="%5$s"><span class="me-spot-art%12$s">%13$s<span data-sticker="%6$s"></span></span><span class="me-spot-body"><span class="me-spot-type">%7$s</span><strong>%8$s</strong><span class="me-spot-excerpt">%9$s</span><span class="me-spot-meta">%10$s · %11$s</span></span></a></li>',
+			'<li class="me-spot-card" data-mood="%1$s" data-cost="%2$d" data-area="%3$s" style="--me-c:%4$s"><a href="%5$s"><span class="me-spot-art%12$s">%13$s<span data-sticker="%6$s"></span></span><span class="me-spot-body"><span class="me-spot-type">%7$s</span><strong>%8$s</strong><span class="me-spot-excerpt">%9$s</span><span class="me-spot-meta"><span class="me-spot-area">%10$s</span><span class="me-spot-price">%11$s</span></span></span></a></li>',
 			esc_attr( implode( ' ', $m['moods'] ) ),
 			$m['cost'],
 			esc_attr( $m['area'] ),
