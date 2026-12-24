@@ -1,4 +1,4 @@
-# Micro Escape Surabaya — Tugas UAS (WordPress)
+# Micro Escape Surabaya
 
 Portal kurasi aktivitas santai **2–4 jam di Surabaya** untuk rehat dari layar HP. Spotnya disusun berdasarkan **mood**:
 Overwhelmed, Bored, Lonely / Me Time, Creative, dan Need Fresh Air. Website tersedia dalam dua bahasa (ID/EN) dan punya
