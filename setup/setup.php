@@ -62,6 +62,7 @@ $pll['hide_default']  = 1;
 $pll['rewrite']       = 1;
 $pll['redirect_lang'] = 0;
 $pll['browser']       = 0;
+$pll['media_support'] = 0; // foto spot dipakai bersama oleh versi ID & EN
 update_option( 'polylang', $pll );
 $model->clean_languages_cache();
 
@@ -125,6 +126,67 @@ foreach ( $content['spots'] as $key => $by_lang ) {
 		$spot_ids[ $key ][ $lang ] = $pid;
 	}
 	pll_save_post_translations( $spot_ids[ $key ] );
+}
+
+// ---------- Foto spot (dari folder Drive kelompok, di-resize ke setup/photos) ----------
+// Foto pertama di tiap daftar jadi foto utama (featured image) kartu & halaman spot.
+// Attachment yang sudah pernah diimpor dipakai ulang supaya setup ulang tidak menggandakan media.
+require_once ABSPATH . 'wp-admin/includes/file.php';
+require_once ABSPATH . 'wp-admin/includes/media.php';
+require_once ABSPATH . 'wp-admin/includes/image.php';
+$photo_order = array(
+	'the-library'  => array( 1, 2, 3 ),
+	'libreria'     => array( 1, 2 ),
+	'calibre'      => array( 1, 2 ),
+	'kawan-seduh'  => array( 1, 2 ),
+	'blue-doors'   => array( 2, 1, 3 ),
+	'bungkul'      => array( 2, 1, 3 ),
+	'harmoni'      => array( 1, 2, 3 ),
+	'mangrove'     => array( 2, 1, 3 ),
+	'perpustakaan' => array( 3, 1, 2 ),
+	'uranus'       => array( 1, 2 ),
+	'cantolan'     => array( 1, 2, 3 ),
+	'secondorder'  => array( 1, 2 ),
+	'museum'       => array( 1, 3, 2 ),
+	'orasis'       => array( 2, 3, 1 ),
+	'uycc'         => array( 2, 1, 3 ),
+);
+$photo_count = 0;
+foreach ( $photo_order as $key => $nums ) {
+	if ( empty( $spot_ids[ $key ] ) ) {
+		continue;
+	}
+	$title   = get_the_title( $spot_ids[ $key ]['id'] );
+	$gallery = array();
+	foreach ( $nums as $i => $n ) {
+		$file = $key . '-' . $n . '.jpg';
+		$src  = __DIR__ . '/photos/' . $file;
+		if ( ! file_exists( $src ) ) {
+			continue;
+		}
+		$found = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'numberposts' => 1, 'fields' => 'ids', 'lang' => '', 'meta_key' => '_me_photo', 'meta_value' => $file ) );
+		if ( $found ) {
+			$att = (int) $found[0];
+		} else {
+			$tmp = wp_tempnam( $file );
+			copy( $src, $tmp );
+			$att = media_handle_sideload( array( 'name' => 'micro-escape-' . $file, 'tmp_name' => $tmp ), 0, $title . ' – foto ' . ( $i + 1 ) );
+			if ( is_wp_error( $att ) ) {
+				WP_CLI::warning( $file . ': ' . $att->get_error_message() );
+				continue;
+			}
+			update_post_meta( $att, '_me_photo', $file );
+		}
+		update_post_meta( $att, '_wp_attachment_image_alt', $title );
+		$gallery[] = $att;
+		$photo_count++;
+	}
+	if ( $gallery ) {
+		foreach ( $spot_ids[ $key ] as $pid ) {
+			set_post_thumbnail( $pid, $gallery[0] );
+			update_post_meta( $pid, 'me_gallery', $gallery );
+		}
+	}
 }
 
 // ---------- Halaman ----------
@@ -237,4 +299,4 @@ $n = PRC_Index::reindex_all();
 
 $model->clean_languages_cache();
 flush_rewrite_rules();
-WP_CLI::success( sprintf( 'Selesai. %d spot, %d halaman, %d potongan knowledge base.', count( $spot_ids ) * 2, count( $ids ) * 2, $n ) );
+WP_CLI::success( sprintf( 'Selesai. %d spot, %d halaman, %d foto spot, %d potongan knowledge base.', count( $spot_ids ) * 2, count( $ids ) * 2, $photo_count, $n ) );

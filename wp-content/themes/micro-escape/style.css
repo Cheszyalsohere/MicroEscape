@@ -326,6 +326,30 @@ a:hover { color: var(--me-orange); }
 .me-spot-art { display: grid; place-items: center; background: var(--me-c); border-bottom: 3px solid var(--me-ink); padding: 18px 0 12px; }
 .me-spot-art [data-sticker] { width: 104px; transition: rotate .45s var(--me-ease), scale .45s var(--me-ease); }
 .me-spot-card a:hover .me-spot-art [data-sticker] { rotate: 10deg; scale: 1.08; }
+/* Kartu dengan foto: foto penuh, stiker jadi "tempelan" di pojok */
+.me-spot-art.has-photo { position: relative; display: block; padding: 0; aspect-ratio: 4 / 3; overflow: hidden; }
+.me-spot-photo { display: block; width: 100%; height: 100% !important; object-fit: cover; transition: scale .6s var(--me-ease); }
+.me-spot-card a:hover .me-spot-photo { scale: 1.05; }
+.me-spot-art.has-photo [data-sticker] { position: absolute; right: 10px; bottom: -6px; width: 72px; rotate: -10deg; filter: drop-shadow(2px 3px 0 rgba(20, 20, 20, .35)); }
+.me-spot-card a:hover .me-spot-art.has-photo [data-sticker] { rotate: 4deg; scale: 1.1; }
+/* Galeri di halaman spot */
+.me-gallery { display: grid; gap: 12px; margin: 0 0 .6rem; grid-template-columns: 2fr 1fr; grid-auto-rows: 200px; }
+.me-gallery--1 { grid-template-columns: 1fr; grid-auto-rows: 420px; }
+.me-gallery--2 { grid-auto-rows: 412px; }
+.me-gallery--3 .me-gallery-item:first-child { grid-row: span 2; }
+.me-gallery-item { margin: 0; border: 3px solid var(--me-ink); border-radius: 20px; overflow: hidden; background: var(--me-cream); }
+.me-gallery-item:nth-child(2) { rotate: 1deg; }
+.me-gallery-item:nth-child(3) { rotate: -1deg; }
+.me-gallery-item a, .me-gallery-item img { display: block; width: 100%; height: 100% !important; }
+.me-gallery-item img { object-fit: cover; transition: scale .6s var(--me-ease); }
+.me-gallery-item a:hover img { scale: 1.04; }
+.me-gallery-item a:focus-visible { outline: 3px solid var(--me-orange); outline-offset: -6px; }
+.me-photo-credit { font-size: .85rem; opacity: .75; margin: 0 0 1.8rem; }
+@media (max-width: 640px) {
+	.me-gallery, .me-gallery--2 { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; }
+	.me-gallery-item:first-child { grid-column: 1 / -1; grid-row: auto !important; height: 260px; }
+	.me-gallery--1 .me-gallery-item:first-child { height: 300px; }
+}
 .me-spot-body { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 18px; flex: 1; }
 .me-spot-type { font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--me-green); margin: 0; }
 .me-spot-body strong { font-size: 1.2rem; line-height: 1.2; }
@@ -388,5 +412,6 @@ body:not(.me-landing) .entry-content h3 { margin: 1.2em 0 .4em; }
 	.bomb-headline, .bomb-lede, .bomb-ctas, .bomb-eyebrow { animation: none !important; }
 	.trail-in { opacity: 1; }
 	.trail.seen .trail-in { animation: none !important; }
-	.me-btn, .wp-block-button__link, .me-mood, .me-mood-sticker, .me-spot-card a, .me-chip { transition: none !important; }
+	.me-btn, .wp-block-button__link, .me-mood, .me-mood-sticker, .me-spot-card a, .me-chip, .me-spot-photo, .me-gallery-item img { transition: none !important; }
 }
+.me-spot-card a, .me-spot-card a * { text-decoration: none !important; }

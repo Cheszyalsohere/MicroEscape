@@ -100,6 +100,7 @@ function me_spot_meta( $id ) {
 		'type'    => (string) get_post_meta( $id, 'me_type', true ),
 		'sticker' => (string) get_post_meta( $id, 'me_sticker', true ),
 		'maps'    => (string) get_post_meta( $id, 'me_maps', true ),
+		'gallery' => array_values( array_filter( array_map( 'intval', (array) get_post_meta( $id, 'me_gallery', true ) ) ) ),
 	);
 }
 
@@ -189,7 +190,7 @@ add_shortcode( 'me_spots', function () {
 	foreach ( me_spots() as $p ) {
 		$m    = me_spot_meta( $p->ID );
 		$out .= sprintf(
-			'<li class="me-spot-card" data-mood="%1$s" data-cost="%2$d" data-area="%3$s" style="--me-c:%4$s"><a href="%5$s"><span class="me-spot-art"><span data-sticker="%6$s"></span></span><span class="me-spot-body"><span class="me-spot-type">%7$s</span><strong>%8$s</strong><span class="me-spot-excerpt">%9$s</span><span class="me-spot-meta">%10$s · %11$s</span></span></a></li>',
+			'<li class="me-spot-card" data-mood="%1$s" data-cost="%2$d" data-area="%3$s" style="--me-c:%4$s"><a href="%5$s"><span class="me-spot-art%12$s">%13$s<span data-sticker="%6$s"></span></span><span class="me-spot-body"><span class="me-spot-type">%7$s</span><strong>%8$s</strong><span class="me-spot-excerpt">%9$s</span><span class="me-spot-meta">%10$s · %11$s</span></span></a></li>',
 			esc_attr( implode( ' ', $m['moods'] ) ),
 			$m['cost'],
 			esc_attr( $m['area'] ),
@@ -200,7 +201,9 @@ add_shortcode( 'me_spots', function () {
 			esc_html( get_the_title( $p ) ),
 			esc_html( $p->post_excerpt ),
 			esc_html( isset( $areas[ $m['area'] ] ) ? $areas[ $m['area'] ] : $m['area'] ),
-			esc_html( $m['price'] )
+			esc_html( $m['price'] ),
+			has_post_thumbnail( $p ) ? ' has-photo' : '',
+			get_the_post_thumbnail( $p, 'medium_large', array( 'class' => 'me-spot-photo', 'loading' => 'lazy', 'alt' => '' ) )
 		);
 	}
 	$out .= '</ul><p class="me-empty" hidden>' . esc_html( me_t( 'Belum ada spot yang cocok dengan kombinasi ini. Coba longgarkan filternya, atau tanya Teman Kabur.', 'No spot matches this combination yet. Try loosening the filters, or ask Escape Buddy.' ) ) . '</p>';
@@ -306,7 +309,27 @@ add_filter( 'the_content', function ( $content ) {
 		esc_url( me_page_url( 'spots' ) ),
 		esc_html( me_t( '← Semua spot', '← All spots' ) )
 	);
-	return $head . $content . $foot;
+	$gallery = '';
+	if ( $m['gallery'] ) {
+		$items = '';
+		foreach ( $m['gallery'] as $i => $att ) {
+			$items .= sprintf(
+				'<figure class="me-gallery-item"><a href="%1$s" target="_blank" rel="noopener">%2$s</a></figure>',
+				esc_url( wp_get_attachment_image_url( $att, 'full' ) ),
+				wp_get_attachment_image( $att, $i ? 'medium_large' : 'large', false, array(
+					'loading' => $i ? 'lazy' : 'eager',
+					'alt'     => sprintf( me_t( '%1$s, foto %2$d', '%1$s, photo %2$d' ), get_the_title( $id ), $i + 1 ),
+				) )
+			);
+		}
+		$gallery = sprintf(
+			'<div class="me-gallery me-gallery--%1$d">%2$s</div><p class="me-photo-credit">%3$s</p>',
+			min( 3, count( $m['gallery'] ) ),
+			$items,
+			esc_html( me_t( 'Foto: dokumentasi kelompok Micro Escape. Klik foto untuk ukuran penuh.', 'Photos: Micro Escape team documentation. Click a photo to view full size.' ) )
+		);
+	}
+	return $head . $gallery . $content . $foot;
 }, 20 );
 
 // Footer dua bahasa.
@@ -315,4 +338,9 @@ add_filter( 'astra_get_option_footer-copyright-editor', function () {
 		'© ' . gmdate( 'Y' ) . ' Micro Escape Surabaya · Proyek UAS mahasiswa · Harga dan jam buka adalah estimasi, cek dulu sebelum berangkat.',
 		'© ' . gmdate( 'Y' ) . ' Micro Escape Surabaya · Student project · Prices and opening hours are estimates, check before you go.'
 	);
+} );
+
+// Astra menampilkan featured image sendiri di atas post; di halaman spot kita pakai galeri.
+add_filter( 'astra_featured_image_enabled', function ( $enabled ) {
+	return is_singular( 'post' ) ? false : $enabled;
 } );
