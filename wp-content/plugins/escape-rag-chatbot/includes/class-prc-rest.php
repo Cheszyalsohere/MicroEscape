@@ -77,12 +77,15 @@ class PRC_Rest {
 			return new WP_Error( $answer->get_error_code(), $answer->get_error_message(), array( 'status' => 502 ) );
 		}
 
+		// Link sumber: hanya halaman yang benar-benar disebut di jawaban (spot yang direkomendasikan).
 		$sources = array();
 		foreach ( $chunks as $c ) {
 			if ( 'kb' === $c['source'] ) {
 				continue;
 			}
-			$sources[ $c['url'] ] = array( 'title' => $c['title'], 'url' => $c['url'] );
+			if ( false !== mb_stripos( $answer, $c['title'] ) ) {
+				$sources[ $c['url'] ] = array( 'title' => $c['title'], 'url' => $c['url'] );
+			}
 		}
 
 		return rest_ensure_response( array(

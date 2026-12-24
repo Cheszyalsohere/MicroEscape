@@ -115,7 +115,7 @@ class PRC_Admin {
 						<p class="description"><?php echo $key_set ? '✅ Sudah diisi.' : '⚠️ Belum diisi.'; ?> Buat gratis di <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>.</p>
 					</td></tr>
 					<tr><th>Model</th><td><input type="text" name="prc_model" class="regular-text" value="<?php echo esc_attr( get_option( 'prc_model', PRC_LLM::DEFAULT_MODEL ) ); ?>">
-						<p class="description">Model Llama di Groq, misal <code>llama-3.3-70b-versatile</code> atau <code>llama-3.1-8b-instant</code>.</p></td></tr>
+						<p class="description">ID model di Groq. Model yang tersedia bisa berubah; cek daftarnya dengan <code>docker compose run --rm cli eval-file /setup/list-models.php</code>.</p></td></tr>
 					<tr><th>Endpoint</th><td><input type="url" name="prc_endpoint" class="regular-text" value="<?php echo esc_attr( get_option( 'prc_endpoint', PRC_LLM::DEFAULT_ENDPOINT ) ); ?>">
 						<p class="description">Endpoint kompatibel OpenAI. Untuk Ollama lokal: <code>http://host.docker.internal:11434/v1/chat/completions</code>.</p></td></tr>
 					<tr><th>Nama bot</th><td><input type="text" name="prc_bot_name" class="regular-text" value="<?php echo esc_attr( get_option( 'prc_bot_name', 'Asisten IIP' ) ); ?>"></td></tr>

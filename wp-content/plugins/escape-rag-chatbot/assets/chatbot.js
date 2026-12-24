@@ -16,6 +16,7 @@
 	function render(text) {
 		var esc = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 		esc = esc.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+		esc = esc.replace(/(^|[^*\w])\*(?!\s)([^*\n]+?)\*(?!\w)/g, '$1<em>$2</em>');
 		var lines = esc.split(/\n/), html = '', inList = false;
 		lines.forEach(function (line) {
 			var m = line.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)$/);
