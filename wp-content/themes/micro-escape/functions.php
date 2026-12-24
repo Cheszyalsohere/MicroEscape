@@ -326,7 +326,7 @@ add_filter( 'the_content', function ( $content ) {
 			'<div class="me-gallery me-gallery--%1$d">%2$s</div><p class="me-photo-credit">%3$s</p>',
 			min( 3, count( $m['gallery'] ) ),
 			$items,
-			esc_html( me_t( 'Foto: dokumentasi kelompok Micro Escape. Klik foto untuk ukuran penuh.', 'Photos: Micro Escape team documentation. Click a photo to view full size.' ) )
+			esc_html( me_t( 'Foto: dokumentasi tim Micro Escape. Klik foto untuk melihat ukuran penuh.', 'Photos: Micro Escape team documentation. Click a photo to view full size.' ) )
 		);
 	}
 	return $head . $gallery . $content . $foot;
@@ -335,8 +335,8 @@ add_filter( 'the_content', function ( $content ) {
 // Footer dua bahasa.
 add_filter( 'astra_get_option_footer-copyright-editor', function () {
 	return me_t(
-		'© ' . gmdate( 'Y' ) . ' Micro Escape Surabaya · Proyek UAS mahasiswa · Harga dan jam buka adalah estimasi, cek dulu sebelum berangkat.',
-		'© ' . gmdate( 'Y' ) . ' Micro Escape Surabaya · Student project · Prices and opening hours are estimates, check before you go.'
+		'© ' . gmdate( 'Y' ) . ' Micro Escape Surabaya · Harga dan jam buka bersifat estimasi, mohon konfirmasi sebelum berkunjung.',
+		'© ' . gmdate( 'Y' ) . ' Micro Escape Surabaya · Prices and opening hours are estimates, please confirm before visiting.'
 	);
 } );
 

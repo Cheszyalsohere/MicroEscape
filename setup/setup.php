@@ -128,7 +128,7 @@ foreach ( $content['spots'] as $key => $by_lang ) {
 	pll_save_post_translations( $spot_ids[ $key ] );
 }
 
-// ---------- Foto spot (dari folder Drive kelompok, di-resize ke setup/photos) ----------
+// ---------- Foto spot (dokumentasi tim, di-resize ke setup/photos) ----------
 // Foto pertama di tiap daftar jadi foto utama (featured image) kartu & halaman spot.
 // Attachment yang sudah pernah diimpor dipakai ulang supaya setup ulang tidak menggandakan media.
 require_once ABSPATH . 'wp-admin/includes/file.php';

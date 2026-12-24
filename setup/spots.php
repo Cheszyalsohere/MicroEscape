@@ -1,7 +1,7 @@
 <?php
 /**
  * Data 15 spot Micro Escape Surabaya (dua bahasa).
- * Sumber: dokumen riset kelompok "City Spots & Activity Hunter – Surabaya".
+ * Sumber: dokumen riset tim Micro Escape "City Spots & Activity Hunter – Surabaya".
  * Harga dan jam buka adalah estimasi dari Google Maps, akun resmi, media lokal, dan ulasan pengunjung.
  *
  * moods  : overwhelmed | bored | lonely | creative | fresh (yang pertama = mood utama)

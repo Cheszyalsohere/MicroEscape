@@ -381,13 +381,13 @@ function me_about( $L ) {
 				'<strong>Mood Guide</strong>: five moods (Overwhelmed, Bored, Lonely / Me Time, Creative, Need Fresh Air) with matching spots.',
 				'<strong>Spot filter</strong>: narrow the list by mood, budget, and area.',
 				'<strong>Interactive map</strong>: every spot on an embedded Google Map.',
-				'<strong>Escape Buddy chatbot</strong>: a RAG chatbot that searches this website\'s content, then uses a Llama model to write a recommendation based on your mood, budget, area, and time.',
+				'<strong>Escape Buddy chatbot</strong>: a RAG chatbot that searches this website\'s content, then uses a large language model to write a recommendation based on your mood, budget, area, and time.',
 				'<strong>Submit a Spot</strong>: a form for sharing your own secret spot.',
 			) )
 			. b_shortcode( '[me_video]' )
 			. b_h( 'Credits', 2 )
 			. b_p( 'Spot data: our team\'s research. Maps: Google Maps. Sticker illustrations: drawn in SVG for this website. Interactive sticker effect adapted from the "Sticker Bomb" HTML/CSS/JS template. Fonts: Bagel Fat One and Bricolage Grotesque (Google Fonts).' )
-			. b_p( 'Micro Escape Surabaya is a student project for a university course. It is not affiliated with any of the places listed.', 'me-note' );
+			. b_p( 'Micro Escape Surabaya is an independent guide and is not affiliated with any of the places listed.', 'me-note' );
 	}
 	return b_h( 'Kenapa Micro Escape?', 2 )
 		. b_p( 'Banyak dari kita menghabiskan berjam-jam sehari di depan layar HP, bahkan saat akhir pekan. Micro Escape Surabaya berangkat dari ide sederhana: kamu tidak butuh liburan panjang untuk rehat dari layar. Dua sampai empat jam di tempat yang tepat sudah cukup, asal tempatnya cocok dengan perasaanmu.' )
@@ -406,13 +406,13 @@ function me_about( $L ) {
 			'<strong>Mood Guide</strong>: lima mood (Overwhelmed, Bored, Lonely / Me Time, Creative, Need Fresh Air) dengan spot yang cocok.',
 			'<strong>Filter spot</strong>: saring daftar berdasarkan mood, budget, dan area.',
 			'<strong>Peta interaktif</strong>: semua spot di embed Google Maps.',
-			'<strong>Chatbot Teman Kabur</strong>: chatbot RAG yang mencari jawaban dari konten website ini, lalu memakai model Llama untuk menyusun rekomendasi sesuai mood, budget, area, dan waktumu.',
+			'<strong>Chatbot Teman Kabur</strong>: chatbot RAG yang mencari jawaban dari konten website ini, lalu memakai model bahasa (LLM) untuk menyusun rekomendasi sesuai mood, budget, area, dan waktumu.',
 			'<strong>Kirim Spot</strong>: form untuk membagikan spot rahasiamu.',
 		) )
 		. b_shortcode( '[me_video]' )
 		. b_h( 'Kredit', 2 )
 		. b_p( 'Data spot: riset tim kami. Peta: Google Maps. Ilustrasi stiker: digambar dalam SVG khusus untuk website ini. Efek stiker interaktif diadaptasi dari template HTML/CSS/JS "Sticker Bomb". Font: Bagel Fat One dan Bricolage Grotesque (Google Fonts).' )
-		. b_p( 'Micro Escape Surabaya adalah proyek mahasiswa untuk tugas mata kuliah. Website ini tidak berafiliasi dengan tempat-tempat yang tercantum.', 'me-note' );
+		. b_p( 'Micro Escape Surabaya adalah panduan independen dan tidak berafiliasi dengan tempat-tempat yang tercantum.', 'me-note' );
 }
 
 function me_submit( $L ) {
@@ -469,7 +469,7 @@ Waktu / timing: Pagi (morning): Blue Doors buka 06.00, Taman Bungkul 06.00–08.
 Hari Senin / Mondays: Museum Sepuluh Nopember tutup; Orasis tutup dan wajib reservasi. Minggu pagi Taman Bungkul ramai karena car free day.
 Berdua / with a friend or date: reading date di Libreria atau The Library, art date di Orasis, gallery date di UYCC, coffee shop hopping Calibre lalu Blue Doors.
 Tips: datang pagi karena siang Surabaya terik; bawa payung di musim hujan; mode pesawat selama micro escape; cek jam buka sebelum berangkat; di thrift shop cek jahitan, noda, ritsleting dan hanya bertransaksi lewat akun resmi. Harga dan jam buka adalah estimasi.
-Kirim spot: pengunjung bisa mengusulkan spot rahasia lewat halaman Kirim Spot (Submit a Spot). Website ini proyek UAS mahasiswa dan tidak berafiliasi dengan tempat yang tercantum.
+Kirim spot: pengunjung bisa mengusulkan spot rahasia lewat halaman Kirim Spot (Submit a Spot). Micro Escape Surabaya adalah panduan independen dan tidak berafiliasi dengan tempat yang tercantum.
 KB;
 
 return array(
