@@ -618,7 +618,6 @@ body:not(.me-landing) .entry-content :is(h2, h3, h4) { color: var(--me-ink); }
 .me-idea {
 	position: relative; display: flex; flex-direction: column; background: #fff; border: 3px solid var(--me-ink); border-radius: 22px;
 	padding: 20px 20px 18px; margin-top: 18px; box-shadow: 6px 7px 0 var(--me-ink);
-	border-top: 14px solid var(--me-c);
 	transition: translate .45s var(--me-ease), box-shadow .45s var(--me-ease);
 }
 .me-idea:hover { translate: 0 -5px; box-shadow: 8px 12px 0 var(--me-ink); }
@@ -626,7 +625,7 @@ body:not(.me-landing) .entry-content :is(h2, h3, h4) { color: var(--me-ink); }
 .me-idea:nth-child(even) .me-idea-art { rotate: -9deg; }
 .me-idea:hover .me-idea-art { rotate: 0deg; }
 .me-idea-art img { width: 100%; display: block; }
-.me-idea-cat { font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--me-muted); }
+.me-idea-cat { align-self: flex-start; background: var(--me-c); border: 2px solid var(--me-ink); border-radius: 999px; padding: 3px 10px; font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--me-ink); rotate: -2deg; }
 .me-idea h3 { font-size: 1.35rem; margin: .2rem 0 .8rem; padding-right: 60px; line-height: 1.15; }
 .me-idea p { margin: 0 0 .6rem; line-height: 1.45; font-size: .96rem; }
 .me-idea p > span { display: block; font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--me-green); margin-bottom: 2px; }
