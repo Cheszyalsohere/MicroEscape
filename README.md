@@ -18,7 +18,7 @@
 
 <img src="docs/banner.jpg" alt="Kolase foto spot Micro Escape: Blue Doors, Cantolan Kastok, Taman Harmoni, Orasis Art Space, The Library, Kebun Raya Mangrove" width="100%">
 
-<sub>Tugas UAS kelompok · Dokumentasi foto oleh tim Micro Escape</sub>
+<sub>Dokumentasi foto oleh tim Micro Escape</sub>
 
 </div>
 
