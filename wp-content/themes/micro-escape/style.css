@@ -124,7 +124,7 @@ a:hover { color: var(--me-orange); }
 }
 .me-btn--sun, .wpcf7-submit, .wpcf7-submit:focus { background: var(--me-sun) !important; color: var(--me-ink) !important; }
 .me-btn--sun:hover, .wpcf7-submit:hover { background: #fff; }
-.me-btn--orange { background: var(--me-orange); color: #fff !important; border-color: var(--me-orange) !important; box-shadow: none; }
+.me-btn--orange { background: var(--me-orange); color: #fff !important; }
 .me-btn--orange:hover { background: #b9390a; color: #fff !important; }
 .me-btn--small { padding: .45rem 1.05rem !important; font-size: 14px; box-shadow: 0 0 0 3px #fff; border-width: 2px !important; }
 .me-link-btn {
@@ -242,20 +242,45 @@ a:hover { color: var(--me-orange); }
 
 /* ---------- Peta interaktif ---------- */
 .me-map { display: grid; grid-template-columns: minmax(260px, 1fr) 1.7fr; gap: 24px; align-items: stretch; }
-.me-map-list { list-style: none; margin: 0; padding: 4px 8px 4px 4px; max-height: 520px; overflow-y: auto; display: grid; gap: 8px; scrollbar-color: var(--me-sun) transparent; }
+.me-map-list { list-style: none; margin: 0; padding: 8px 14px 10px 6px; max-height: 520px; overflow-y: auto; overflow-x: hidden; display: grid; gap: 0; scrollbar-color: var(--me-sun) transparent; }
+/* Baris dipisah garis putus-putus seperti garis potong lembar stiker. */
+.me-map-list li + li { border-top: 2px dashed rgba(255, 244, 220, .22); }
 .me-map-list button {
-	width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer;
-	background: rgba(255, 244, 220, .08); color: var(--me-cream);
-	border: 2px solid rgba(255, 244, 220, .2); border-radius: 16px; padding: 10px 12px;
-	font: inherit; transition: background-color .3s var(--me-ease), border-color .3s var(--me-ease);
+	width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer;
+	background: transparent; color: var(--me-cream);
+	border: 2.5px solid transparent; border-radius: 14px; padding: 12px 12px; margin: 4px 0;
+	font: inherit;
+	transition: background-color .3s var(--me-ease), rotate .45s var(--me-ease), box-shadow .45s var(--me-ease);
 }
-.me-map-list button:hover { border-color: var(--me-sun); }
-.me-map-list button[aria-pressed="true"] { background: var(--me-sun); color: var(--me-ink); border-color: var(--me-ink); }
+.me-map-list button:hover { background: rgba(255, 244, 220, .07); }
+.me-map-list button:hover strong { color: var(--me-sun); }
+/* Spot aktif = label kuning yang "ditempel": garis tinta, bayangan keras, sedikit miring. */
+.me-map-list button[aria-pressed="true"] {
+	background: var(--me-sun); color: var(--me-ink); border-color: var(--me-ink);
+	box-shadow: 4px 5px 0 var(--me-ink); rotate: -.8deg;
+}
+.me-map-list button[aria-pressed="true"] strong { color: var(--me-ink); }
+.me-map-list li:has(button[aria-pressed="true"]) + li,
+.me-map-list li:has(button[aria-pressed="true"]) { border-top-color: transparent; }
+/* Nomor spot = stiker die-cut: isi warna mood, garis tinta, bingkai putih, bayangan keras, sedikit miring. */
 .me-map-num {
-	flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center;
-	background: var(--me-c); color: var(--me-ink); border: 2px solid var(--me-ink); font: 800 .85rem var(--me-body);
+	--tilt: -6deg;
+	flex: none; width: 2.6rem; height: 2.4rem; margin: 4px 6px 4px 4px; border-radius: 12px;
+	display: grid; place-items: center;
+	background: var(--me-c); color: var(--me-ink); border: 2.5px solid var(--me-ink);
+	box-shadow: 0 0 0 3px #fff, 3px 4px 0 3px var(--me-ink);
+	font: 1.1rem/1 var(--me-display); letter-spacing: .02em; font-variant-numeric: tabular-nums;
+	rotate: var(--tilt);
+	transition: rotate .45s var(--me-ease), scale .45s var(--me-ease), box-shadow .45s var(--me-ease);
 }
-.me-map-list strong { display: block; font-size: 1rem; line-height: 1.2; }
+.me-map-list li:nth-child(even) .me-map-num { --tilt: 5deg; }
+.me-map-list li:nth-child(3n) .me-map-num { --tilt: -2deg; }
+.me-map-list button:hover .me-map-num { rotate: 0deg; scale: 1.06; }
+.me-map-list button[aria-pressed="true"] .me-map-num {
+	rotate: -10deg; scale: 1.12;
+	box-shadow: 0 0 0 3px #fff, 4px 5px 0 3px var(--me-ink);
+}
+.me-map-list strong { display: block; font-size: 1rem; line-height: 1.2; transition: color .3s var(--me-ease); }
 .me-map-list small { font-size: .8rem; opacity: .8; }
 .me-map-frame { margin: 0; border: 3px solid var(--me-ink); border-radius: 24px; overflow: hidden; background: var(--me-cream); box-shadow: var(--me-ring); display: flex; flex-direction: column; }
 .me-map-frame iframe { width: 100%; flex: 1; min-height: 440px; border: 0; display: block; }
@@ -412,6 +437,6 @@ body:not(.me-landing) .entry-content h3 { margin: 1.2em 0 .4em; }
 	.bomb-headline, .bomb-lede, .bomb-ctas, .bomb-eyebrow { animation: none !important; }
 	.trail-in { opacity: 1; }
 	.trail.seen .trail-in { animation: none !important; }
-	.me-btn, .wp-block-button__link, .me-mood, .me-mood-sticker, .me-spot-card a, .me-chip, .me-spot-photo, .me-gallery-item img { transition: none !important; }
+	.me-btn, .wp-block-button__link, .me-mood, .me-mood-sticker, .me-spot-card a, .me-chip, .me-spot-photo, .me-gallery-item img, .me-map-num, .me-map-list button { transition: none !important; }
 }
 .me-spot-card a, .me-spot-card a * { text-decoration: none !important; }
