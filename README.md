@@ -27,10 +27,10 @@
 ## Daftar isi
 
 - [Tentang proyek](#tentang-proyek)
-- [Kriteria tugas](#kriteria-tugas)
+- [Sekilas teknis](#sekilas-teknis)
 - [Fitur](#fitur)
 - [Menjalankan di laptop](#menjalankan-di-laptop)
-- [Sebelum rekam video](#sebelum-rekam-video)
+- [Konfigurasi awal](#konfigurasi-awal)
 - [Chatbot RAG: Teman Kabur](#chatbot-rag-teman-kabur)
 - [Deploy ke hosting](#deploy-ke-hosting)
 - [Struktur proyek](#struktur-proyek)
@@ -51,20 +51,19 @@ berburu baju thrift, sketchwalk di museum, atau jalan pagi di taman. Semua spot 
 | 🎨 | **Creative** | mencari inspirasi dan ruang berkarya | Orasis, UYCC, Museum 10 Nopember |
 | 🌿 | **Need Fresh Air** | butuh udara segar dan alam | Taman Harmoni, Bungkul, Mangrove |
 
-Data 15 spot berasal dari riset kelompok *City Spots & Activity Hunter – Surabaya*. Harga dan jam buka adalah estimasi.
+Data 15 spot berasal dari riset tim Micro Escape, *City Spots & Activity Hunter – Surabaya*. Harga dan jam buka adalah estimasi.
 
 ---
 
-## Kriteria tugas
+## Sekilas teknis
 
-| Kriteria | Implementasi | Di mana melihatnya |
+| Bagian | Implementasi | Di mana melihatnya |
 |---|---|---|
-| **Embed** | Google Maps interaktif berisi 15 spot (klik nama spot, peta ikut berpindah), plus peta di tiap halaman spot. Video YouTube opsional di halaman Tentang. | Beranda › *Peta spot* |
-| **Form** | Form **Kirim Spot** (Contact Form 7, versi ID & EN). Usulan tersimpan di **Flamingo**. | Halaman Kirim Spot → wp-admin › Flamingo |
+| **Peta** | Google Maps interaktif berisi 15 spot (klik nama spot, peta ikut berpindah), plus peta di tiap halaman spot. Video YouTube opsional di halaman Tentang. | Beranda › *Peta spot* |
+| **Kirim Spot** | Form **Kirim Spot** (Contact Form 7, versi ID & EN). Usulan tersimpan di **Flamingo**. | Halaman Kirim Spot → wp-admin › Flamingo |
 | **Dua bahasa** | **Polylang**: semua halaman, spot, kategori, menu, dan form tersedia dalam ID & EN. | Tombol *Indonesia / English* di menu |
-| **Kustomisasi** | Child theme `micro-escape` dari Astra bergaya *sticker bomb*: palet hijau–krem–kuning, tipografi Bagel Fat One + Bricolage Grotesque, layout beranda baru, animasi kustom. | `wp-content/themes/micro-escape/` |
+| **Tampilan** | Child theme `micro-escape` dari Astra bergaya *sticker bomb*: palet hijau–krem–kuning, tipografi Bagel Fat One + Bricolage Grotesque, layout beranda baru, animasi kustom. | `wp-content/themes/micro-escape/` |
 | **Chatbot RAG** | Plugin buatan sendiri: konten website → BM25 → LLM → rekomendasi personal dengan link spot. | Tombol chat kuning di kanan bawah |
-| **Bonus** | Online di hosting publik. | [Deploy ke hosting](#deploy-ke-hosting) |
 
 ---
 
@@ -126,17 +125,17 @@ Akun ini **khusus untuk Docker di laptop**. Ganti password-nya segera setelah we
 
 ---
 
-## Sebelum rekam video
+## Konfigurasi awal
 
 - [ ] **Isi API key Groq (gratis).** Buat di [console.groq.com/keys](https://console.groq.com/keys), lalu isi di *Pengaturan › Micro Escape Chatbot › Groq API key*.
 - [ ] **Cek ulang data spot** di `setup/spots.php`, terutama yang ditandai "perlu cek" (Orasis, UYCC, Museum Sepuluh Nopember).
-- [ ] **Lengkapi halaman Tentang** dengan nama anggota dan NIM.
-- [ ] **Cek sumber foto.** Kalau ada foto yang bukan milik kelompok, cantumkan sumbernya di kredit video.
+- [ ] **Lengkapi halaman Tentang** dengan profil tim.
+- [ ] **Cek sumber foto.** Kalau ada foto yang bukan milik tim, cantumkan sumbernya di halaman spot atau Tentang.
 - [ ] *(Opsional)* Isi URL video YouTube di *Pengaturan › Umum* supaya tampil di halaman Tentang.
 
 > [!NOTE]
 > Groq sudah tidak menyediakan model Llama untuk chat, jadi chatbot memakai model open-weight `openai/gpt-oss-120b`.
-> Kalau Llama wajib dipakai, pilih *Provider LLM: OpenRouter* di pengaturan chatbot. Model Llama di sana berbayar per pemakaian
+> Kalau ingin memakai Llama, pilih *Provider LLM: OpenRouter* di pengaturan chatbot. Model Llama di sana berbayar per pemakaian
 > (Llama 3.3 70B ≈ US$0,002 per pertanyaan). Cek model yang tersedia dengan
 > `docker compose run --rm cli eval-file /setup/list-models.php`.
 
@@ -162,7 +161,7 @@ flowchart LR
 | **Personalisasi** | Bot mengenali mood, budget, area, waktu, dan sendiri/berdua. Kalau budget atau area belum disebut, bot bertanya **satu** hal saja. Dua pesan sebelumnya ikut dipakai saat mencari, jadi preferensi tidak hilang. |
 | **Pagar pengaman** | Hanya merekomendasikan spot yang ada di website, menyebut harga sebagai estimasi, tidak mengarang jarak, menjawab sesuai bahasa halaman, dan menolak pertanyaan di luar topik. |
 
-**Alur demo yang sudah teruji:**
+**Contoh percakapan:**
 
 1. Klik chip **"Aku lagi bosan"**. Bot merekomendasikan thrift shop dan toko buku, lalu menanyakan budget.
 2. Jawab **"budget 50 ribu, aku di Surabaya Timur"**. Bot menyaring ulang, hanya spot di Timur yang tersisa.
@@ -228,7 +227,7 @@ MicroEscape/
 
 | | |
 |---|---|
-| **Data & foto spot** | Riset dan dokumentasi kelompok Micro Escape |
+| **Data & foto spot** | Riset dan dokumentasi tim Micro Escape |
 | **Inspirasi visual** | Template HTML *Sticker Bomb — Leave Your Mark* |
 | **Theme & plugin** | [Astra](https://wordpress.org/themes/astra/), [Polylang](https://wordpress.org/plugins/polylang/), [Contact Form 7](https://wordpress.org/plugins/contact-form-7/), [Flamingo](https://wordpress.org/plugins/flamingo/) |
 | **Font** | [Bagel Fat One](https://fonts.google.com/specimen/Bagel+Fat+One), [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) |
