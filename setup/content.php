@@ -418,8 +418,6 @@ function me_about( $L ) {
 			array( 'Spot data', 'Micro Escape team research' ),
 			array( 'Maps', 'Google Maps' ),
 			array( 'Stickers', 'Drawn in SVG for this site' ),
-			array( 'Sticker effect', 'Adapted from the &#8220;Sticker Bomb&#8221; HTML/CSS/JS template' ),
-			array( 'Fonts', 'Bagel Fat One &amp; Bricolage Grotesque (Google Fonts)' ),
 		),
 		'note'     => 'Micro Escape Surabaya is an independent guide and is not affiliated with any of the places listed.',
 	) : array(
@@ -476,8 +474,6 @@ function me_about( $L ) {
 			array( 'Data spot', 'Riset tim Micro Escape' ),
 			array( 'Peta', 'Google Maps' ),
 			array( 'Stiker', 'Digambar dalam SVG khusus untuk website ini' ),
-			array( 'Efek stiker', 'Diadaptasi dari template HTML/CSS/JS &#8220;Sticker Bomb&#8221;' ),
-			array( 'Font', 'Bagel Fat One &amp; Bricolage Grotesque (Google Fonts)' ),
 		),
 		'note'     => 'Micro Escape Surabaya adalah panduan independen dan tidak berafiliasi dengan tempat-tempat yang tercantum.',
 	);
