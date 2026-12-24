@@ -307,7 +307,7 @@ body:not(.me-landing) .entry-content .me-btn:not(.me-btn--orange):hover {
 /* ---------- Rute budget ---------- */
 .me-routes { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
 .me-routes li { background: #fff; border: 3px solid var(--me-ink); border-radius: 22px; padding: 24px; box-shadow: 8px 8px 0 var(--me-ink); }
-.me-routes .me-route-tag { display: inline-block; font-family: var(--me-display); font-size: 1.5rem; color: var(--me-green); margin-bottom: .3rem; }
+.me-routes .me-route-tag { display: inline-block; font-family: var(--me-display); font-size: 1.5rem; color: var(--me-ink); margin-bottom: .3rem; }
 .me-routes .me-route-price { display: block; font-weight: 800; font-size: 1.05rem; margin-bottom: .6rem; }
 .me-routes p { margin: 0; line-height: 1.5; }
 
@@ -452,3 +452,8 @@ body:not(.me-landing) .entry-content h3 { margin: 1.2em 0 .4em; }
 	.me-btn, .wp-block-button__link, .me-mood, .me-mood-sticker, .me-spot-card a, .me-chip, .me-spot-photo, .me-gallery-item img, .me-map-num, .me-map-list button { transition: none !important; }
 }
 .me-spot-card a, .me-spot-card a * { text-decoration: none !important; }
+
+/* Judul di latar terang memakai tinta template (#141414), bukan abu kebiruan bawaan Astra. */
+.me-sec-cream :is(h2, h3, h4),
+.me-sec-sun :is(h2, h3, h4),
+body:not(.me-landing) .entry-content :is(h2, h3, h4) { color: var(--me-ink); }
